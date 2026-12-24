@@ -1,0 +1,19 @@
+# Bhaav Digital Agency
+
+> Full-service digital agency, podcast production studio, and business solutions partner in Paschim Vihar, New Delhi, India.
+
+## Verified Contact & Location
+- Address: Pillar No. 54, Bhera Enclave, 396, 1st Floor, Near Radisson Blu Hotel, Paschim Vihar, New Delhi, Delhi – 110087, India
+- Phone / WhatsApp: +91 92663 47226
+- Instagram: https://www.instagram.com/bhaavinstitutedigital_agency/
+
+## Pages
+- [Home](01._home_bhaav_digital_agency/code.html): Overview of digital marketing, website & app development, creative branding, video production, AI automation, podcast studio, and GST services.
+- [About Us](02._about_us_bhaav_digital_agency/code.html): Agency background, approach, and mission.
+- [Services](03._services_bhaav_digital_agency/code.html): Detailed service directory with search across digital marketing, web/app development, creative design, video production, AI automation, and migration services.
+- [Portfolio](04._portfolio_bhaav_digital_agency/code.html): Completed client project showcase including NWI Homes, B.S. Tailor, and Shivi Business Solutions.
+- [Bhaav Podcast Studio](05._bhaav_podcast_studio/code.html): Multi-camera video podcast recording, audio production, editing, short-form reels, and studio session booking.
+- [GST & Business Services](06._gst_business_services/code.html): GST registration, filing, compliance, and business registration support.
+- [Contact Us](07._contact_us_bhaav_digital_agency/code.html): Direct enquiry form, Paschim Vihar office details, and WhatsApp consultation handoff.
+- [Privacy Policy](legal/privacy-policy.html): Static site enquiry handling and privacy disclosures.
+- [Terms of Service](legal/terms.html): Website terms and consultation disclosures.

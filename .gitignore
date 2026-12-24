@@ -1,0 +1,37 @@
+# Environment variables, secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+
+# Local backups & temporary files
+*.bak
+*.backup
+*.orig
+*.tmp
+*.temp
+*.log
+backup_*/
+scratch/
+
+# Raw unoptimized source video backups (optimized MP4s & WebP thumbnails remain tracked)
+05._bhaav_podcast_studio/videos/originals/
+
+# Stitch export preview thumbnails & unreferenced scratch screenshot folder
+*/screen.png
+622535153_17844607197677251_146496805007_6722ab.jpg/
+
+# Local development & OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+.venv/
+__pycache__/
+*.pyc

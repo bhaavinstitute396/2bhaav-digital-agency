@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Production note: Add "Sitemap: https://<verified-domain>/sitemap.xml" once the production domain is finalized.

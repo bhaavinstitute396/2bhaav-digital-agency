@@ -1,0 +1,291 @@
+/**
+ * Shared accessible client-side validation, structured summary builder,
+ * WhatsApp confirmation handoff (+91 92663 47226), and manual fallback handler
+ * for Bhaav Digital Agency static enquiry forms.
+ */
+
+const WHATSAPP_NUMBER = '919266347226';
+const PHONE_DISPLAY = '+91 92663 47226';
+
+function validateEmailValue(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+function validatePhoneValue(value) {
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15 && /^[+\d\s().-]+$/.test(value);
+}
+
+function setFieldError(field, errorEl, message) {
+  if (!field || !errorEl) return;
+  if (message) {
+    field.setAttribute('aria-invalid', 'true');
+    field.classList.remove('border-outline');
+    field.classList.add('border-error', 'ring-1', 'ring-error');
+    errorEl.textContent = message;
+    errorEl.removeAttribute('hidden');
+    errorEl.classList.remove('hidden');
+  } else {
+    field.removeAttribute('aria-invalid');
+    field.classList.remove('border-error', 'ring-1', 'ring-error');
+    field.classList.add('border-outline');
+    errorEl.textContent = '';
+    errorEl.setAttribute('hidden', '');
+    errorEl.classList.add('hidden');
+  }
+}
+
+export function initLeadForm({
+  formId,
+  summaryId,
+  formErrorBannerId,
+  inquiryTitle,
+  fields
+}) {
+  const form = document.getElementById(formId);
+  const summaryBox = document.getElementById(summaryId);
+  const banner = document.getElementById(formErrorBannerId);
+  if (!form || !summaryBox) return;
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitLabel = submitBtn ? submitBtn.querySelector('[data-submit-label]') : null;
+  const originalBtnText = submitLabel ? submitLabel.textContent : '';
+
+  const getFieldEl = (cfg) => document.getElementById(cfg.id);
+  const getErrorEl = (cfg) => document.getElementById(`${cfg.id}-error`);
+
+  function validateSingle(cfg) {
+    const el = getFieldEl(cfg);
+    const errEl = getErrorEl(cfg);
+    if (!el) return null;
+
+    const raw = (el.value || '').trim();
+
+    if (cfg.required && !raw) {
+      const msg = cfg.requiredMessage || `Please enter ${cfg.label.toLowerCase()}.`;
+      setFieldError(el, errEl, msg);
+      return msg;
+    }
+
+    if (raw && cfg.type === 'email' && !validateEmailValue(raw)) {
+      const msg = 'Please enter a valid email address (for example, name@company.com).';
+      setFieldError(el, errEl, msg);
+      return msg;
+    }
+
+    if (raw && cfg.type === 'tel' && !validatePhoneValue(raw)) {
+      const msg = 'Please enter a valid phone number with at least 10 digits.';
+      setFieldError(el, errEl, msg);
+      return msg;
+    }
+
+    setFieldError(el, errEl, '');
+    return null;
+  }
+
+  // Live re-validation while user corrects errors
+  fields.forEach((cfg) => {
+    const el = getFieldEl(cfg);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true') {
+        validateSingle(cfg);
+      }
+    });
+    el.addEventListener('blur', () => {
+      if ((el.value || '').trim() !== '' || el.getAttribute('aria-invalid') === 'true') {
+        validateSingle(cfg);
+      }
+    });
+  });
+
+  function buildEscapeSafeText(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderSummary(collectedRows, marketingOptIn) {
+    const plainLines = [
+      `${inquiryTitle} — Bhaav Digital Agency`,
+      ...collectedRows.map((row) => `${row.label}: ${row.value}`),
+      `Optional Marketing Updates Consent: ${marketingOptIn ? 'Yes (Opted In)' : 'No'}`
+    ];
+    const messageBody = plainLines.join('\n');
+    const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageBody)}`;
+
+    const rowsHtml = collectedRows
+      .map(
+        (row) => `
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5 border-b border-outline-variant/60 last:border-b-0">
+            <dt class="font-label text-label-sm text-secondary-text shrink-0">${buildEscapeSafeText(row.label)}</dt>
+            <dd class="font-body text-body-sm font-medium text-on-surface sm:text-right break-words">${buildEscapeSafeText(row.value)}</dd>
+          </div>
+        `
+      )
+      .join('');
+
+    summaryBox.innerHTML = `
+      <div class="rounded-lg border border-primary/35 bg-surface-subtle p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[22px] text-primary mt-0.5 shrink-0" aria-hidden="true">task_alt</span>
+            <div>
+              <h3 class="font-headline text-headline-sm text-primary-navy">Enquiry Summary Ready — Confirm WhatsApp Handoff</h3>
+              <p class="font-body text-body-sm text-secondary-text mt-0.5">
+                Please review your details below. Clicking confirm opens WhatsApp to send this enquiry directly to our New Delhi team (${PHONE_DISPLAY}). No enquiry data is stored in a remote database on this static site.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="rounded-md bg-surface border border-outline-variant px-gutter-md py-2">
+          ${rowsHtml}
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1 py-1.5">
+            <dt class="font-label text-label-sm text-secondary-text shrink-0">Optional Updates Consent</dt>
+            <dd class="font-body text-body-sm font-medium text-on-surface sm:text-right">${marketingOptIn ? 'Yes (Opted In)' : 'No'}</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a
+            href="${whatsappHref}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-whatsapp-confirm
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Confirm &amp; Send via WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            data-copy-summary
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-gutter-md py-3 rounded border border-outline bg-surface text-primary-navy font-label text-label-md hover:border-primary hover:bg-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">content_copy</span>
+            <span>Copy Summary</span>
+          </button>
+
+          <a
+            href="tel:+919266347226"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-gutter-md py-3 rounded border border-outline bg-surface text-primary font-label text-label-md hover:border-primary hover:bg-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">call</span>
+            <span>Call ${PHONE_DISPLAY}</span>
+          </a>
+        </div>
+
+        <div class="rounded bg-surface border border-outline-variant p-gutter-sm">
+          <p class="font-label text-label-sm text-primary-navy">WhatsApp not opening on your device?</p>
+          <p class="font-body text-body-sm text-secondary-text mt-0.5">
+            Use <strong>Copy Summary</strong> above and call <strong>${PHONE_DISPLAY}</strong> or paste your message directly into WhatsApp mobile/desktop:
+          </p>
+          <pre data-fallback-preview class="mt-2 p-2.5 rounded bg-surface-subtle border border-outline-variant font-mono text-xs text-on-surface whitespace-pre-wrap break-words select-all">${buildEscapeSafeText(messageBody)}</pre>
+          <p data-copy-status aria-live="polite" class="font-label text-label-sm text-primary mt-1.5 hidden" hidden></p>
+        </div>
+      </div>
+    `;
+
+    summaryBox.removeAttribute('hidden');
+    summaryBox.classList.remove('hidden');
+
+    const copyBtn = summaryBox.querySelector('[data-copy-summary]');
+    const copyStatus = summaryBox.querySelector('[data-copy-status]');
+    if (copyBtn && copyStatus) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            await navigator.clipboard.writeText(messageBody);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = messageBody;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          copyStatus.textContent = 'Enquiry summary copied to clipboard.';
+        } catch {
+          copyStatus.textContent = 'Automatic copy was blocked by the browser — select the text block above and copy manually.';
+        }
+        copyStatus.removeAttribute('hidden');
+        copyStatus.classList.remove('hidden');
+      });
+    }
+
+    summaryBox.focus({ preventScroll: false });
+    summaryBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let firstInvalidEl = null;
+    const errors = [];
+
+    fields.forEach((cfg) => {
+      const errMsg = validateSingle(cfg);
+      if (errMsg) {
+        errors.push(errMsg);
+        if (!firstInvalidEl) {
+          firstInvalidEl = getFieldEl(cfg);
+        }
+      }
+    });
+
+    if (errors.length > 0) {
+      if (banner) {
+        banner.textContent = `Please fix ${errors.length} highlighted field${errors.length > 1 ? 's' : ''} before submitting.`;
+        banner.removeAttribute('hidden');
+        banner.classList.remove('hidden');
+      }
+      if (summaryBox) {
+        summaryBox.setAttribute('hidden', '');
+        summaryBox.classList.add('hidden');
+      }
+      if (firstInvalidEl) {
+        firstInvalidEl.focus();
+      }
+      return;
+    }
+
+    if (banner) {
+      banner.textContent = '';
+      banner.setAttribute('hidden', '');
+      banner.classList.add('hidden');
+    }
+
+    if (submitBtn) {
+      submitBtn.setAttribute('disabled', 'true');
+      submitBtn.setAttribute('aria-busy', 'true');
+      if (submitLabel) submitLabel.textContent = 'Preparing Enquiry Summary...';
+    }
+
+    const collectedRows = [];
+    fields.forEach((cfg) => {
+      const el = getFieldEl(cfg);
+      if (!el) return;
+      const val = (el.value || '').trim();
+      if (val) {
+        collectedRows.push({ label: cfg.label, value: val });
+      }
+    });
+
+    const marketingCheckbox = form.querySelector('[data-marketing-consent]');
+    const marketingOptIn = Boolean(marketingCheckbox && marketingCheckbox.checked);
+
+    window.setTimeout(() => {
+      if (submitBtn) {
+        submitBtn.removeAttribute('disabled');
+        submitBtn.removeAttribute('aria-busy');
+        if (submitLabel) submitLabel.textContent = originalBtnText;
+      }
+      renderSummary(collectedRows, marketingOptIn);
+    }, 220);
+  });
+}

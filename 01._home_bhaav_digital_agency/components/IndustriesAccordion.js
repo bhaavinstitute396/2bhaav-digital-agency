@@ -1,11 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import htm from 'htm';
-import { INDUSTRIES_DATA } from './digitalMarketingData.js';
+import { INDUSTRIES_DATA } from './digitalMarketingData.js?v=20261226-5';
 import {
   ACCORDION_BODY_VARIANTS,
   INDUSTRY_IMAGE_VARIANTS
-} from './motionVariants.js';
+} from './motionVariants.js?v=20261226-5';
 
 const html = htm.bind(React.createElement);
 

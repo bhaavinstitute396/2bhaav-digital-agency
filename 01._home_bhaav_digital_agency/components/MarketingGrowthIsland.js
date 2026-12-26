@@ -2,16 +2,14 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import htm from 'htm';
-import DigitalMarketingHero from './DigitalMarketingHero.js';
-import IndustriesAccordion from './IndustriesAccordion.js';
-import SmartIndustryDiscovery from './SmartIndustryDiscovery.js';
+import IndustriesAccordion from './IndustriesAccordion.js?v=20261226-5';
+import SmartIndustryDiscovery from './SmartIndustryDiscovery.js?v=20261226-5';
 
 const html = htm.bind(React.createElement);
 
 function MarketingGrowthIsland() {
   return html`
     <${MotionConfig} reducedMotion="user">
-      <${DigitalMarketingHero} />
       <${IndustriesAccordion} />
       <${SmartIndustryDiscovery} />
     </${MotionConfig}>

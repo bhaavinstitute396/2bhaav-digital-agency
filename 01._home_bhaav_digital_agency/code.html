@@ -1028,7 +1028,7 @@
         </div>
       </section>
 
-      <!-- 3B. Animated Digital Marketing Hero + Interactive Industries Accordion (React 18 + Framer Motion Island) -->
+      <!-- 3B. Interactive Industries Accordion & Smart Industry Discovery (React 18 + Framer Motion Island) -->
       <div id="digital-marketing-react-root"></div>
 
       <!-- 4. Why Choose Bhaav -->
@@ -1843,7 +1843,7 @@
       function loadIsland() {
         if (loaded) return;
         loaded = true;
-        import('./components/MarketingGrowthIsland.js');
+        import('./components/MarketingGrowthIsland.js?v=20261226-5');
       }
       var hasIntent = location.search.includes('industry=') || location.hash === '#smart-industry-discovery';
       if (hasIntent) { loadIsland(); return; }

@@ -81,6 +81,15 @@ const BHAAV_ART = {
     gloss: 0.2,
     veins: 0,
   },
+  banjara: {
+    style: "marble",
+    colors: ["#FFFFFF", "#EBF1FF", "#087FE5", "#080B63", "#FF5A1F", "#F4F8FC"],
+    scale: 0.7,
+    warp: 2.3,
+    angle: -0.48,
+    gloss: 0.26,
+    veins: 0.1,
+  },
 };
 
 function getFolderWidth(viewportWidth) {
@@ -92,6 +101,18 @@ function getFolderWidth(viewportWidth) {
 
 function triggerPortfolioPreview(item) {
   if (!item) return;
+  if (item.embedUrl && typeof window.openPortfolioMediaLightbox === "function") {
+    window.openPortfolioMediaLightbox({
+      type: "embed",
+      embedUrl: item.embedUrl,
+      externalUrl: item.externalUrl || "",
+      title: item.previewTitle || item.name,
+      category: item.previewCategory || "Instagram Reel",
+      description: item.previewDescription || "",
+      counter: item.counter || "REEL",
+    });
+    return;
+  }
   if (item.videoSrc && typeof window.openPortfolioMediaLightbox === "function") {
     window.openPortfolioMediaLightbox({
       type: "video",
@@ -104,10 +125,11 @@ function triggerPortfolioPreview(item) {
     });
     return;
   }
-  if (item.image && typeof window.openPortfolioMediaLightbox === "function") {
+  const fullImg = item.previewImage || item.image;
+  if (fullImg && typeof window.openPortfolioMediaLightbox === "function") {
     window.openPortfolioMediaLightbox({
       type: "image",
-      src: item.image,
+      src: fullImg,
       alt: item.alt || item.name,
       title: item.previewTitle || item.name,
       category: item.previewCategory || "Project Deliverable",
@@ -387,6 +409,145 @@ const PROJECT_FOLDERS = [
         onSelect: () => {
           window.location.href = "../07._contact_us_bhaav_digital_agency/code.html#enquiry-form";
         },
+      },
+    ],
+  },
+  {
+    id: "folder-anil-banjara-dwarka",
+    label: "Banjara Market Dwarka Sector 7",
+    meta: "Handicraft & Decor · @anil_banjara_dwarka_sec_7",
+    websiteUrl: "https://sites.google.com/view/banjara-market-dwarka?usp=sharing",
+    links: [
+      {
+        label: "Visit Website",
+        href: "https://sites.google.com/view/banjara-market-dwarka?usp=sharing",
+        primary: true,
+      },
+      {
+        label: "View Instagram",
+        href: "https://www.instagram.com/anil_banjara_dwarka_sec_7/",
+      },
+      {
+        label: "View Google Business Profile",
+        href: "https://share.google/lDez3nt3yv2XLinuI",
+      },
+    ],
+    services: [
+      "Meta Ads Management",
+      "Google Ads Management",
+      "Social Media Management",
+      "Website Development",
+      "Website Management",
+    ],
+    tone: "light",
+    art: BHAAV_ART.banjara,
+    seed: 43,
+    labelPlacement: "bottom-left",
+    appearDelay: 320,
+    files: [
+      {
+        name: "Storefront Signage",
+        meta: "Photo · Dwarka Sec 7",
+        image: "images/portfolio/anil-banjara-dwarka/thumbnails/store-front-owner-thumb.webp",
+        alt: "Banjara Market Dwarka Sector 7 entrance banner signage",
+        previewImage: "images/portfolio/anil-banjara-dwarka/photos/store-front-owner.webp",
+        previewTitle: "Banjara Market Dwarka Sector 7 — Storefront",
+        previewCategory: "Google Business Profile Photo",
+        previewDescription:
+          "Genuine entrance signage at C-229, Main Rd, Dada Dev Colony, Sector 7 Dwarka, New Delhi 110077.",
+        counter: "01 / 04",
+      },
+      {
+        name: "Buddha & Decor Reel ▶",
+        meta: "Instagram Reel · Embed",
+        image: "images/portfolio/anil-banjara-dwarka/thumbnails/reel-preview-thumb-1.webp",
+        alt: "Buddha statue and home decor Reel preview from Banjara Market Dwarka Sector 7",
+        embedUrl: "https://www.instagram.com/reel/DhZfC8iTfeo/embed/",
+        externalUrl: "https://www.instagram.com/anil_banjara_dwarka_sec_7/reel/DhZfC8iTfeo/",
+        previewTitle: "Banjara Market Dwarka Sector 7 — Decor Reel",
+        previewCategory: "Instagram Reel · Official Embed",
+        previewDescription:
+          "Authorized Instagram Reel preview highlighting handcrafted decor, mirrors, and furniture at @anil_banjara_dwarka_sec_7.",
+        counter: "REEL · EMBED",
+      },
+      {
+        name: "Handcrafted Owl Decor",
+        meta: "Photo · Product",
+        image: "images/portfolio/anil-banjara-dwarka/thumbnails/home-decor-collection-1-thumb.webp",
+        alt: "Handcrafted black and gold owl home decor showpiece from Banjara Market Dwarka",
+        previewImage: "images/portfolio/anil-banjara-dwarka/photos/home-decor-collection-1.webp",
+        previewTitle: "Home Decor Collection — Owl Trio Showpiece",
+        previewCategory: "Product Photography · GBP",
+        previewDescription:
+          "Product photograph featured in the Google Business Profile gallery for Banjara Market Dwarka Sector 7.",
+        counter: "03 / 04",
+      },
+      {
+        name: "Official Website View",
+        meta: "Visit Website ↗",
+        image: "images/portfolio/anil-banjara-dwarka/screenshots/desktop-website-home.webp",
+        href: "https://sites.google.com/view/banjara-market-dwarka?usp=sharing",
+        alt: "Banjara Market Dwarka Sector 7 official website desktop screenshot",
+      },
+    ],
+    menu: [
+      {
+        label: "Play Settee & Stools Reel",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            embedUrl: "https://www.instagram.com/reel/DhCQflNTcgP/embed/",
+            externalUrl: "https://www.instagram.com/anil_banjara_dwarka_sec_7/reel/DhCQflNTcgP/",
+            previewTitle: "3-Seater Settee Bench & Wooden Stools — Reel",
+            previewCategory: "Instagram Reel · Official Embed",
+            previewDescription:
+              "Reel from @anil_banjara_dwarka_sec_7 showcasing settee benches, stools, cushions, and wall decor.",
+            counter: "REEL · EMBED",
+          }),
+      },
+      {
+        label: "View Interior Ceramic Aisle",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/anil-banjara-dwarka/photos/market-interior-display.webp",
+            previewTitle: "Market Interior — Ceramic & Decor Display",
+            previewCategory: "Store Interior · GBP",
+            previewDescription:
+              "Inside display of ceramic tableware, planters, cushions, and decor showcased across social campaigns.",
+            counter: "INTERIOR",
+          }),
+      },
+      {
+        label: "View Krishna Sculpture Photo",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/anil-banjara-dwarka/photos/home-decor-collection-2.webp",
+            previewTitle: "Handcrafted Krishna Peacock Sculpture",
+            previewCategory: "Product Photography · GBP",
+            previewDescription:
+              "Authentic decorative sculpture photo from Banjara Market Dwarka Sector 7.",
+            counter: "PHOTO",
+          }),
+      },
+      {
+        label: "View Mobile Website UI",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/anil-banjara-dwarka/screenshots/mobile-website-home.webp",
+            previewTitle: "Mobile Website Preview (390px)",
+            previewCategory: "Website Development",
+            previewDescription:
+              "Mobile view of sites.google.com/view/banjara-market-dwarka.",
+            counter: "MOBILE UI",
+          }),
+      },
+      {
+        label: "View Instagram Profile ↗",
+        onSelect: () =>
+          window.open("https://www.instagram.com/anil_banjara_dwarka_sec_7/", "_blank", "noopener,noreferrer"),
+      },
+      {
+        label: "Open Google Business Profile ↗",
+        onSelect: () => window.open("https://share.google/lDez3nt3yv2XLinuI", "_blank", "noopener,noreferrer"),
       },
     ],
   },
@@ -755,7 +916,32 @@ function PortfolioGlassFoldersShowcase() {
                   ),
                 )
               : null,
-            folder.websiteUrl
+            Array.isArray(folder.links) && folder.links.length
+              ? React.createElement(
+                  "div",
+                  { className: "flex flex-wrap items-center justify-center gap-2 pt-0.5" },
+                  folder.links.map((lnk) =>
+                    React.createElement(
+                      "a",
+                      {
+                        key: lnk.href,
+                        href: lnk.href,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        className: lnk.primary
+                          ? "inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label text-xs font-semibold shadow-sm hover:bg-primary-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                          : "inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-surface border border-outline-variant text-primary-navy font-label text-xs font-semibold hover:border-primary hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                      },
+                      React.createElement("span", null, lnk.label),
+                      React.createElement(
+                        "span",
+                        { className: "material-symbols-outlined text-[14px]", "aria-hidden": "true" },
+                        "open_in_new",
+                      ),
+                    ),
+                  ),
+                )
+              : folder.websiteUrl
               ? React.createElement(
                   "a",
                   {

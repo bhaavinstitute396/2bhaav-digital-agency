@@ -692,6 +692,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <video id="lightbox-video" hidden controls playsinline preload="metadata" class="hidden max-h-[72vh] max-w-[86vw] sm:max-w-[82vw] w-auto h-auto rounded-lg shadow-2xl border border-white/15 bg-black"></video>
 
+      <div id="lightbox-embed-wrap" hidden class="hidden flex-col items-center justify-center gap-3 w-full max-w-[400px] h-[72vh] max-h-[640px]">
+        <iframe id="lightbox-embed" title="Authorized client Reel preview" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen class="w-full flex-1 rounded-xl border border-white/20 bg-white"></iframe>
+        <a id="lightbox-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-bright-blue transition-colors">
+          <span>Open Original Reel on Instagram</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+
       <button id="lightbox-next" type="button" aria-label="Next project image" class="absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 text-white hover:bg-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
         <span class="material-symbols-outlined text-[26px]" aria-hidden="true">chevron_right</span>
       </button>
@@ -954,6 +962,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var lightbox = document.getElementById('portfolio-lightbox');
       var lbImg = document.getElementById('lightbox-img');
       var lbVideo = document.getElementById('lightbox-video');
+      var lbEmbedWrap = document.getElementById('lightbox-embed-wrap');
+      var lbEmbed = document.getElementById('lightbox-embed');
+      var lbExternalLink = document.getElementById('lightbox-external-link');
       var lbTitle = document.getElementById('lightbox-title');
       var lbCat = document.getElementById('lightbox-category');
       var lbCounter = document.getElementById('lightbox-counter');
@@ -967,12 +978,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var lastTrigger = null;
 
       function stopLightboxVideo() {
-        if (!lbVideo) return;
-        try { lbVideo.pause(); } catch (err) {}
-        lbVideo.removeAttribute('src');
-        lbVideo.load();
-        lbVideo.setAttribute('hidden', '');
-        lbVideo.classList.add('hidden');
+        if (lbVideo) {
+          try { lbVideo.pause(); } catch (err) {}
+          lbVideo.removeAttribute('src');
+          lbVideo.load();
+          lbVideo.setAttribute('hidden', '');
+          lbVideo.classList.add('hidden');
+        }
+        if (lbEmbedWrap) {
+          lbEmbedWrap.setAttribute('hidden', '');
+          lbEmbedWrap.classList.add('hidden');
+          lbEmbedWrap.classList.remove('flex');
+        }
+        if (lbEmbed) {
+          lbEmbed.src = 'about:blank';
+        }
       }
 
       function renderLightbox(idx) {
@@ -1009,7 +1029,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         lbStandaloneMode = true;
         if (lbPrev) lbPrev.classList.add('hidden');
         if (lbNext) lbNext.classList.add('hidden');
-        if (media.type === 'video' && lbVideo) {
+        if (media.type === 'embed' && lbEmbedWrap && lbEmbed) {
+          stopLightboxVideo();
+          if (lbImg) {
+            lbImg.setAttribute('hidden', '');
+            lbImg.classList.add('hidden');
+          }
+          lbEmbedWrap.removeAttribute('hidden');
+          lbEmbedWrap.classList.remove('hidden');
+          lbEmbedWrap.classList.add('flex');
+          lbEmbed.src = media.embedUrl;
+          if (lbExternalLink) {
+            lbExternalLink.href = media.externalUrl || media.embedUrl;
+            lbExternalLink.hidden = !media.externalUrl;
+          }
+        } else if (media.type === 'video' && lbVideo) {
+          stopLightboxVideo();
           if (lbImg) {
             lbImg.setAttribute('hidden', '');
             lbImg.classList.add('hidden');
@@ -1128,7 +1163,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateProjectInfo(0);
     })();
   </script>
-  <script type="module" src="./components/PortfolioGlassFoldersIsland.js"></script>
+  <script type="module" src="./components/PortfolioGlassFoldersIsland.js?v=20261226-3"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-3"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustriesMegaMenu.js?v=20261226-3"></script>
 

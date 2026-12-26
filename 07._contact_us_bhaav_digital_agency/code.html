@@ -25,6 +25,7 @@
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/liquid-glass-navbar.css?v=20261226-3">
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/fuzzy-gaze-footer.css?v=20261226-1">
   <link rel="modulepreload" href="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-3">
   <script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".nimbus-item"},"eagerness":"eager"}],"prerender":[{"source":"document","where":{"selector_matches":".nimbus-item"},"eagerness":"moderate"}]}</script>
   <link rel="preconnect" href="https://esm.sh" crossorigin>
@@ -495,9 +496,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Shared Footer -->
-    <footer class="relative bg-primary-navy text-white border-t border-outline-variant overflow-hidden" aria-label="Site footer" style="background-image: linear-gradient(180deg, rgba(7, 11, 48, 0.72) 0%, rgba(7, 11, 48, 0.65) 46%, rgba(7, 11, 48, 0.84) 100%), url('../01._home_bhaav_digital_agency/images/optimized/bhaav-office-footer.webp'); background-size: cover; background-position: 51% 44%; background-repeat: no-repeat;">
-      <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-10 lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 md:gap-8 lg:gap-gutter-xl items-start" style="text-shadow: 0 1px 2px rgba(4, 7, 30, 0.55);">
-        <div class="md:col-span-2 lg:col-span-4 flex flex-col gap-gutter-md">
+    <footer data-fgf-footer="true" class="fgf-bhaav-footer text-white border-t border-outline-variant" aria-label="Site footer">
+      <div class="fgf-stage" aria-hidden="true">
+        <div class="fgf-art" data-fgf-art>
+          <img class="fgf-img" src="../01._home_bhaav_digital_agency/images/fuzzy-gaze-footer/creature.webp" srcset="../01._home_bhaav_digital_agency/images/fuzzy-gaze-footer/creature-960.webp 960w, ../01._home_bhaav_digital_agency/images/fuzzy-gaze-footer/creature.webp 1536w" sizes="max(100vw, 640px)" width="1536" height="1024" alt="" decoding="async" draggable="false" style="max-width: none;">
+          <span class="fgf-eye" style="left: 38.93%; top: 44.23%; width: 9.12%;">
+            <span class="fgf-rim"></span>
+            <span class="fgf-ball">
+              <span class="fgf-pupil"></span>
+              <span class="fgf-shade"></span>
+            </span>
+          </span>
+          <span class="fgf-eye" style="left: 51.85%; top: 44.23%; width: 9.12%;">
+            <span class="fgf-rim"></span>
+            <span class="fgf-ball">
+              <span class="fgf-pupil"></span>
+              <span class="fgf-shade"></span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl pt-10 pb-48 md:pt-12 md:pb-52 lg:pt-14 lg:pb-60 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+        <div class="md:col-span-2 lg:col-span-4 fgf-panel rounded-2xl p-5 lg:p-6 flex flex-col gap-gutter-md">
           <a href="../01._home_bhaav_digital_agency/code.html" class="inline-flex bg-surface p-2 rounded self-start shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300" aria-label="Bhaav Digital Agency Home">
             <img src="../01._home_bhaav_digital_agency/images/optimized/bhaav-logo.webp" alt="Bhaav Digital Agency logo" width="150" height="150" loading="lazy" decoding="async" class="h-12 w-auto object-contain">
           </a>
@@ -512,7 +533,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
         </div>
 
-        <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <div class="lg:col-span-2 fgf-panel rounded-2xl p-5 lg:p-6 flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-md text-white">Quick Links</h3>
           <ul class="flex flex-col gap-1.5 font-body text-body-sm text-white/90">
             <li><a href="../01._home_bhaav_digital_agency/code.html" class="inline-block py-0.5 hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 rounded">Home</a></li>
@@ -525,7 +546,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </ul>
         </div>
 
-        <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <div class="lg:col-span-3 fgf-panel rounded-2xl p-5 lg:p-6 flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-md text-white">Our Services</h3>
           <ul class="flex flex-col gap-1.5 font-body text-body-sm text-white/90">
             <li><a href="../03._services_bhaav_digital_agency/code.html#digital-marketing" class="inline-block py-0.5 hover:text-sky-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 rounded">Digital Marketing</a></li>
@@ -539,7 +560,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </ul>
         </div>
 
-        <div class="md:col-span-2 lg:col-span-3 flex flex-col gap-gutter-sm">
+        <div class="md:col-span-2 lg:col-span-3 fgf-panel rounded-2xl p-5 lg:p-6 flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-md text-white">Contact Information</h3>
           <p class="font-body text-body-sm font-medium text-white">Bhaav Institute of Digital Azadi / Bhaav Digital Agency</p>
           <p class="font-body text-body-sm text-white/90 leading-relaxed">396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India.</p>
@@ -575,8 +596,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
       </div>
-      <div class="relative z-10 border-t border-white/20 py-gutter-md" style="text-shadow: 0 1px 2px rgba(4, 7, 30, 0.55);">
-        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-white/85 text-center sm:text-left">
+
+      <div class="relative z-10 fgf-bottom-bar py-gutter-md">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-white/90 text-center sm:text-left">
           <span>Bhaav Digital Agency — New Delhi, India</span>
           <div class="flex flex-wrap items-center justify-center sm:justify-end gap-gutter-md">
             <span>Your Complete Digital Growth Partner</span>
@@ -623,6 +645,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-3"></script>
+  <script type="module" src="../01._home_bhaav_digital_agency/components/FuzzyGazeFooterBg.js?v=20261226-1"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustriesMegaMenu.js?v=20261226-3"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustryEnquiryBridge.js"></script>
 

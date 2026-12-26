@@ -1,0 +1,169 @@
+/* Bhaav Institute of Digital Azadi — Genuine Google Reviews Section */
+.gr-viewport {
+  overflow: hidden;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.gr-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+  align-items: stretch;
+}
+
+.gr-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .gr-slide {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gr-slide {
+    flex: 0 0 calc((100% - 48px) / 3);
+  }
+}
+
+.gr-card {
+  width: 100%;
+  min-height: 296px;
+  background: #FFFFFF;
+  border: 1px solid #DFE2F2;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 8px 24px -16px rgba(8, 11, 99, .14), 0 2px 6px rgba(8, 11, 99, .04);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gr-card:hover {
+  border-color: rgba(0, 71, 184, .35);
+  box-shadow: 0 14px 32px -18px rgba(8, 11, 99, .2), 0 4px 10px rgba(0, 71, 184, .06);
+}
+
+.gr-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #151B2B;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.gr-text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gr-read-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #0047B8;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 150ms ease;
+}
+
+.gr-read-btn:hover {
+  color: #080B63;
+  text-decoration: underline;
+}
+
+.gr-read-btn:focus-visible {
+  outline: 2px solid #0047B8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.gr-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid #C0C6DC;
+  background: #FFFFFF;
+  color: #080B63;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.gr-nav-btn:hover:not(:disabled) {
+  background: #0047B8;
+  border-color: #0047B8;
+  color: #FFFFFF;
+}
+
+.gr-nav-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.gr-nav-btn:focus-visible {
+  outline: 2px solid #0047B8;
+  outline-offset: 2px;
+}
+
+.gr-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  border: 0;
+  padding: 0;
+  background: #C0C6DC;
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.gr-dot[aria-current="true"] {
+  width: 24px;
+  background: #0047B8;
+}
+
+.gr-dot:focus-visible {
+  outline: 2px solid #0047B8;
+  outline-offset: 2px;
+}
+
+.gr-progress-track {
+  width: 120px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #DFE2F2;
+  overflow: hidden;
+}
+
+.gr-progress-fill {
+  height: 100%;
+  background: #0047B8;
+  border-radius: 9999px;
+  transition: width 280ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-track,
+  .gr-dot,
+  .gr-progress-fill,
+  .gr-card {
+    transition: none !important;
+  }
+}

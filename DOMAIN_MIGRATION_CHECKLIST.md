@@ -26,12 +26,12 @@ In the `<script type="application/ld+json">` blocks across `01`–`07`:
 - [ ] Update `llms.txt` links to full `https://<FINAL_DOMAIN>/...` URLs (or keep relative if preferred, though absolute URLs are clearer for external AI crawlers).
 
 ## 4. Agency Contact & Brand Placeholders (Non-Domain Launch Items)
-- [ ] Replace `Email: [Editable Email Placeholder]` in all 7 footers and `[Editable Email Placeholder — Add Official Email]` on `07._contact_us_bhaav_digital_agency/code.html` with the official domain email (e.g., `mailto:...`), and optionally add `"email"` to JSON-LD `LocalBusiness`.
-- [ ] Replace `#linkedin` and `#youtube` placeholder links in all 7 footers with verified social profile URLs (and add them to JSON-LD `"sameAs"`).
-- [ ] Replace `01` testimonial `"Design Placeholder"` items and `02` team placeholder note when final copy/assets are ready.
+- [ ] Add official domain email (`mailto:...`) across all 7 footers, `07._contact_us_bhaav_digital_agency/code.html`, and JSON-LD `"email"` once the domain mailbox is provisioned.
+- [ ] Add verified LinkedIn / YouTube channel URLs to footers and JSON-LD `"sameAs"` once official profiles are created (verified Instagram `@bhaavinstitutedigital_agency`, WhatsApp `+91 92663 47226`, and Paschim Vihar Google Maps are already live).
+- [ ] Replace `01._home_bhaav_digital_agency/code.html` sample testimonial placeholder slots when verified client reviews are supplied.
+- [ ] Add Google Search Console / Bing Webmaster Tools HTML verification meta tag and GA4 / GTM container ID only when approved by the account owner.
 
-## 5. Hosting, HTTPS & Production Build Checks
-- [ ] Serve over HTTPS (`https://`) with HTTP → HTTPS redirect and HSTS enabled.
-- [ ] Configure server/CDN gzip or Brotli compression, `Cache-Control` headers, and `image/webp` / `video/mp4` MIME types.
-- [ ] Ensure clean URLs or folder routing matches your hosting rules (if renaming `01._home_bhaav_digital_agency/code.html` to clean slugs like `/about`, `/services`, etc., update all internal relative links, `IndustriesMegaMenu.js`, `IndustriesAccordion.js`, `SmartIndustryDiscovery.js`, `industriesDiscoveryData.js`, and `sitemap.xml` together).
-- [ ] Re-verify `og:url`, canonical tags, `sitemap.xml`, `robots.txt`, and Google Rich Results Test after DNS goes live.
+## 5. Hosting, HTTPS & Security Headers (`vercel.json` Prepared)
+- [x] `vercel.json` included with security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and static asset `Cache-Control` rules (`images/`, `videos/optimized/`, `.js`, `.html`).
+- [ ] Serve over HTTPS (`https://`) with HTTP → HTTPS redirect, Brotli/Gzip compression, and HSTS enabled at CDN/registrar level.
+- [ ] Submit `https://<FINAL_DOMAIN>/sitemap.xml` in Google Search Console and Bing Webmaster Tools after DNS goes live.

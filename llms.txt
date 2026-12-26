@@ -1,19 +1,39 @@
 # Bhaav Digital Agency
 
-> Full-service digital agency, podcast production studio, and business solutions partner in Paschim Vihar, New Delhi, India.
+> Bhaav Institute of Digital Azadi / Bhaav Digital Agency is a full-service digital marketing agency, web and application development partner, in-house video podcast studio, AI business automation provider, and GST business services consultancy in Paschim Vihar, New Delhi, India.
 
-## Verified Contact & Location
-- Address: Pillar No. 54, Bhera Enclave, 396, 1st Floor, Near Radisson Blu Hotel, Paschim Vihar, New Delhi, Delhi – 110087, India
+## Verified Business Identity & Contact (NAP)
+- Brand Names: Bhaav Digital Agency / Bhaav Institute of Digital Azadi
+- Location: Pillar No. 54, Bhera Enclave, 396, 1st Floor, Near Radisson Blu Hotel, Paschim Vihar, New Delhi, Delhi – 110087, India
+- Service Area: Paschim Vihar, West Delhi, New Delhi, Delhi NCR, and Pan-India
 - Phone / WhatsApp: +91 92663 47226
 - Instagram: https://www.instagram.com/bhaavinstitutedigital_agency/
 
+## Core Service Capabilities
+- Digital Marketing: SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Social Media Management, Google Ads, Meta Ads, YouTube Ads, and lead generation campaigns.
+- Website & Application Development: Business websites, responsive e-commerce platforms, conversion landing pages, custom web applications, and Android mobile apps.
+- Creative Design & Branding: Logo design, visual brand identity systems, social media creatives, pitch decks, and brochures.
+- Video Production & Bhaav Podcast Studio: Multi-camera 4K podcast recording, studio audio engineering, full-episode video editing, short-form Reels/Shorts, promotional brand films, and product photography.
+- AI & Business Automation: WhatsApp Business API workflows, AI calling agents, lead routing, and CRM/process automation.
+- GST & Business Solutions: GST registration, monthly/quarterly return filing, GST notice handling, cancellation support, ITR filing, accounting/bookkeeping, company registration, and MSME (Udyam) registration.
+
+## Selected Real Client Portfolio
+- Navjyoti Steel (`https://navjyotisteel.com/`): Website Development, E-commerce Development, Social Media Management.
+- The Plum Cottage (`https://www.theplum.co.in/`): Website Development, Social Media Management.
+- PIOR Beverages (`https://piorbeverages.com/`): Website Development, Social Media Management.
+- Evans Healthcare (`https://evanshealthcare.in/`): Website Development.
+- Additional Agency Case Slots: NWI Homes, B.S. Tailor Advocate, Shivi Business Solutions, and Bhaav Institute & Podcast Studio.
+
 ## Pages
-- [Home](01._home_bhaav_digital_agency/code.html): Overview of digital marketing, website & app development, creative branding, video production, AI automation, podcast studio, and GST services.
-- [About Us](02._about_us_bhaav_digital_agency/code.html): Agency background, approach, and mission.
-- [Services](03._services_bhaav_digital_agency/code.html): Detailed service directory with search across digital marketing, web/app development, creative design, video production, AI automation, and migration services.
-- [Portfolio](04._portfolio_bhaav_digital_agency/code.html): Completed client project showcase including NWI Homes, B.S. Tailor, and Shivi Business Solutions.
-- [Bhaav Podcast Studio](05._bhaav_podcast_studio/code.html): Multi-camera video podcast recording, audio production, editing, short-form reels, and studio session booking.
-- [GST & Business Services](06._gst_business_services/code.html): GST registration, filing, compliance, and business registration support.
-- [Contact Us](07._contact_us_bhaav_digital_agency/code.html): Direct enquiry form, Paschim Vihar office details, and WhatsApp consultation handoff.
-- [Privacy Policy](legal/privacy-policy.html): Static site enquiry handling and privacy disclosures.
-- [Terms of Service](legal/terms.html): Website terms and consultation disclosures.
+- [Home](01._home_bhaav_digital_agency/code.html): Agency overview, 8 service capabilities, interactive industry discovery, workflow stages, studio/GST highlights, and agency FAQs.
+- [About Us](02._about_us_bhaav_digital_agency/code.html): Story, mission, vision, working philosophy, and integrated growth team overview.
+- [Services](03._services_bhaav_digital_agency/code.html): Full searchable directory across Digital Marketing, Web & App Development, Creative Branding, Video Production, AI Automation, and Website Migration.
+- [Portfolio](04._portfolio_bhaav_digital_agency/code.html): Interactive Glass Folder showcase, 3D coverflow gallery, category filters, and client project case studies.
+- [Bhaav Podcast Studio](05._bhaav_podcast_studio/code.html): Featured YouTube episode, optimized 9:16 Reels gallery, equipment specs, 4-step studio booking process, and WhatsApp/booking form.
+- [GST & Business Services](06._gst_business_services/code.html): Compliance services for startups and SMBs with local consultation request form.
+- [Contact Us](07._contact_us_bhaav_digital_agency/code.html): Paschim Vihar office contact, on-demand interactive Google Map, direct WhatsApp handoff, and project enquiry form.
+- [Privacy Policy](legal/privacy-policy.html): Static browser-side enquiry handling and third-party embed disclosure.
+- [Terms of Service](legal/terms.html): Informational scope and intellectual property terms.
+
+## Note on Production Domain
+This staging repository uses domain-independent relative paths until the final production custom domain is configured; canonical URLs, `og:url`, and `sitemap.xml` are intentionally pending final domain confirmation.

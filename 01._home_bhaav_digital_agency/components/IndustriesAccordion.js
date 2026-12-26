@@ -153,7 +153,10 @@ export default function IndustriesAccordion() {
                             <img
                               src=${industry.image}
                               alt=${industry.alt}
+                              width="1248"
+                              height="832"
                               loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -182,7 +185,10 @@ export default function IndustriesAccordion() {
                     <img
                       src=${activeVisual.image}
                       alt=${activeVisual.alt}
+                      width="1248"
+                      height="832"
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     <div

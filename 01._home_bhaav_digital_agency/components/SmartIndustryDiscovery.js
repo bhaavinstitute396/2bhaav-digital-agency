@@ -141,7 +141,10 @@ export default function SmartIndustryDiscovery() {
                       <img
                         src=${industry.image}
                         alt=${industry.alt}
+                        width="48"
+                        height="48"
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
@@ -205,6 +208,10 @@ export default function SmartIndustryDiscovery() {
                       key=${selectedIndustry.image}
                       src=${selectedIndustry.image}
                       alt=${selectedIndustry.alt}
+                      width="1248"
+                      height="832"
+                      loading="lazy"
+                      decoding="async"
                       initial=${reduceMotion ? false : { scale: 1.05, opacity: 0.85 }}
                       animate=${reduceMotion ? undefined : { scale: 1, opacity: 1 }}
                       transition=${{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

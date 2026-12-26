@@ -1,5 +1,5 @@
-/* Scoped styles for FuzzyGazeFooter background layer on Bhaav Digital Agency footer */
-.fgf-bhaav-footer {
+/* Scoped styles for FuzzyGaze creature background layer (Footer + Contact Workspace) */
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) {
   --fgf-bg: #90acf7;
   --fgf-crown: 0.161;
   --fgf-chin: 0.5791;
@@ -11,7 +11,7 @@
   background-color: var(--fgf-bg);
 }
 
-.fgf-bhaav-footer .fgf-stage {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-stage {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -20,7 +20,7 @@
   overflow: hidden;
 }
 
-.fgf-bhaav-footer .fgf-art {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art {
   position: absolute;
   left: 50%;
   bottom: -64px;
@@ -31,7 +31,7 @@
   user-select: none;
 }
 
-.fgf-bhaav-footer .fgf-img {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-img {
   position: absolute;
   inset: 0;
   display: block;
@@ -46,7 +46,7 @@
   mask-composite: intersect;
 }
 
-.fgf-bhaav-footer .fgf-eye {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-eye {
   --fgf-lid: 47%;
   position: absolute;
   aspect-ratio: 1;
@@ -56,11 +56,11 @@
   transition: opacity 0.35s ease;
 }
 
-.fgf-bhaav-footer .fgf-art[data-ready] .fgf-eye {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art[data-ready] .fgf-eye {
   opacity: 1;
 }
 
-.fgf-bhaav-footer .fgf-rim {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-rim {
   position: absolute;
   left: -113%;
   top: 0;
@@ -76,7 +76,7 @@
   transform: translateY(calc((var(--fgf-lid) - 3%) / 3.26));
 }
 
-.fgf-bhaav-footer .fgf-ball {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-ball {
   position: absolute;
   inset: 0;
   border-radius: 50%;
@@ -92,7 +92,7 @@
   clip-path: circle(160% at 50% calc(var(--fgf-lid) + 160%));
 }
 
-.fgf-bhaav-footer .fgf-pupil {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-pupil {
   position: absolute;
   left: 26.5%;
   top: 26.5%;
@@ -103,7 +103,7 @@
   transform: translate(0%, 14%);
 }
 
-.fgf-bhaav-footer .fgf-shade {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-shade {
   position: absolute;
   left: -110%;
   top: 0;
@@ -120,7 +120,7 @@
   transform: translateY(calc(var(--fgf-lid) / 3.2));
 }
 
-.fgf-bhaav-footer .fgf-panel {
+:is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-panel {
   background: rgba(8, 11, 99, 0.84);
   -webkit-backdrop-filter: blur(12px) saturate(1.15);
   backdrop-filter: blur(12px) saturate(1.15);
@@ -136,21 +136,21 @@
 }
 
 @container (max-width: 1023px) {
-  .fgf-bhaav-footer .fgf-art {
+  :is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art {
     width: clamp(560px, 102cqw, 820px);
     bottom: -44px;
   }
 }
 
 @container (max-width: 599px) {
-  .fgf-bhaav-footer .fgf-art {
+  :is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art {
     width: 600px;
     bottom: -36px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fgf-bhaav-footer .fgf-eye {
+  :is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-eye {
     transition: none;
   }
 }

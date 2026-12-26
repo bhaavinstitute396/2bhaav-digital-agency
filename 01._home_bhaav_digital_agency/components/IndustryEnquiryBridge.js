@@ -86,7 +86,7 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
         return `
           <label for="${safeId}" class="flex items-center gap-2.5 rounded-md border px-3 py-2.5 cursor-pointer transition-colors ${
             isChecked
-              ? 'border-primary bg-primary-container/60 text-primary-navy'
+              ? 'border-primary bg-primary-container text-primary-navy'
               : 'border-outline bg-surface-subtle text-on-surface hover:border-primary/60'
           }">
             <input
@@ -112,7 +112,7 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
           if (!parent) return;
           if (checkbox.checked) {
             parent.className =
-              'flex items-center gap-2.5 rounded-md border px-3 py-2.5 cursor-pointer transition-colors border-primary bg-primary-container/60 text-primary-navy';
+              'flex items-center gap-2.5 rounded-md border px-3 py-2.5 cursor-pointer transition-colors border-primary bg-primary-container text-primary-navy';
           } else {
             parent.className =
               'flex items-center gap-2.5 rounded-md border px-3 py-2.5 cursor-pointer transition-colors border-outline bg-surface-subtle text-on-surface hover:border-primary/60';

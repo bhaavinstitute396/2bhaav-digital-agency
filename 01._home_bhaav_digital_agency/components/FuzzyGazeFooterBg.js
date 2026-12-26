@@ -1,7 +1,7 @@
 /**
  * FuzzyGazeFooterBg.js
- * Vanilla ES module adaptation of @kedhareswer/fuzzy-gaze-footer eye-tracking,
- * idle-wandering, and blinking behavior for the static Bhaav Digital Agency footer.
+ * Shared ES module for @kedhareswer/fuzzy-gaze-footer eye-tracking, idle-wandering,
+ * and blinking across the site footer ([data-fgf-footer]) and Contact page ([data-fgf-surface]).
  */
 
 const DEFAULT_EYES = [
@@ -54,7 +54,44 @@ function blinkAt(t) {
   return 1 - ease((t - 120) / 150);
 }
 
-function mountFooterGaze(root) {
+const sharedPointer = { x: 0, y: 0, at: -1e9 };
+const wakeCallbacks = new Set();
+const cleanupCallbacks = new Set();
+let globalListenersAttached = false;
+
+function onGlobalPointer(e) {
+  sharedPointer.x = e.clientX;
+  sharedPointer.y = e.clientY;
+  sharedPointer.at = performance.now();
+}
+
+function onGlobalWake() {
+  wakeCallbacks.forEach((fn) => fn());
+}
+
+function onPageHide() {
+  cleanupCallbacks.forEach((fn) => fn());
+  cleanupCallbacks.clear();
+  wakeCallbacks.clear();
+  if (globalListenersAttached) {
+    window.removeEventListener('pointermove', onGlobalPointer);
+    window.removeEventListener('pointerdown', onGlobalPointer);
+    document.removeEventListener('visibilitychange', onGlobalWake);
+    window.removeEventListener('pagehide', onPageHide);
+    globalListenersAttached = false;
+  }
+}
+
+function ensureGlobalListeners() {
+  if (globalListenersAttached) return;
+  globalListenersAttached = true;
+  window.addEventListener('pointermove', onGlobalPointer, { passive: true });
+  window.addEventListener('pointerdown', onGlobalPointer, { passive: true });
+  document.addEventListener('visibilitychange', onGlobalWake);
+  window.addEventListener('pagehide', onPageHide);
+}
+
+function mountGazeSurface(root) {
   if (!root || root.dataset.fgfMounted === '1') return;
   const art = root.querySelector('[data-fgf-art]');
   const img = art ? art.querySelector('.fgf-img') : null;
@@ -77,19 +114,14 @@ function mountFooterGaze(root) {
     const pupils = eyeEls.map((el) => el.querySelector('.fgf-pupil'));
     if (!eyeEls.length || pupils.some((p) => !p)) return;
 
+    ensureGlobalListeners();
+
     const look = eyeEls.map(() => ({ x: 0, y: 0.12 }));
-    const pointer = { x: 0, y: 0, at: -1e9 };
     let wander = { x: 0, y: 0, until: 0 };
     let blinkStart = performance.now() + 1400 + Math.random() * 2200;
     let onScreen = false;
     let raf = 0;
     let last = performance.now();
-
-    const onMove = (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.at = performance.now();
-    };
 
     const wake = () => {
       if (onScreen && !document.hidden && !raf) {
@@ -105,7 +137,7 @@ function mountFooterGaze(root) {
       last = now;
       const box = art.getBoundingClientRect();
       if (box.width > 0 && box.height > 0) {
-        const idle = now - pointer.at > 2600;
+        const idle = now - sharedPointer.at > 2600;
         if (idle && now > wander.until) {
           wander = {
             x: (Math.random() - 0.5) * box.width * 0.9,
@@ -125,8 +157,8 @@ function mountFooterGaze(root) {
           const cx = box.left + eye.x * box.width;
           const cy = box.top + eye.y * box.height;
           const want = gazeFor(
-            (idle ? cx + wander.x : pointer.x) - cx,
-            (idle ? cy + wander.y : pointer.y) - cy,
+            (idle ? cx + wander.x : sharedPointer.x) - cx,
+            (idle ? cy + wander.y : sharedPointer.y) - cy,
             eye.r * 2 * box.width
           );
           const s = look[i];
@@ -158,9 +190,13 @@ function mountFooterGaze(root) {
     );
     io.observe(root);
 
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('pointerdown', onMove, { passive: true });
-    document.addEventListener('visibilitychange', wake);
+    wakeCallbacks.add(wake);
+    cleanupCallbacks.add(() => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      io.disconnect();
+      wakeCallbacks.delete(wake);
+    });
   }
 
   if (img.complete && img.naturalWidth > 0) {
@@ -170,4 +206,4 @@ function mountFooterGaze(root) {
   }
 }
 
-document.querySelectorAll('footer[data-fgf-footer]').forEach(mountFooterGaze);
+document.querySelectorAll('[data-fgf-footer], [data-fgf-surface]').forEach(mountGazeSurface);

@@ -24,8 +24,8 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/liquid-glass-navbar.css">
-  <link rel="modulepreload" href="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js">
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/liquid-glass-navbar.css?v=20261226-3">
+  <link rel="modulepreload" href="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-3">
   <script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".nimbus-item"},"eagerness":"eager"}],"prerender":[{"source":"document","where":{"selector_matches":".nimbus-item"},"eagerness":"moderate"}]}</script>
   <link rel="preconnect" href="https://esm.sh" crossorigin>
   <link rel="preload" as="image" href="images/optimized/image_1.webp" fetchpriority="high">
@@ -174,6 +174,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <a class="nimbus-item" href="../06._gst_business_services/code.html" aria-label="GST Business Services"><span class="nv-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.5v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9v-5l-7-3Z"></path><path d="m9.2 12 2 2 3.8-4"></path></svg></span><span class="nimbus-label">GST Business Services</span></a>
             <a class="nimbus-item" href="../07._contact_us_bhaav_digital_agency/code.html" aria-label="Contact Us"><span class="nv-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.2 3.6 5.4l2.7 6.8-2.7 6.4L21 12.2Zm-14.7 0H13"></path></svg></span><span class="nimbus-label">Contact Us</span></a>
           </nav>
+        <script>
+          (function () {
+            var m = document.getElementById('liquid-navbar-mount');
+            if (!m) return;
+            var nav = m.querySelector('.nimbus-nav');
+            var drop = nav && nav.querySelector('.nimbus-drop');
+            var items = nav ? nav.querySelectorAll('.nimbus-item') : null;
+            if (!nav || !drop || !items || !items.length) return;
+            var idx = parseInt(m.getAttribute('data-active-index') || '0', 10) || 0;
+            var curEl = items[idx];
+            if (!curEl || !curEl.offsetWidth) return;
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            var navType = (navEntry && navEntry.type) || 'navigate';
+            var fromIdx = null;
+            try {
+              var raw = sessionStorage.getItem('bhaav:navTransition');
+              if (raw) {
+                sessionStorage.removeItem('bhaav:navTransition');
+                if (!reduce && !document.prerendering && navType !== 'back_forward' && navType !== 'reload') {
+                  var d = JSON.parse(raw);
+                  if (d && typeof d.from === 'number' && d.to === idx && d.from !== idx && Date.now() - Number(d.ts || 0) < 2500) {
+                    fromIdx = d.from;
+                  }
+                }
+              }
+            } catch (e) {}
+            if (fromIdx !== null && items[fromIdx] && items[fromIdx].offsetWidth) {
+              var fromEl = items[fromIdx];
+              drop.style.width = fromEl.offsetWidth + 'px';
+              drop.style.transform = 'translate3d(' + fromEl.offsetLeft + 'px, 0, 0)';
+              nav.setAttribute('data-drop-pos', '1');
+              void drop.offsetWidth;
+              nav.setAttribute('data-drop-glide', '1');
+              requestAnimationFrame(function () {
+                drop.style.width = curEl.offsetWidth + 'px';
+                drop.style.transform = 'translate3d(' + curEl.offsetLeft + 'px, 0, 0)';
+              });
+            } else {
+              drop.style.width = curEl.offsetWidth + 'px';
+              drop.style.transform = 'translate3d(' + curEl.offsetLeft + 'px, 0, 0)';
+              nav.setAttribute('data-drop-pos', '1');
+            }
+          })();
+        </script>
         </div>
 
         <div class="flex items-center gap-gutter-sm">
@@ -2344,7 +2389,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
-  <script type="module" src="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js"></script>
-  <script type="module" src="../01._home_bhaav_digital_agency/components/IndustriesMegaMenu.js"></script>
+  <script type="module" src="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-3"></script>
+  <script type="module" src="../01._home_bhaav_digital_agency/components/IndustriesMegaMenu.js?v=20261226-3"></script>
 
 </body></html>

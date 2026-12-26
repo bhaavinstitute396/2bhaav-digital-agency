@@ -1,8 +1,10 @@
 /**
  * Shared Liquid Glass Navbar progressive-enhancement runtime across all 7 Bhaav Digital Agency pages.
- * Enhances the static pre-rendered .nimbus-nav DOM in-place (zero React/CDN wait, zero flash),
- * manages lightweight WebGL water physics + CSS fallback, preserves bfcache state on Back/Forward,
- * and glides smoothly across page transitions without blocking click navigation.
+ * Works together with the inline pre-paint positioning script inside <header> so:
+ *  - First Paint renders the exact pill & GPU transition immediately (zero DCL backward yank/flash)
+ *  - WebGL hands off seamlessly after any pre-paint glide finishes
+ *  - Idle frames stop requestAnimationFrame completely (zero continuous GPU drain)
+ *  - Browser Back/Forward (bfcache) and font/resize events stay pixel-aligned
  */
 
 const BHAAV_NAV_ITEMS = [
@@ -22,18 +24,33 @@ const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 const FRAG = `precision highp float;
 uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec4 uPill;
 uniform vec4 uBlob[6];uniform float uSy[6];uniform vec4 uRip[6];uniform vec3 uMouse;uniform float uDark;uniform float uAmb;
+uniform float uSatCount;uniform float uRipCount;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sdCap(vec2 p,vec4 B,float sy){p-=B.xy;p.y/=sy;p.x=max(abs(p.x)-B.z,0.);return(length(p)-B.w)*min(1.,sy);}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float dropD(vec2 p){float d=1e4;for(int i=0;i<6;i++){if(uBlob[i].w>.5){d=smin(d,sdCap(p,uBlob[i],uSy[i]),13.);}}return d;}
+float dropD(vec2 p){
+ float d=smin(sdCap(p,uBlob[0],uSy[0]),sdCap(p,uBlob[1],uSy[1]),13.);
+ if(uSatCount>.5){
+  for(int i=2;i<6;i++){if(uBlob[i].w>.5){d=smin(d,sdCap(p,uBlob[i],uSy[i]),13.);}}
+ }
+ return d;
+}
 float pillD(vec2 p){vec2 h=uPill.zw*.5;return sdRB(p-uPill.xy-h,h,h.y);}
 float lens(float d,float w){float t=clamp(-d/w,0.,1.);return sqrt(1.-(1.-t)*(1.-t));}
 float waves(vec2 p){float w=0.;
- for(int i=0;i<6;i++){vec4 R=uRip[i];if(R.w>0.){float x=length(p-R.xy)-R.z*240.;w+=R.w*exp(-R.z*1.7)*sin(x*.3)*exp(-x*x/700.);}}
- vec2 m=p-uMouse.xy;w+=uMouse.z*3.6*exp(-dot(m,m)/1000.);
- w+=uAmb*(sin(p.x*.05+uTime*1.2)*.45+sin(p.x*.13-uTime*.85+p.y*.2)*.25);return w;}
+ if(uRipCount>.5){
+  for(int i=0;i<6;i++){vec4 R=uRip[i];if(R.w>0.){float x=length(p-R.xy)-R.z*240.;w+=R.w*exp(-R.z*1.7)*sin(x*.3)*exp(-x*x/700.);}}
+ }
+ if(uMouse.z>.005){
+  vec2 m=p-uMouse.xy;w+=uMouse.z*3.6*exp(-dot(m,m)/1000.);
+ }
+ if(uAmb>.5){
+  w+=uAmb*(sin(p.x*.05+uTime*1.2)*.45+sin(p.x*.13-uTime*.85+p.y*.2)*.25);
+ }
+ return w;
+}
 float H(vec2 p){float dp=pillD(p);return lens(dp,uPill.w*.36)*2.4+lens(dropD(p),11.)*7.5+waves(p)*smoothstep(0.,7.,-dp);}
-float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c/3.;}
+float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<2;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c*.5;}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
  float dp=pillD(p);float dd=dropD(p);
@@ -44,21 +61,21 @@ void main(){
  float fres=clamp((1.-n.z)*4.,0.,1.);
  vec3 irid=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+fres*.85+p.x*.0028+uTime*.035));
  float pm=smoothstep(1.,-1.,dp);float dm=smoothstep(1.,-1.,dd)*smoothstep(1.,-2.,dp);
- float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.11+.07*uDark);
+ float sh=smoothstep(9.,-9.,dropD(p-vec2(0.,5.)))*(1.-dm)*pm*(.09+.06*uDark);
  vec3 c=vec3(0.,.14,.36)*sh;float a=sh;
- float pa=clamp(pm*(fres*.45+spec*.75+spec2),0.,1.);
+ float pa=clamp(pm*(fres*.42+spec*.72+spec2),0.,1.);
  c=mix(vec3(1.),irid,.45*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
- vec3 tint=mix(vec3(.76,.91,1.),vec3(.45,.76,1.),uDark);
+ vec3 tint=mix(vec3(.68,.87,.99),vec3(.45,.76,1.),uDark);
  float rim=dm*(1.-smoothstep(0.,8.,-dd));
  float cres=dm*smoothstep(.12,.55,dot(n.xy,normalize(vec2(.55,.85))))*smoothstep(0.,3.,-dd);
  float body=.5+.5*clamp(-n.y*3.,-1.,1.);
- float da=dm*(.34+.16*body)*(1.-.3*uDark);vec3 dc=mix(tint,vec3(1.),body*.6);
- float la=rim*.28;vec3 lc=mix(vec3(0.,.28,.72),vec3(.1,.55,.95),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
- la=clamp(cres*.7+smoothstep(.6,1.,cs)*.26*th*dm,0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
- la=clamp(dm*(spec*1.1+spec2*.45),0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
- la=dm*smoothstep(-2.,0.,dd)*.45;dc=mix(vec3(1.),irid,.35)*la+dc*(1.-la);da=la+da*(1.-la);
+ float da=dm*(.26+.14*body)*(1.-.28*uDark);vec3 dc=mix(tint,vec3(.96,.98,1.),body*.45);
+ float la=rim*.26;vec3 lc=mix(vec3(0.,.28,.72),vec3(.1,.55,.95),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
+ la=clamp(cres*.65+smoothstep(.6,1.,cs)*.22*th*dm,0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
+ la=clamp(dm*(spec*1.05+spec2*.4),0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
+ la=dm*smoothstep(-2.,0.,dd)*.4;dc=mix(vec3(1.),irid,.35)*la+dc*(1.-la);da=la+da*(1.-la);
  c=dc+c*(1.-da);a=da+a*(1.-da);
  gl_FragColor=vec4(c,a);
 }`;
@@ -131,7 +148,7 @@ function initGL(canvas) {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = {};
-  for (const name of ["uRes", "uDpr", "uTime", "uPill", "uBlob", "uSy", "uRip", "uMouse", "uDark", "uAmb"]) {
+  for (const name of ["uRes", "uDpr", "uTime", "uPill", "uBlob", "uSy", "uRip", "uMouse", "uDark", "uAmb", "uSatCount", "uRipCount"]) {
     u[name] = gl.getUniformLocation(prog, name);
   }
   return { gl, u };
@@ -173,6 +190,9 @@ function initLiquidNavbar() {
   if (!nav || nav.getAttribute("data-nav-enhanced") === "1") return;
   nav.setAttribute("data-nav-enhanced", "1");
 
+  // Defensively remove any stray legacy trigger if injected inside .nimbus-nav
+  nav.querySelectorAll("#industries-mega-trigger").forEach((stray) => stray.remove());
+
   const canvas = nav.querySelector(".nimbus-water");
   const drop = nav.querySelector(".nimbus-drop");
   const items = Array.from(nav.querySelectorAll(".nimbus-item"));
@@ -206,22 +226,17 @@ function initLiquidNavbar() {
     last: 0,
     time: 0,
     glc: canvas ? initGL(canvas) : null,
+    handoffTimer: 0,
   };
 
   function syncAriaCurrent(idx) {
     current = idx;
     items.forEach((el, i) => {
-      if (i === idx) {
-        el.setAttribute("aria-current", "page");
-      } else {
-        el.removeAttribute("aria-current");
-      }
+      if (i === idx) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
       const label = (el.querySelector(".nimbus-label")?.textContent || el.textContent || "").trim();
-      if (mqCompact.matches && label) {
-        el.setAttribute("title", label);
-      } else {
-        el.removeAttribute("title");
-      }
+      if (mqCompact.matches && label) el.setAttribute("title", label);
+      else el.removeAttribute("title");
     });
   }
 
@@ -231,13 +246,24 @@ function initLiquidNavbar() {
     syncAriaCurrent(current);
   }
 
+  function isActive() {
+    return (
+      s.moving ||
+      s.rips.length > 0 ||
+      s.sats.length > 0 ||
+      s.mouse.s > 0.01 ||
+      s.mouse.on ||
+      Math.abs(s.q - s.t.q) > 0.25
+    );
+  }
+
   function draw() {
     const T = s.t;
     const sep = Math.abs(s.a.x - s.b.x);
     const thin = Math.min(sep / (2 * (s.q + T.r) || 1), 1);
     const r = T.r * (1 - 0.3 * thin);
 
-    if (s.glc) {
+    if (s.glc && nav.getAttribute("data-gl") === "on") {
       const { gl: g, u } = s.glc;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       g.viewport(0, 0, g.drawingBufferWidth, g.drawingBufferHeight);
@@ -264,24 +290,28 @@ function initLiquidNavbar() {
         0,
       );
       sy[0] = sy[1] = s.sy.s;
-      s.sats.slice(0, 4).forEach((d, i) => blobs.set([d.x, d.y, 0, d.r], 8 + i * 4));
+      const satsSlice = s.sats.slice(0, 4);
+      satsSlice.forEach((d, i) => blobs.set([d.x, d.y, 0, d.r], 8 + i * 4));
       g.uniform4fv(u.uBlob, blobs);
       g.uniform1fv(u.uSy, sy);
 
+      const ripsSlice = s.rips.slice(-6);
       const rips = new Float32Array(24);
-      s.rips.slice(-6).forEach((p, i) => rips.set([p.x, p.y, p.age, p.amp], i * 4));
+      ripsSlice.forEach((p, i) => rips.set([p.x, p.y, p.age, p.amp], i * 4));
       g.uniform4fv(u.uRip, rips);
       g.uniform3f(u.uMouse, s.mouse.x, s.mouse.y, s.mouse.s);
       g.uniform1f(u.uDark, nav.getAttribute("data-tone") === "dark" ? 1 : 0);
-      g.uniform1f(u.uAmb, s.reduce ? 0 : 1);
+      g.uniform1f(u.uAmb, !s.reduce && isActive() ? 1 : 0);
+      g.uniform1f(u.uSatCount, satsSlice.length);
+      g.uniform1f(u.uRipCount, ripsSlice.length);
       g.clearColor(0, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT);
       g.drawArrays(g.TRIANGLES, 0, 3);
-    } else if (drop) {
+    } else if (drop && nav.getAttribute("data-drop-glide") !== "1") {
       const left = Math.min(s.a.x, s.b.x) - s.q - r - PAD;
       const width = sep + 2 * (s.q + r);
       drop.style.width = `${width}px`;
-      drop.style.transform = `translateX(${left}px) scaleY(${s.sy.s})`;
+      drop.style.transform = `translate3d(${left}px, 0, 0) scaleY(${s.sy.s})`;
       nav.setAttribute("data-drop-pos", "1");
     }
   }
@@ -359,31 +389,20 @@ function initLiquidNavbar() {
       s.a.v = s.b.v = 0;
       s.sy.s = 1;
       s.sy.v = 0;
-      if (s.split || !s.reduce) s.rips.push({ x: T.x, y: T.cy, age: 0, amp: s.split ? 1.0 : 0.65 });
+      if (s.split || !s.reduce) s.rips.push({ x: T.x, y: T.cy, age: 0, amp: s.split ? 0.9 : 0.6 });
     }
 
     s.rips.forEach((p) => {
       p.age += dt;
     });
-    s.rips = s.rips.filter((p) => p.age < 2.2);
+    s.rips = s.rips.filter((p) => p.age < 2.0);
 
     const targetMouse = s.mouse.on ? 1 : 0;
     s.mouse.s += (targetMouse - s.mouse.s) * Math.min(1, dt * 7);
   }
 
-  function isBusy() {
-    return (
-      s.moving ||
-      s.rips.length > 0 ||
-      s.sats.length > 0 ||
-      s.mouse.s > 0.01 ||
-      s.mouse.on ||
-      Math.abs(s.q - s.t.q) > 0.25
-    );
-  }
-
   function loop() {
-    if (s.raf || !s.visible) return;
+    if (s.raf || !s.visible || nav.getAttribute("data-drop-glide") === "1") return;
     s.last = performance.now();
     const tick = (now) => {
       s.raf = 0;
@@ -392,7 +411,7 @@ function initLiquidNavbar() {
       s.last = now;
       step(dt, now);
       draw();
-      if (!s.reduce && isBusy()) {
+      if (!s.reduce && isActive()) {
         s.raf = requestAnimationFrame(tick);
       }
     };
@@ -454,26 +473,19 @@ function initLiquidNavbar() {
     ico.setAttribute("data-fx", fxKind);
   }
 
-  function startArrivalGlide(fromIdx) {
-    const elFrom = items[fromIdx];
-    const elTo = items[current];
-    if (!elFrom || !elTo || !elFrom.offsetWidth || !elTo.offsetWidth) return false;
-    const fromX = PAD + elFrom.offsetLeft + elFrom.offsetWidth / 2;
-    const fromQ = Math.max(0, elFrom.offsetWidth / 2 - elFrom.offsetHeight / 2);
-    s.a.x = s.b.x = fromX;
-    s.a.v = s.b.v = 0;
-    s.q = fromQ;
-    s.ready = true;
-    measure(false);
-    s.lead = Math.abs(s.t.x - s.a.x) <= Math.abs(s.t.x - s.b.x) ? 0 : 1;
-    s.lagFrom = performance.now() + 55;
-    s.moving = true;
-    s.split = false;
-    s.sats = [];
-    draw();
-    triggerIconFx(current);
-    loop();
-    return true;
+  function handoffToWebGL() {
+    window.clearTimeout(s.handoffTimer);
+    nav.removeAttribute("data-drop-glide");
+    if (measure(true)) {
+      if (s.glc) {
+        nav.setAttribute("data-gl", "on");
+        draw();
+      } else {
+        nav.setAttribute("data-gl", "off");
+        draw();
+      }
+      if (isActive()) loop();
+    }
   }
 
   function localPoint(clientX, clientY) {
@@ -482,39 +494,51 @@ function initLiquidNavbar() {
   }
 
   function addRipple(x, y, amp) {
-    if (s.reduce) return;
+    if (s.reduce || nav.getAttribute("data-drop-glide") === "1") return;
     s.rips.push({ x, y, age: 0, amp });
     loop();
   }
 
-  // Initial layout + arrival continuity
+  // Initial sync: respect any already-running CSS GPU glide from the inline <header> script!
   syncCompact();
-  const measured = measure(true);
+  const isGlidingNow = nav.getAttribute("data-drop-glide") === "1";
 
-  if (measured) {
-    const navType = getNavigationType();
-    const fromIdx =
-      !s.reduce && !document.prerendering && navType !== "back_forward" && navType !== "reload"
-        ? consumeNavTransition(current)
-        : null;
-
-    draw();
-    nav.setAttribute("data-gl", s.glc ? "on" : "off");
-    if (!s.glc) nav.setAttribute("data-drop-pos", "1");
-
-    if (fromIdx !== null && fromIdx !== current) {
-      startArrivalGlide(fromIdx);
+  if (isGlidingNow) {
+    triggerIconFx(current);
+    const finishGlide = () => {
+      if (nav.getAttribute("data-drop-glide") === "1") handoffToWebGL();
+    };
+    if (drop) {
+      drop.addEventListener("transitionend", finishGlide, { once: true });
     }
+    s.handoffTimer = window.setTimeout(finishGlide, 380);
+  } else {
+    handoffToWebGL();
   }
 
-  // Event listeners with proper cleanup tracking
   const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
   const sig = ac ? { signal: ac.signal } : undefined;
 
   const onPrerenderActivation = () => {
-    const fromIdx = !s.reduce ? consumeNavTransition(current) : null;
-    if (fromIdx !== null && fromIdx !== current) {
-      startArrivalGlide(fromIdx);
+    const navType = getNavigationType();
+    if (s.reduce || navType === "back_forward" || navType === "reload") return;
+    const fromIdx = consumeNavTransition(current);
+    if (fromIdx !== null && fromIdx !== current && items[fromIdx] && items[current]) {
+      const elFrom = items[fromIdx];
+      const fromX = PAD + elFrom.offsetLeft + elFrom.offsetWidth / 2;
+      const fromQ = Math.max(0, elFrom.offsetWidth / 2 - elFrom.offsetHeight / 2);
+      s.a.x = s.b.x = fromX;
+      s.q = fromQ;
+      s.ready = true;
+      measure(false);
+      s.lead = Math.abs(s.t.x - s.a.x) <= Math.abs(s.t.x - s.b.x) ? 0 : 1;
+      s.lagFrom = performance.now() + 55;
+      s.moving = true;
+      s.split = false;
+      triggerIconFx(current);
+      if (s.glc) nav.setAttribute("data-gl", "on");
+      draw();
+      loop();
     }
   };
   document.addEventListener("prerenderingchange", onPrerenderActivation, sig);
@@ -525,7 +549,6 @@ function initLiquidNavbar() {
       (ev) => {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
         if (i === current) {
-          // Clicking the active page stays smooth with localized water ripple & icon animation
           ev.preventDefault();
           triggerIconFx(i);
           const rect = el.getBoundingClientRect();
@@ -533,7 +556,7 @@ function initLiquidNavbar() {
           addRipple(pt.x, pt.y, 0.85);
           return;
         }
-        // Navigate IMMEDIATELY without blocking on a fake 190ms timeout or mutating outgoing aria-current
+        // Navigate IMMEDIATELY without blocking on any timer or mutating outgoing aria-current
         saveNavTransition(current, i);
       },
       sig,
@@ -598,12 +621,12 @@ function initLiquidNavbar() {
     );
   }
 
-  // Keep layout & indicator aligned smoothly after web fonts finish loading or window resizes
   let lastW = nav.offsetWidth;
   let lastH = nav.offsetHeight;
   const ro =
     typeof ResizeObserver !== "undefined"
       ? new ResizeObserver(() => {
+          if (nav.getAttribute("data-drop-glide") === "1") return;
           const w = nav.offsetWidth;
           const h = nav.offsetHeight;
           if (w > 0 && (w !== lastW || h !== lastH)) {
@@ -617,9 +640,17 @@ function initLiquidNavbar() {
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      if (nav.isConnected && measure(!s.moving)) {
-        draw();
+      if (!nav.isConnected) return;
+      if (nav.getAttribute("data-drop-glide") === "1") {
+        // Re-target smooth CSS glide endpoint cleanly if fonts widened labels mid-glide
+        const activeEl = items[current];
+        if (drop && activeEl && activeEl.offsetWidth) {
+          drop.style.width = `${activeEl.offsetWidth}px`;
+          drop.style.transform = `translate3d(${activeEl.offsetLeft}px, 0, 0)`;
+        }
+        return;
       }
+      if (measure(!s.moving)) draw();
     });
   }
 
@@ -627,7 +658,7 @@ function initLiquidNavbar() {
     typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(([entry]) => {
           s.visible = !!entry.isIntersecting && document.visibilityState !== "hidden";
-          if (s.visible && isBusy()) loop();
+          if (s.visible && isActive()) loop();
           else if (!s.visible && s.raf) {
             cancelAnimationFrame(s.raf);
             s.raf = 0;
@@ -638,7 +669,7 @@ function initLiquidNavbar() {
 
   const onVis = () => {
     s.visible = document.visibilityState !== "hidden";
-    if (s.visible && isBusy()) loop();
+    if (s.visible && isActive()) loop();
     else if (!s.visible && s.raf) {
       cancelAnimationFrame(s.raf);
       s.raf = 0;
@@ -648,6 +679,7 @@ function initLiquidNavbar() {
 
   const onCompactChange = () => {
     syncCompact();
+    nav.removeAttribute("data-drop-glide");
     if (measure(true)) draw();
   };
   if (mqCompact.addEventListener) mqCompact.addEventListener("change", onCompactChange, sig);
@@ -655,18 +687,20 @@ function initLiquidNavbar() {
 
   const onReduceChange = () => {
     s.reduce = !!mqReduce.matches;
-    if (s.reduce && measure(true)) {
+    if (s.reduce) {
+      nav.removeAttribute("data-drop-glide");
       s.moving = false;
       s.sats = [];
       s.rips = [];
-      draw();
+      if (measure(true)) draw();
     }
   };
   if (mqReduce.addEventListener) mqReduce.addEventListener("change", onReduceChange, sig);
   else if (mqReduce.addListener) mqReduce.addListener(onReduceChange);
 
-  // Critical fix for Browser Back/Forward (bfcache restore): always re-sync active item from URL & snap cleanly
   const syncFromHistory = () => {
+    window.clearTimeout(s.handoffTimer);
+    nav.removeAttribute("data-drop-glide");
     closeMobileMenu();
     try {
       sessionStorage.removeItem(TRANSITION_KEY);
@@ -685,9 +719,9 @@ function initLiquidNavbar() {
       s.raf = 0;
     }
     if (measure(true)) {
-      draw();
       nav.setAttribute("data-gl", s.glc ? "on" : "off");
       if (!s.glc) nav.setAttribute("data-drop-pos", "1");
+      draw();
     }
   };
 
@@ -705,6 +739,7 @@ function initLiquidNavbar() {
   window.addEventListener(
     "pagehide",
     () => {
+      window.clearTimeout(s.handoffTimer);
       if (s.raf) {
         cancelAnimationFrame(s.raf);
         s.raf = 0;

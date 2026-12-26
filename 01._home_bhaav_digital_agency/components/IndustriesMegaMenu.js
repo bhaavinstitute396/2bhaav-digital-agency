@@ -16,40 +16,42 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
   const getIndustryTargetUrl = (industryId) =>
     `${isHomePage ? '' : '../01._home_bhaav_digital_agency/code.html'}?industry=${encodeURIComponent(industryId)}#smart-industry-discovery`;
 
-  // Inject "Industries" mega-menu trigger right after "Services" link
-  const servicesLink = Array.from(primaryNav.querySelectorAll('a')).find((a) =>
-    a.textContent.trim() === 'Services'
-  );
+  const hasLiquidNavbar = !!document.getElementById('liquid-navbar-mount');
+  if (!hasLiquidNavbar && primaryNav) {
+    // Inject "Industries" mega-menu trigger right after "Services" link
+    const servicesLink = Array.from(primaryNav.querySelectorAll('a')).find((a) =>
+      a.textContent.trim() === 'Services'
+    );
 
-  const triggerBtn = document.createElement('button');
-  triggerBtn.type = 'button';
-  triggerBtn.id = 'industries-mega-trigger';
-  triggerBtn.className =
-    'inline-flex items-center gap-1 font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 py-1';
-  triggerBtn.setAttribute('aria-expanded', 'false');
-  triggerBtn.setAttribute('aria-controls', 'industries-mega-panel');
-  triggerBtn.innerHTML =
-    '<span>Industries</span><span class="material-symbols-outlined text-[18px] transition-transform duration-200" aria-hidden="true">expand_more</span>';
+    const triggerBtn = document.createElement('button');
+    triggerBtn.type = 'button';
+    triggerBtn.id = 'industries-mega-trigger';
+    triggerBtn.className =
+      'inline-flex items-center gap-1 font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 py-1';
+    triggerBtn.setAttribute('aria-expanded', 'false');
+    triggerBtn.setAttribute('aria-controls', 'industries-mega-panel');
+    triggerBtn.innerHTML =
+      '<span>Industries</span><span class="material-symbols-outlined text-[18px] transition-transform duration-200" aria-hidden="true">expand_more</span>';
 
-  if (servicesLink && servicesLink.nextSibling) {
-    primaryNav.insertBefore(triggerBtn, servicesLink.nextSibling);
-  } else {
-    primaryNav.appendChild(triggerBtn);
-  }
+    if (servicesLink && servicesLink.nextSibling) {
+      primaryNav.insertBefore(triggerBtn, servicesLink.nextSibling);
+    } else {
+      primaryNav.appendChild(triggerBtn);
+    }
 
-  // Create Desktop Mega-Menu Panel inside <header>
-  const megaPanel = document.createElement('div');
-  megaPanel.id = 'industries-mega-panel';
-  megaPanel.hidden = true;
-  megaPanel.setAttribute('role', 'region');
-  megaPanel.setAttribute('aria-label', 'Industries Solutions Mega Menu');
-  megaPanel.className =
-    'hidden absolute inset-x-0 top-full bg-surface border-b border-outline-variant shadow-[0_24px_60px_-20px_rgba(8,11,99,0.22)] z-50';
+    // Create Desktop Mega-Menu Panel inside <header>
+    const megaPanel = document.createElement('div');
+    megaPanel.id = 'industries-mega-panel';
+    megaPanel.hidden = true;
+    megaPanel.setAttribute('role', 'region');
+    megaPanel.setAttribute('aria-label', 'Industries Solutions Mega Menu');
+    megaPanel.className =
+      'hidden absolute inset-x-0 top-full bg-surface border-b border-outline-variant shadow-[0_24px_60px_-20px_rgba(8,11,99,0.22)] z-50';
 
-  const defaultIndustry = SMART_INDUSTRIES_CONFIG[0];
+    const defaultIndustry = SMART_INDUSTRIES_CONFIG[0];
 
-  const itemsHtml = SMART_INDUSTRIES_CONFIG.map(
-    (item, idx) => `
+    const itemsHtml = SMART_INDUSTRIES_CONFIG.map(
+      (item, idx) => `
       <a
         href="${getIndustryTargetUrl(item.id)}"
         data-mega-industry="${item.id}"
@@ -65,9 +67,9 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
         </span>
       </a>
     `
-  ).join('');
+    ).join('');
 
-  megaPanel.innerHTML = `
+    megaPanel.innerHTML = `
     <div class="max-w-7xl mx-auto px-gutter-xl py-6 grid grid-cols-12 gap-6 items-start">
       <div class="col-span-8">
         <div class="flex items-center justify-between pb-3 mb-3 border-b border-outline-variant">
@@ -111,71 +113,122 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
     </div>
   `;
 
-  header.appendChild(megaPanel);
+    header.appendChild(megaPanel);
 
-  const previewImg = megaPanel.querySelector('#mega-preview-img');
-  const previewTag = megaPanel.querySelector('#mega-preview-tag');
-  const previewTitle = megaPanel.querySelector('#mega-preview-title');
-  const previewDesc = megaPanel.querySelector('#mega-preview-desc');
-  const previewServices = megaPanel.querySelector('#mega-preview-services');
-  const previewCta = megaPanel.querySelector('#mega-preview-cta');
-  const chevronIcon = triggerBtn.querySelector('.material-symbols-outlined');
+    const previewImg = megaPanel.querySelector('#mega-preview-img');
+    const previewTag = megaPanel.querySelector('#mega-preview-tag');
+    const previewTitle = megaPanel.querySelector('#mega-preview-title');
+    const previewDesc = megaPanel.querySelector('#mega-preview-desc');
+    const previewServices = megaPanel.querySelector('#mega-preview-services');
+    const previewCta = megaPanel.querySelector('#mega-preview-cta');
+    const chevronIcon = triggerBtn.querySelector('.material-symbols-outlined');
 
-  function updateMegaPreview(industry) {
-    if (!industry) return;
-    if (previewImg) {
-      previewImg.src = `${assetPrefix}${industry.image}`;
-      previewImg.alt = industry.alt;
+    function updateMegaPreview(industry) {
+      if (!industry) return;
+      if (previewImg) {
+        previewImg.src = `${assetPrefix}${industry.image}`;
+        previewImg.alt = industry.alt;
+      }
+      if (previewTag) previewTag.textContent = `${industry.number} · ${industry.shortTag}`;
+      if (previewTitle) previewTitle.textContent = industry.name;
+      if (previewDesc) previewDesc.textContent = industry.description;
+      if (previewServices) {
+        previewServices.innerHTML = industry.services
+          .slice(0, 3)
+          .map(
+            (srv) =>
+              `<span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-label text-[11px] text-primary-navy">${srv}</span>`
+          )
+          .join('');
+      }
+      if (previewCta) {
+        previewCta.href = getIndustryTargetUrl(industry.id);
+        const labelEl = previewCta.querySelector('span');
+        if (labelEl) labelEl.textContent = `View ${industry.name} Solutions`;
+        previewCta.setAttribute('data-mega-selected-id', industry.id);
+      }
     }
-    if (previewTag) previewTag.textContent = `${industry.number} · ${industry.shortTag}`;
-    if (previewTitle) previewTitle.textContent = industry.name;
-    if (previewDesc) previewDesc.textContent = industry.description;
-    if (previewServices) {
-      previewServices.innerHTML = industry.services
-        .slice(0, 3)
-        .map(
-          (srv) =>
-            `<span class="px-2 py-0.5 rounded bg-surface border border-outline-variant font-label text-[11px] text-primary-navy">${srv}</span>`
-        )
-        .join('');
+
+    let closeTimer = null;
+    let lastOpenedByHoverAt = 0;
+
+    function openMenu(fromHover = false) {
+      window.clearTimeout(closeTimer);
+      const wasHidden = megaPanel.hasAttribute('hidden');
+      if (previewImg && !previewImg.getAttribute('src') && previewImg.getAttribute('data-src')) {
+        previewImg.setAttribute('src', previewImg.getAttribute('data-src'));
+      }
+      megaPanel.removeAttribute('hidden');
+      megaPanel.classList.add('lg:block');
+      triggerBtn.setAttribute('aria-expanded', 'true');
+      if (chevronIcon) chevronIcon.style.transform = 'rotate(180deg)';
+      if (fromHover && wasHidden) {
+        lastOpenedByHoverAt = performance.now();
+      }
     }
+
+    function closeMenu() {
+      window.clearTimeout(closeTimer);
+      megaPanel.setAttribute('hidden', '');
+      megaPanel.classList.remove('lg:block');
+      triggerBtn.setAttribute('aria-expanded', 'false');
+      if (chevronIcon) chevronIcon.style.transform = 'rotate(0deg)';
+    }
+
+    function scheduleClose() {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(closeMenu, 160);
+    }
+
+    triggerBtn.addEventListener('click', (e) => {
+      const isExpanded = triggerBtn.getAttribute('aria-expanded') === 'true';
+      if (isExpanded && e.detail > 0 && performance.now() - lastOpenedByHoverAt < 350) {
+        return;
+      }
+      if (isExpanded) closeMenu();
+      else openMenu(false);
+    });
+
+    triggerBtn.addEventListener('mouseenter', () => openMenu(true));
+    triggerBtn.addEventListener('mouseleave', scheduleClose);
+    megaPanel.addEventListener('mouseenter', () => openMenu(false));
+    megaPanel.addEventListener('mouseleave', scheduleClose);
+
+    megaPanel.querySelectorAll('[data-mega-industry]').forEach((link) => {
+      const id = link.getAttribute('data-mega-industry');
+      const industry = SMART_INDUSTRIES_CONFIG.find((item) => item.id === id);
+      link.addEventListener('mouseenter', () => updateMegaPreview(industry));
+      link.addEventListener('focus', () => updateMegaPreview(industry));
+      link.addEventListener('click', (e) => {
+        closeMenu();
+        handleIndustryNavigation(e, id);
+      });
+    });
+
     if (previewCta) {
-      previewCta.href = getIndustryTargetUrl(industry.id);
-      const labelEl = previewCta.querySelector('span');
-      if (labelEl) labelEl.textContent = `View ${industry.name} Solutions`;
-      previewCta.setAttribute('data-mega-selected-id', industry.id);
+      previewCta.addEventListener('click', (e) => {
+        const id = previewCta.getAttribute('data-mega-selected-id') || defaultIndustry.id;
+        closeMenu();
+        handleIndustryNavigation(e, id);
+      });
     }
-  }
 
-  let closeTimer = null;
-  let lastOpenedByHoverAt = 0;
+    megaPanel.querySelectorAll('[data-mega-close]').forEach((el) => {
+      el.addEventListener('click', closeMenu);
+    });
 
-  function openMenu(fromHover = false) {
-    window.clearTimeout(closeTimer);
-    const wasHidden = megaPanel.hasAttribute('hidden');
-    if (previewImg && !previewImg.getAttribute('src') && previewImg.getAttribute('data-src')) {
-      previewImg.setAttribute('src', previewImg.getAttribute('data-src'));
-    }
-    megaPanel.removeAttribute('hidden');
-    megaPanel.classList.add('lg:block');
-    triggerBtn.setAttribute('aria-expanded', 'true');
-    if (chevronIcon) chevronIcon.style.transform = 'rotate(180deg)';
-    if (fromHover && wasHidden) {
-      lastOpenedByHoverAt = performance.now();
-    }
-  }
+    document.addEventListener('click', (e) => {
+      if (!megaPanel.hasAttribute('hidden') && !header.contains(e.target)) {
+        closeMenu();
+      }
+    });
 
-  function closeMenu() {
-    window.clearTimeout(closeTimer);
-    megaPanel.setAttribute('hidden', '');
-    megaPanel.classList.remove('lg:block');
-    triggerBtn.setAttribute('aria-expanded', 'false');
-    if (chevronIcon) chevronIcon.style.transform = 'rotate(0deg)';
-  }
-
-  function scheduleClose() {
-    window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(closeMenu, 160);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !megaPanel.hasAttribute('hidden')) {
+        closeMenu();
+        triggerBtn.focus();
+      }
+    });
   }
 
   function handleIndustryNavigation(e, industryId) {
@@ -188,61 +241,10 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
             detail: { industryId }
           })
         );
-        closeMenu();
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    } else {
-      closeMenu();
     }
   }
-
-  triggerBtn.addEventListener('click', (e) => {
-    const isExpanded = triggerBtn.getAttribute('aria-expanded') === 'true';
-    // Ignore click-to-close if hover just opened the panel within the same pointer interaction
-    if (isExpanded && e.detail > 0 && performance.now() - lastOpenedByHoverAt < 350) {
-      return;
-    }
-    if (isExpanded) closeMenu();
-    else openMenu(false);
-  });
-
-  triggerBtn.addEventListener('mouseenter', () => openMenu(true));
-  triggerBtn.addEventListener('mouseleave', scheduleClose);
-  megaPanel.addEventListener('mouseenter', () => openMenu(false));
-  megaPanel.addEventListener('mouseleave', scheduleClose);
-
-  megaPanel.querySelectorAll('[data-mega-industry]').forEach((link) => {
-    const id = link.getAttribute('data-mega-industry');
-    const industry = SMART_INDUSTRIES_CONFIG.find((item) => item.id === id);
-    link.addEventListener('mouseenter', () => updateMegaPreview(industry));
-    link.addEventListener('focus', () => updateMegaPreview(industry));
-    link.addEventListener('click', (e) => handleIndustryNavigation(e, id));
-  });
-
-  if (previewCta) {
-    previewCta.addEventListener('click', (e) => {
-      const id =
-        previewCta.getAttribute('data-mega-selected-id') || defaultIndustry.id;
-      handleIndustryNavigation(e, id);
-    });
-  }
-
-  megaPanel.querySelectorAll('[data-mega-close]').forEach((el) => {
-    el.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!megaPanel.hasAttribute('hidden') && !header.contains(e.target)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !megaPanel.hasAttribute('hidden')) {
-      closeMenu();
-      triggerBtn.focus();
-    }
-  });
 
   // Mobile Expandable "Industries" Accordion inside #mobile-menu
   if (mobileNav) {

@@ -394,8 +394,8 @@ export function LiquidNavbar({
       s.last = now;
       step(dt, now);
       draw();
-      const busy = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01;
-      if (s.visible && (!s.reduce || busy)) s.raf = requestAnimationFrame(tick);
+      const busy = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01 || s.mouse.on || Math.abs(s.q - s.t.q) > 0.25;
+      if (s.visible && !s.reduce && busy) s.raf = requestAnimationFrame(tick);
       else s.raf = 0;
     };
     s.raf = requestAnimationFrame(tick);
@@ -483,7 +483,7 @@ export function LiquidNavbar({
       const w = navRef.current ? navRef.current.offsetWidth : 0;
       if (w > 0 && w !== lastW) {
         lastW = w;
-        st.current.ready = false;
+        if (!st.current.moving) st.current.ready = false;
         measureRef.current();
       }
     });
@@ -599,11 +599,8 @@ export function LiquidNavbar({
         title: compact ? it.label : undefined,
         onClick: (ev) => {
           select(i);
-          if (it.href && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && ev.button === 0 && i !== current) {
+          if (i === current) {
             ev.preventDefault();
-            window.setTimeout(() => {
-              window.location.href = it.href;
-            }, 190);
           }
         },
       };

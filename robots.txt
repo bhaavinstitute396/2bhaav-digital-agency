@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-# Production note: Add "Sitemap: https://<verified-domain>/sitemap.xml" once the production domain is finalized.
+# Production sitemap configuration:
+# Run "node scripts/apply-domain.mjs --domain https://YOURDOMAIN.com" once your custom domain is live
+# to replace the placeholder below with your verified production Sitemap URL:
+# Sitemap: https://REPLACE-WITH-PRODUCTION-DOMAIN/sitemap.xml

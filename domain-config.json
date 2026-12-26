@@ -1,0 +1,63 @@
+{
+  "productionDomain": "",
+  "googleSiteVerification": "",
+  "bingMsValidate": "",
+  "canonicalPages": [
+    {
+      "path": "01._home_bhaav_digital_agency/code.html",
+      "name": "Home",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    {
+      "path": "02._about_us_bhaav_digital_agency/code.html",
+      "name": "About Us",
+      "ogImage": "02._about_us_bhaav_digital_agency/images/og/og-about.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "03._services_bhaav_digital_agency/code.html",
+      "name": "Services",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    {
+      "path": "04._portfolio_bhaav_digital_agency/code.html",
+      "name": "Portfolio",
+      "ogImage": "04._portfolio_bhaav_digital_agency/images/og/og-portfolio.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    {
+      "path": "05._bhaav_podcast_studio/code.html",
+      "name": "Bhaav Podcast Studio",
+      "ogImage": "05._bhaav_podcast_studio/images/og/og-podcast.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    {
+      "path": "06._gst_business_services/code.html",
+      "name": "GST & Business Services",
+      "ogImage": "06._gst_business_services/images/og/og-gst.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "07._contact_us_bhaav_digital_agency/code.html",
+      "name": "Contact Us",
+      "ogImage": "07._contact_us_bhaav_digital_agency/images/og/og-contact.jpg",
+      "lastmod": "2026-12-26",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    }
+  ]
+}

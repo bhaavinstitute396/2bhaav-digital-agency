@@ -33,7 +33,11 @@
     {
       "imports": {
         "react": "https://esm.sh/react@18.3.1",
-        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client"
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "framer-motion": "https://esm.sh/framer-motion@11.15.0?deps=react@18.3.1,react-dom@18.3.1",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "d3": "https://esm.sh/d3@7.9.0",
+        "topojson-client": "https://esm.sh/topojson-client@3.1.0"
       }
     }
   </script>
@@ -272,200 +276,203 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Contact Details + Project Enquiry Form -->
-      <section id="enquiry-form" data-fgf-surface="true" class="fgf-bhaav-surface pt-section-md pb-56 md:pb-72 lg:pt-section-lg lg:pb-[360px] border-b border-outline-variant">
-        <div class="fgf-stage" aria-hidden="true">
-          <div class="fgf-art" data-fgf-art>
-            <img class="fgf-img" src="../01._home_bhaav_digital_agency/images/fuzzy-gaze-footer/creature.webp" srcset="../01._home_bhaav_digital_agency/images/fuzzy-gaze-footer/creature-960.webp 960w, ../01._home_bhaav_digital_agency/images/fuzzy-gaze-footer/creature.webp 1536w" sizes="max(100vw, 640px)" width="1536" height="1024" alt="" decoding="async" draggable="false" style="max-width: none;">
-            <span class="fgf-eye" style="left: 38.93%; top: 44.23%; width: 9.12%;">
-              <span class="fgf-rim"></span>
-              <span class="fgf-ball">
-                <span class="fgf-pupil"></span>
-                <span class="fgf-shade"></span>
-              </span>
-            </span>
-            <span class="fgf-eye" style="left: 51.85%; top: 44.23%; width: 9.12%;">
-              <span class="fgf-rim"></span>
-              <span class="fgf-ball">
-                <span class="fgf-pupil"></span>
-                <span class="fgf-shade"></span>
-              </span>
-            </span>
-          </div>
-        </div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-
-          <!-- Left Column: Contact Info & Map -->
-          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <div class="fgf-panel rounded-2xl p-gutter-xl text-white flex flex-col gap-gutter-md">
-              <h2 class="font-headline text-headline-md text-white">Office &amp; Direct Contact</h2>
-
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[20px] text-sky-300 mt-0.5 shrink-0" aria-hidden="true">location_on</span>
-                <div>
-                  <p class="font-title text-title-md text-white">Bhaav Digital Agency</p>
-                  <p class="font-label text-label-sm text-sky-300">Bhaav Institute of Digital Azadi</p>
-                  <p class="font-body text-body-sm text-white/85 mt-0.5">
-                    396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India.
-                  </p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[20px] text-sky-300 mt-0.5 shrink-0" aria-hidden="true">call</span>
-                <div class="flex flex-col gap-1">
-                  <p class="font-title text-title-md text-white">Phone</p>
-                  <a href="tel:+919266347226" class="font-body text-body-md text-sky-200 hover:text-white transition-colors">+91 92663 47226</a>
-                  <a href="tel:+919891707226" class="font-body text-body-md text-sky-200 hover:text-white transition-colors">+91 98917 07226</a>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[20px] text-sky-300 mt-0.5 shrink-0" aria-hidden="true">schedule</span>
-                <div>
-                  <p class="font-title text-title-md text-white">Opening Hours</p>
-                  <p class="font-body text-body-sm text-white/85">Monday to Sunday, 8:00 AM – 7:00 PM</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-gutter-sm">
-                <span class="material-symbols-outlined text-[20px] text-sky-300 mt-0.5 shrink-0" aria-hidden="true">mail</span>
-                <div>
-                  <p class="font-title text-title-md text-white">Email</p>
-                  <p class="font-body text-body-sm text-white/85">[Editable Email Placeholder — Add Official Email]</p>
-                </div>
-              </div>
-
-              <div class="pt-gutter-sm border-t border-white/20">
-                <a href="https://wa.me/919266347226" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary border border-white/20 font-label text-label-lg hover:bg-bright-blue transition-colors">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
-                  <span>Chat on WhatsApp</span>
-                </a>
-              </div>
+      <!-- ContactWithGlobe: Direct Contact + Interactive 3D Globe + Project Enquiry Form -->
+      <section id="enquiry-form" class="relative w-full bg-surface-subtle py-section-md lg:py-section-lg border-b border-outline-variant overflow-hidden">
+        <div class="relative max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-md mb-12">
+            <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary-container border border-primary/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-primary">Get in Touch · Paschim Vihar, New Delhi</span>
             </div>
+            <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary-navy text-balance">
+              Let’s Build Your Digital Growth
+            </h2>
+            <p class="font-body text-body-lg text-secondary-text max-w-2xl text-pretty">
+              Visit our Paschim Vihar office, call or WhatsApp our New Delhi team directly, or send your project requirements below for a scoped proposal.
+            </p>
+          </div>
 
-            <!-- Google Maps Location Section -->
-            <div class="fgf-panel rounded-2xl overflow-hidden text-white">
-              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <h3 class="font-title text-title-lg text-white">Paschim Vihar Location</h3>
-                  <span class="font-mono text-mono-sm text-sky-300">110087</span>
-                </div>
-                <p class="font-body text-body-sm text-white/85">
-                  396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India (Pillar No. 54, Near Radisson Blu Hotel).
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <!-- Left Column: Direct Channels + Interactive Globe + Location -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-md text-primary-navy">Get in touch</h2>
+                <p class="font-body text-body-md text-secondary-text leading-relaxed">
+                  Reach out via any channel below. Open Monday to Sunday, <span class="whitespace-nowrap">8:00 AM – 7:00 PM</span>.
                 </p>
-                <div class="rounded border border-outline-variant bg-surface text-on-surface overflow-hidden flex flex-col">
-                  <div id="contact-map-slot" class="relative w-full h-52 bg-surface-subtle flex flex-col items-center justify-center gap-gutter-sm p-gutter-md text-center">
-                    <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">location_on</span>
-                    <p class="font-body text-body-sm text-secondary-text">396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India</p>
-                    <button
-                      id="contact-map-trigger"
-                      type="button"
-                      class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-navy transition-colors"
-                    >
-                      <span class="material-symbols-outlined text-[17px]" aria-hidden="true">map</span>
-                      <span>Load Interactive Map</span>
-                    </button>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <a href="tel:+919266347226" class="group flex items-center gap-3 w-fit font-body text-body-md text-secondary-text hover:text-primary-navy transition-colors">
+                  <span class="w-9 h-9 rounded-lg bg-surface border border-outline-variant group-hover:border-primary/40 group-hover:bg-primary-container flex items-center justify-center shrink-0 transition-all">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">call</span>
+                  </span>
+                  <span>+91 92663 47226</span>
+                </a>
+
+                <a href="tel:+919891707226" class="group flex items-center gap-3 w-fit font-body text-body-md text-secondary-text hover:text-primary-navy transition-colors">
+                  <span class="w-9 h-9 rounded-lg bg-surface border border-outline-variant group-hover:border-primary/40 group-hover:bg-primary-container flex items-center justify-center shrink-0 transition-all">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">support_agent</span>
+                  </span>
+                  <span>+91 98917 07226</span>
+                </a>
+
+                <a href="https://wa.me/919266347226" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 w-fit font-body text-body-md text-secondary-text hover:text-primary-navy transition-colors">
+                  <span class="w-9 h-9 rounded-lg bg-surface border border-outline-variant group-hover:border-primary/40 group-hover:bg-primary-container flex items-center justify-center shrink-0 transition-all">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">chat</span>
+                  </span>
+                  <span>Chat on WhatsApp (+91 92663 47226)</span>
+                </a>
+
+                <div class="flex items-start gap-3 font-body text-body-sm text-secondary-text pt-1">
+                  <span class="w-9 h-9 rounded-lg bg-surface border border-outline-variant flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                  </span>
+                  <div>
+                    <p class="font-title text-title-md text-primary-navy">Bhaav Digital Agency <span class="font-label text-label-sm text-primary font-normal">· Bhaav Institute of Digital Azadi</span></p>
+                    <p class="mt-0.5">396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India</p>
                   </div>
-                  <div class="px-gutter-md py-2.5 border-t border-outline-variant bg-surface flex items-center justify-between gap-2">
-                    <span class="font-body text-body-sm text-secondary-text">Paschim Vihar, New Delhi</span>
-                    <a href="https://maps.app.goo.gl/iawi2pcXh889oA7TA" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-primary hover:text-primary-navy">Open Directions in Google Maps</a>
+                </div>
+              </div>
+
+              <!-- Interactive Wireframe Globe (ScrollX ContactWithGlobe) -->
+              <div class="relative overflow-hidden h-56 sm:h-64 rounded-2xl border border-outline-variant bg-surface" aria-label="Global reach interactive wireframe globe">
+                <div id="contact-globe-mount" class="relative w-full h-full"></div>
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-surface-subtle/90 to-transparent"></div>
+                <span class="pointer-events-none absolute bottom-3 left-4 font-mono text-xs text-primary-navy/75 bg-surface/85 backdrop-blur px-2.5 py-1 rounded-full border border-outline-variant">
+                  Drag globe · New Delhi, India → Worldwide
+                </span>
+              </div>
+
+              <!-- Google Maps Location Section -->
+              <div class="border border-outline-variant rounded-2xl overflow-hidden bg-surface shadow-sm">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-lg text-primary-navy">Paschim Vihar Location</h3>
+                    <span class="font-mono text-mono-sm text-primary">110087</span>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: Project Enquiry Form -->
-          <div class="lg:col-span-7">
-            <div class="fgf-panel rounded-2xl p-gutter-xl text-white flex flex-col gap-gutter-lg">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-md text-sky-300">Project Enquiry</span>
-                <h2 class="font-headline text-headline-lg text-white">Tell Us About Your Project</h2>
-                <p class="font-body text-body-md text-white/85">Fill out the form below to get a quote or request a consultation.</p>
-              </div>
-
-              <div id="enquiry-prefill-banner" hidden class="hidden rounded-md border border-primary/30 bg-primary-container px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-2 text-primary-navy">
-                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
-                  <span class="font-body text-body-sm">Preselected for your sector: <strong data-prefill-industry-name class="font-semibold">Selected Industry</strong></span>
-                </div>
-                <a href="../01._home_bhaav_digital_agency/code.html#smart-industry-discovery" class="font-label text-label-sm text-primary hover:text-primary-navy shrink-0">Change Sector</a>
-              </div>
-
-              <form novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <label for="enquiry-full-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white" data-design-text-token="label-md">Full Name <span class="text-rose-300" aria-hidden="true">*</span></span>
-                  <input id="enquiry-full-name" name="fullName" type="text" required autocomplete="name" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300">
-                </label>
-
-                <label for="enquiry-business-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white" data-design-text-token="label-md">Business Name</span>
-                  <input id="enquiry-business-name" name="businessName" type="text" autocomplete="organization" placeholder="Your company or brand name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300">
-                </label>
-
-                <label for="enquiry-phone" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white" data-design-text-token="label-md">Phone Number <span class="text-rose-300" aria-hidden="true">*</span></span>
-                  <input id="enquiry-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98XXX XXXXX" inputmode="tel" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300">
-                </label>
-
-                <label for="enquiry-email" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white" data-design-text-token="label-md">Email Address</span>
-                  <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" inputmode="email" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300">
-                </label>
-
-                <label for="enquiry-industry" class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white">Your Industry</span>
-                  <select id="enquiry-industry" name="industry" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300">
-                    <option value="">Select your industry</option>
-                  </select>
-                </label>
-
-                <label for="enquiry-service-category" class="flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white">Service Required</span>
-                  <select id="enquiry-service-category" name="serviceCategory" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300">
-                    <option value="">Select a service category</option>
-                    <option>Digital Marketing (SEO, GEO, Ads, Social Media)</option>
-                    <option>Website &amp; Application Development</option>
-                    <option>Creative Design &amp; Branding</option>
-                    <option>Video Production &amp; Photography</option>
-                    <option>AI &amp; Business Automation (WhatsApp API, AI Calling)</option>
-                    <option>GST &amp; Business Services</option>
-                    <option>Bhaav Podcast Studio Booking</option>
-                    <option>Multiple Services / Complete Growth Package</option>
-                  </select>
-                </label>
-
-                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
-                  <span id="enquiry-services-helper" class="font-label text-label-md text-white">Recommended Solutions (select all that apply):</span>
-                  <div id="enquiry-industry-services" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                </div>
-
-                <label for="enquiry-details" class="sm:col-span-2 flex flex-col gap-gutter-xs">
-                  <span class="font-label text-label-md text-white">Project Details</span>
-                  <textarea id="enquiry-details" name="projectDetails" rows="5" placeholder="Describe your business goals, timeline, and what you would like to build..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-cyan focus:outline-none focus:ring-2 focus:ring-sky-300"></textarea>
-                </label>
-
-                <div class="sm:col-span-2 rounded-md border border-outline-variant bg-surface-subtle p-gutter-md">
                   <p class="font-body text-body-sm text-secondary-text">
-                    <strong class="text-on-surface">Privacy Notice:</strong> Details entered here are formatted locally in your browser to prepare your WhatsApp or phone enquiry with Bhaav Digital Agency (+91 92663 47226). We do not automatically store form data on a remote server. See our <a href="../legal/privacy-policy.html" class="text-primary underline hover:text-primary-navy">Privacy Policy</a>.
+                    396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India (Pillar No. 54, Near Radisson Blu Hotel).
                   </p>
+                  <div class="rounded-lg border border-outline-variant bg-surface overflow-hidden flex flex-col">
+                    <div id="contact-map-slot" class="relative w-full h-44 bg-surface-subtle flex flex-col items-center justify-center gap-gutter-sm p-gutter-md text-center">
+                      <span class="material-symbols-outlined text-[30px] text-primary" aria-hidden="true">location_on</span>
+                      <p class="font-body text-body-sm text-secondary-text">396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi</p>
+                      <button
+                        id="contact-map-trigger"
+                        type="button"
+                        class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-navy transition-colors"
+                      >
+                        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">map</span>
+                        <span>Load Interactive Map</span>
+                      </button>
+                    </div>
+                    <div class="px-gutter-md py-2.5 border-t border-outline-variant bg-surface flex items-center justify-between gap-2">
+                      <span class="font-body text-body-sm text-secondary-text">Paschim Vihar, New Delhi</span>
+                      <a href="https://maps.app.goo.gl/iawi2pcXh889oA7TA" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-primary hover:text-primary-navy">Open Directions in Google Maps</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Project Enquiry Form Card (ContactWithGlobe style) -->
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-outline-variant bg-surface p-6 sm:p-8 shadow-sm flex flex-col gap-5">
+                <div>
+                  <span class="font-label text-label-md text-primary">Project Enquiry</span>
+                  <h2 class="font-headline text-headline-lg text-primary-navy mt-0.5">Send a message</h2>
+                  <p class="font-body text-body-sm text-secondary-text mt-1">Fill out the form below to get a tailored quote or request a consultation.</p>
                 </div>
 
-                <div class="sm:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary border border-white/20 font-label text-label-lg hover:bg-bright-blue transition-colors">
-                    <span data-design-text-token="label-lg">Submit Enquiry</span>
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-                  </button>
-                  <span class="font-body text-body-sm text-white/85">Or call <a href="tel:+919266347226" class="text-sky-300 hover:text-white hover:underline">+91 92663 47226</a> / <a href="tel:+919891707226" class="text-sky-300 hover:text-white hover:underline">+91 98917 07226</a></span>
+                <!-- Dotted Separator (FormDots from ContactWithGlobe) -->
+                <div role="separator" aria-orientation="horizontal" class="w-full h-4 flex items-center overflow-hidden">
+                  <div
+                    class="w-full h-full text-outline"
+                    style="background-image: radial-gradient(circle, currentColor 0.9px, transparent 0.9px); background-size: 6px 100%; background-repeat: repeat-x; -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);"
+                  ></div>
                 </div>
 
-                <div id="enquiry-compiled-summary" hidden class="hidden sm:col-span-2 rounded-lg border border-primary/30 bg-surface-subtle p-gutter-md text-on-surface"></div>
-              </form>
+                <div id="enquiry-prefill-banner" hidden class="hidden rounded-md border border-primary/30 bg-primary-container px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-2 text-primary-navy">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+                    <span class="font-body text-body-sm">Preselected for your sector: <strong data-prefill-industry-name class="font-semibold">Selected Industry</strong></span>
+                  </div>
+                  <a href="../01._home_bhaav_digital_agency/code.html#smart-industry-discovery" class="font-label text-label-sm text-primary hover:text-primary-navy shrink-0">Change Sector</a>
+                </div>
+
+                <form novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label for="enquiry-full-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text" data-design-text-token="label-md">Full Name <span class="text-error" aria-hidden="true">*</span></span>
+                    <input id="enquiry-full-name" name="fullName" type="text" required autocomplete="name" placeholder="Enter your full name" class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-2.5 text-sm text-on-surface placeholder:text-secondary-text outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  </label>
+
+                  <label for="enquiry-business-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text" data-design-text-token="label-md">Business Name</span>
+                    <input id="enquiry-business-name" name="businessName" type="text" autocomplete="organization" placeholder="Your company or brand name" class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-2.5 text-sm text-on-surface placeholder:text-secondary-text outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  </label>
+
+                  <label for="enquiry-phone" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text" data-design-text-token="label-md">Phone Number <span class="text-error" aria-hidden="true">*</span></span>
+                    <input id="enquiry-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98XXX XXXXX" inputmode="tel" class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-2.5 text-sm text-on-surface placeholder:text-secondary-text outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  </label>
+
+                  <label for="enquiry-email" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text" data-design-text-token="label-md">Email Address</span>
+                    <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" inputmode="email" class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-2.5 text-sm text-on-surface placeholder:text-secondary-text outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container transition-all">
+                  </label>
+
+                  <label for="enquiry-industry" class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text">Your Industry</span>
+                    <select id="enquiry-industry" name="industry" class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-2.5 text-sm text-on-surface outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container transition-all">
+                      <option value="">Select your industry</option>
+                    </select>
+                  </label>
+
+                  <label for="enquiry-service-category" class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text">Service Required</span>
+                    <select id="enquiry-service-category" name="serviceCategory" class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-2.5 text-sm text-on-surface outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container transition-all">
+                      <option value="">Select a service category</option>
+                      <option>Digital Marketing (SEO, GEO, Ads, Social Media)</option>
+                      <option>Website &amp; Application Development</option>
+                      <option>Creative Design &amp; Branding</option>
+                      <option>Video Production &amp; Photography</option>
+                      <option>AI &amp; Business Automation (WhatsApp API, AI Calling)</option>
+                      <option>GST &amp; Business Services</option>
+                      <option>Bhaav Podcast Studio Booking</option>
+                      <option>Multiple Services / Complete Growth Package</option>
+                    </select>
+                  </label>
+
+                  <div class="sm:col-span-2 flex flex-col gap-2">
+                    <span id="enquiry-services-helper" class="text-xs font-semibold tracking-widest uppercase text-secondary-text">Recommended Solutions (select all that apply):</span>
+                    <div id="enquiry-industry-services" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                  </div>
+
+                  <label for="enquiry-details" class="sm:col-span-2 flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-secondary-text">Project Details</span>
+                    <textarea id="enquiry-details" name="projectDetails" rows="4" placeholder="Describe your business goals, timeline, and what you would like to build..." class="w-full rounded-xl border border-outline bg-surface-subtle px-4 py-3 text-sm text-on-surface placeholder:text-secondary-text outline-none focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary-container resize-none transition-all"></textarea>
+                  </label>
+
+                  <div class="sm:col-span-2 rounded-xl border border-outline-variant bg-surface-subtle p-gutter-md">
+                    <p class="font-body text-body-sm text-secondary-text">
+                      <strong class="text-on-surface">Privacy Notice:</strong> Details entered here are formatted locally in your browser to prepare your WhatsApp or phone enquiry with Bhaav Digital Agency (+91 92663 47226). We do not automatically store form data on a remote server. See our <a href="../legal/privacy-policy.html" class="text-primary underline hover:text-primary-navy">Privacy Policy</a>.
+                    </p>
+                  </div>
+
+                  <div class="sm:col-span-2 flex flex-wrap items-center gap-gutter-md pt-1">
+                    <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center justify-center gap-2 h-11 px-7 rounded-xl bg-primary-navy text-white font-semibold text-sm hover:bg-primary transition-colors">
+                      <span data-design-text-token="label-lg">Submit Enquiry</span>
+                      <span class="material-symbols-outlined text-[18px] transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                    </button>
+                    <span class="font-body text-body-sm text-secondary-text">Or call <a href="tel:+919266347226" class="text-primary hover:underline">+91 92663 47226</a> / <a href="tel:+919891707226" class="text-primary hover:underline">+91 98917 07226</a></span>
+                  </div>
+
+                  <div id="enquiry-compiled-summary" hidden class="hidden sm:col-span-2 rounded-xl border border-primary/30 bg-surface-subtle p-gutter-md text-on-surface"></div>
+                </form>
+              </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -668,6 +675,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script type="module" src="../01._home_bhaav_digital_agency/components/FuzzyGazeFooterBg.js?v=20261226-2"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustriesMegaMenu.js?v=20261226-3"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustryEnquiryBridge.js"></script>
+  <script type="module" src="../01._home_bhaav_digital_agency/components/ContactGlobeIsland.js?v=20261226-1"></script>
 
 
 </body></html>

@@ -17,7 +17,8 @@
   z-index: 0;
   pointer-events: none;
   user-select: none;
-  overflow: hidden;
+  overflow: clip;
+  contain: layout paint;
 }
 
 :is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art {
@@ -25,6 +26,7 @@
   left: 50%;
   bottom: -64px;
   width: clamp(580px, 76cqw, 1060px);
+  max-width: 100%;
   aspect-ratio: 3 / 2;
   transform: translateX(calc(-50% + var(--fgf-shift) * 100%));
   pointer-events: none;
@@ -137,15 +139,15 @@
 
 @container (max-width: 1023px) {
   :is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art {
-    width: clamp(560px, 102cqw, 820px);
+    width: min(100%, 820px);
     bottom: -44px;
   }
 }
 
 @container (max-width: 599px) {
   :is(.fgf-bhaav-footer, .fgf-bhaav-surface) .fgf-art {
-    width: 600px;
-    bottom: -36px;
+    width: 100%;
+    bottom: -24px;
   }
 }
 

@@ -184,6 +184,23 @@ function closeMobileMenu() {
 function initLiquidNavbar() {
   wireMobileMenu();
 
+  const desktopMq = window.matchMedia("(min-width: 768px)");
+  if (!desktopMq.matches) {
+    const onDesktopEnter = (ev) => {
+      if (ev.matches) {
+        if (desktopMq.removeEventListener) desktopMq.removeEventListener("change", onDesktopEnter);
+        else if (desktopMq.removeListener) desktopMq.removeListener(onDesktopEnter);
+        enhanceDesktopNimbus();
+      }
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktopEnter);
+    else if (desktopMq.addListener) desktopMq.addListener(onDesktopEnter);
+    return;
+  }
+  enhanceDesktopNimbus();
+}
+
+function enhanceDesktopNimbus() {
   const mountNode = document.getElementById("liquid-navbar-mount");
   if (!mountNode) return;
   const nav = mountNode.querySelector(".nimbus-nav");
@@ -225,9 +242,15 @@ function initLiquidNavbar() {
     raf: 0,
     last: 0,
     time: 0,
-    glc: canvas ? initGL(canvas) : null,
+    glc: null,
     handoffTimer: 0,
   };
+
+  function ensureGL() {
+    if (s.glc || !canvas || !nav.offsetWidth || s.reduce) return false;
+    s.glc = initGL(canvas);
+    return !!s.glc;
+  }
 
   function syncAriaCurrent(idx) {
     current = idx;
@@ -458,6 +481,10 @@ function initLiquidNavbar() {
       s.split = false;
     }
     T.x = nx;
+    if (drop && nav.getAttribute("data-drop-glide") !== "1") {
+      drop.style.width = `${el.offsetWidth}px`;
+      drop.style.transform = `translate3d(${el.offsetLeft}px, 0, 0)`;
+    }
     syncCanvasSize();
     return true;
   }
@@ -477,6 +504,7 @@ function initLiquidNavbar() {
     window.clearTimeout(s.handoffTimer);
     nav.removeAttribute("data-drop-glide");
     if (measure(true)) {
+      ensureGL();
       if (s.glc) {
         nav.setAttribute("data-gl", "on");
         draw();
@@ -508,12 +536,27 @@ function initLiquidNavbar() {
     const finishGlide = () => {
       if (nav.getAttribute("data-drop-glide") === "1") handoffToWebGL();
     };
+    const onEnd = (ev) => {
+      if (ev.target === drop && ev.propertyName === "transform") {
+        drop.removeEventListener("transitionend", onEnd);
+        finishGlide();
+      }
+    };
     if (drop) {
-      drop.addEventListener("transitionend", finishGlide, { once: true });
+      drop.addEventListener("transitionend", onEnd);
     }
-    s.handoffTimer = window.setTimeout(finishGlide, 380);
+    s.handoffTimer = window.setTimeout(() => {
+      if (drop) drop.removeEventListener("transitionend", onEnd);
+      finishGlide();
+    }, 390);
   } else {
-    handoffToWebGL();
+    if (nav.offsetWidth > 0) {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(() => handoffToWebGL(), { timeout: 1500 });
+      } else {
+        requestAnimationFrame(() => handoffToWebGL());
+      }
+    }
   }
 
   const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -632,6 +675,9 @@ function initLiquidNavbar() {
           if (w > 0 && (w !== lastW || h !== lastH)) {
             lastW = w;
             lastH = h;
+            if (!s.glc && ensureGL()) {
+              nav.setAttribute("data-gl", "on");
+            }
             if (measure(!s.moving)) draw();
           }
         })

@@ -839,7 +839,11 @@ const PROJECT_FOLDERS = [
 ];
 
 function PortfolioGlassFoldersShowcase() {
-  const [openFolderId, setOpenFolderId] = React.useState(null);
+  const [openFolderId, setOpenFolderId] = React.useState(() => {
+    const pending = typeof window !== "undefined" ? window.__bhaavPendingFolderOpen : null;
+    if (typeof window !== "undefined") window.__bhaavPendingFolderOpen = null;
+    return pending || null;
+  });
   const [folderWidth, setFolderWidth] = React.useState(() =>
     typeof window === "undefined" ? 336 : getFolderWidth(window.innerWidth),
   );

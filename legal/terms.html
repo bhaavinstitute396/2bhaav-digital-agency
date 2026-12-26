@@ -14,41 +14,10 @@
   <meta property="og:locale" content="en_IN">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'primary': '#0047B8',
-            'on-primary': '#FFFFFF',
-            'primary-navy': '#080B63',
-            'on-primary-navy': '#FFFFFF',
-            'cyan': '#00B8E6',
-            'surface': '#FFFFFF',
-            'on-surface': '#151B2B',
-            'surface-subtle': '#F4F8FC',
-            'secondary-text': '#667085',
-            'outline': '#C0C6DC',
-            'outline-variant': '#DFE2F2'
-          },
-          spacing: {
-            'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px',
-            'section-sm': '48px', 'section-md': '72px'
-          },
-          fontFamily: {
-            'headline': ['"Wix Madefor Display"', 'sans-serif'],
-            'body': ['"Instrument Sans"', 'sans-serif'],
-            'label': ['"Instrument Sans"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="font" type="font/woff2" href="../01._home_bhaav_digital_agency/components/fonts/instrument-sans-2.woff2" crossorigin>
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/fonts/bhaav-fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/bhaav-tailwind.css?v=20261226-1">
   <style>html{scroll-behavior:smooth;}</style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">

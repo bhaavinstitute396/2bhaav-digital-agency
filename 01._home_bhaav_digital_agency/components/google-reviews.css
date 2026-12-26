@@ -124,17 +124,36 @@
 }
 
 .gr-dot {
-  height: 8px;
-  width: 8px;
+  position: relative;
+  height: 24px;
+  min-width: 24px;
+  width: 24px;
   border-radius: 9999px;
   border: 0;
   padding: 0;
-  background: #C0C6DC;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+}
+
+.gr-dot::before {
+  content: "";
+  display: block;
+  height: 8px;
+  width: 8px;
+  border-radius: 9999px;
+  background: #C0C6DC;
   transition: width 220ms ease, background-color 220ms ease;
 }
 
 .gr-dot[aria-current="true"] {
+  width: 28px;
+  min-width: 28px;
+}
+
+.gr-dot[aria-current="true"]::before {
   width: 24px;
   background: #0047B8;
 }

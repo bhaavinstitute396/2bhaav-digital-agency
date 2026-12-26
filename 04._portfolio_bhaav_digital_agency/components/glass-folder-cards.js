@@ -241,13 +241,24 @@ export function createArtJob(width, height, recipe, seed) {
     }
   };
 
+  let phase = 0;
   const step = (rows) => {
-    if (row >= gh) return true;
-    const end = Math.min(gh, row + Math.max(1, rows));
-    while (row < end) field(row++);
-    if (row < gh) return false;
-    upsample();
-    colorize();
+    if (phase === 0) {
+      const end = Math.min(gh, row + Math.max(1, rows));
+      while (row < end) field(row++);
+      if (row >= gh) phase = 1;
+      return false;
+    }
+    if (phase === 1) {
+      upsample();
+      phase = 2;
+      return false;
+    }
+    if (phase === 2) {
+      colorize();
+      phase = 3;
+      return true;
+    }
     return true;
   };
 
@@ -268,10 +279,10 @@ function pump() {
   if (pumping) return;
   pumping = true;
   const tick = () => {
-    const until = performance.now() + 7;
+    const until = performance.now() + 3;
     while (queue.length && performance.now() < until) {
       const head = queue[0];
-      if (head.job.step(4)) {
+      if (head.job.step(1)) {
         queue.shift();
         const c = document.createElement("canvas");
         c.width = head.job.width;
@@ -281,12 +292,17 @@ function pump() {
           ctx.putImageData(new ImageData(head.job.pixels, c.width, c.height), 0, 0);
         }
         head.done(c);
+        break;
       }
     }
     if (queue.length) requestAnimationFrame(tick);
     else pumping = false;
   };
-  requestAnimationFrame(tick);
+  if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(() => requestAnimationFrame(tick), { timeout: 250 });
+  } else {
+    requestAnimationFrame(tick);
+  }
 }
 
 function paint(recipe, seed, w, h, priority) {
@@ -307,12 +323,33 @@ function paint(recipe, seed, w, h, priority) {
 function ArtCanvas({ art, seed, w, h, density, priority, className }) {
   const ref = React.useRef(null);
   const [ready, setReady] = React.useState(false);
+  const [near, setNear] = React.useState(false);
   const recipe = recipeOf(art);
   const key = JSON.stringify(recipe);
-  const pw = Math.round(w * density);
-  const ph = Math.round(h * density);
+  const pw = Math.max(48, Math.round(w * 0.28));
+  const ph = Math.max(48, Math.round(h * 0.28));
 
   React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          setNear(true);
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    if (!near) return;
     let live = true;
     setReady(false);
     paint(JSON.parse(key), seed, pw, ph, priority).then((src) => {
@@ -321,13 +358,16 @@ function ArtCanvas({ art, seed, w, h, density, priority, className }) {
       c.width = src.width;
       c.height = src.height;
       const ctx = c.getContext("2d");
-      if (ctx) ctx.drawImage(src, 0, 0);
+      if (ctx) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(src, 0, 0);
+      }
       setReady(true);
     });
     return () => {
       live = false;
     };
-  }, [key, seed, pw, ph, priority]);
+  }, [near, key, seed, pw, ph, priority]);
 
   return React.createElement("canvas", {
     ref,
@@ -430,6 +470,10 @@ export default function GlassFolder({
   );
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [entered, setEntered] = React.useState(!appear);
+  const [filesPrimed, setFilesPrimed] = React.useState(defaultOpen || !!openProp);
+  React.useEffect(() => {
+    if (open) setFilesPrimed(true);
+  }, [open]);
 
   const k = width / W;
   const density =
@@ -668,7 +712,10 @@ export default function GlassFolder({
             className: "gf-hit",
             "aria-expanded": open,
             "aria-label": (open ? "Close " : "Open ") + label + ", " + count + (count === 1 ? " item" : " items"),
+            onPointerEnter: () => setFilesPrimed(true),
+            onFocus: () => setFilesPrimed(true),
             onClick: () => {
+              setFilesPrimed(true);
               setMenuOpen(false);
               setOpen(!open);
             },
@@ -695,18 +742,25 @@ export default function GlassFolder({
             const inner = [
               picture
                 ? file.image
-                  ? React.createElement("img", {
-                      key: "img",
-                      className: "gf-sheet-art",
-                      src: file.image,
-                      alt: file.alt || file.name,
-                      width: SHEET_W,
-                      height: SHEET_H,
-                      loading: "lazy",
-                      decoding: "async",
-                      draggable: false,
-                      style: file.fit === "contain" ? { objectFit: "contain", background: "#ffffff", padding: "14px" } : undefined,
-                    })
+                  ? filesPrimed
+                    ? React.createElement("img", {
+                        key: "img",
+                        className: "gf-sheet-art",
+                        src: file.image,
+                        alt: file.alt || file.name,
+                        width: SHEET_W,
+                        height: SHEET_H,
+                        loading: "lazy",
+                        decoding: "async",
+                        draggable: false,
+                        style: file.fit === "contain" ? { objectFit: "contain", background: "#ffffff", padding: "14px" } : undefined,
+                      })
+                    : React.createElement("span", {
+                        key: "img-ph",
+                        className: "gf-sheet-art",
+                        "aria-hidden": "true",
+                        style: { background: "linear-gradient(135deg, rgba(238,240,255,0.9), rgba(223,244,255,0.85))" },
+                      })
                   : React.createElement(ArtCanvas, {
                       key: "canvas",
                       className: "gf-sheet-art",

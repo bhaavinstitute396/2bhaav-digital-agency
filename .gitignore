@@ -19,6 +19,7 @@ backup_*/
 scratch/
 
 # Raw unoptimized source video backups (optimized MP4s & WebP thumbnails remain tracked)
+01._home_bhaav_digital_agency/videos/originals/
 05._bhaav_podcast_studio/videos/originals/
 
 # Stitch export preview thumbnails & unreferenced scratch screenshot folder

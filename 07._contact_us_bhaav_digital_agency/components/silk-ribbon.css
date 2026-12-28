@@ -1,0 +1,54 @@
+/* Isolated Silk Ribbon Section — Bhaav Contact Us Page */
+.bhaav-silk-section {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  min-height: 240px;
+  overflow: hidden;
+  background-color: #F4F8FC;
+  border-top: 1px solid #DFE2F2;
+  isolation: isolate;
+  contain: layout paint style;
+}
+
+@media (min-width: 768px) {
+  .bhaav-silk-section {
+    height: 360px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bhaav-silk-section {
+    height: 480px;
+  }
+}
+
+.bhaav-silk-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Soft edge fades so section transitions smoothly from FAQ into the deep-navy footer */
+.bhaav-silk-edge-top,
+.bhaav-silk-edge-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bhaav-silk-edge-top {
+  top: 0;
+  height: 44px;
+  background: linear-gradient(to bottom, rgba(244, 248, 252, 0.72), rgba(244, 248, 252, 0));
+}
+
+.bhaav-silk-edge-bottom {
+  bottom: 0;
+  height: 52px;
+  background: linear-gradient(to top, rgba(8, 11, 99, 0.08), rgba(8, 11, 99, 0));
+}

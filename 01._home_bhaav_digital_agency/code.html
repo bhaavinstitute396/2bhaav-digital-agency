@@ -306,12 +306,14 @@
                 <span class="font-label text-label-sm" data-design-text-token="label-sm">Paschim Vihar, New Delhi — Full-Service Digital Marketing Agency</span>
               </div>
 
-              <h1 id="hero-main-headline" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-primary-navy text-balance">
-                Everything Your Business Needs to Grow Digitally.
+              <h1 id="hero-main-headline" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-primary-navy flex flex-col gap-1.5">
+                <span class="block">We Build Brands.</span>
+                <span class="block">We Create Experiences.</span>
+                <span class="block">We Drive Growth.</span>
               </h1>
 
               <p id="hero-support-copy" class="font-body text-body-lg text-secondary-text max-w-prose text-pretty" data-design-text-token="body-lg">
-                As a full-service digital marketing agency and website development company in New Delhi, we bring SEO, Google &amp; Meta Ads, e-commerce websites, video production, AI automation, and GST business compliance under one roof.
+                Everything You Need to Build, Market &amp; Grow.
               </p>
 
               <div id="hero-cta-group" class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -395,7 +397,7 @@
           <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
             <span class="font-label text-label-md text-primary">Your Complete Digital Growth Partner</span>
             <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary-navy text-balance">
-              Built for Businesses That Need Execution, Not Fragmented Vendors.
+              More Than an Agency. Your Growth Partner.
             </h2>
           </div>
           <div class="lg:col-span-7 flex flex-col gap-gutter-md">
@@ -1176,7 +1178,7 @@
             <div class="flex flex-col gap-gutter-xs max-w-2xl">
               <span class="font-label text-label-md text-primary">Featured Work</span>
               <h2 class="font-headline text-display-md-mobile lg:text-display-md text-primary-navy text-balance">
-                Selected Client Projects
+                Ideas We Turned Into Digital Experiences.
               </h2>
             </div>
             <a href="../04._portfolio_bhaav_digital_agency/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-primary-navy">
@@ -1937,18 +1939,31 @@
       var root = document.getElementById('digital-marketing-react-root');
       if (!root) return;
       var loaded = false;
-      function loadIsland() {
+      function loadIsland(scrollTarget) {
         if (loaded) return;
         loaded = true;
-        import('./components/MarketingGrowthIsland.js?v=20261227-6');
+        var shouldScrollToDiscovery = scrollTarget === true;
+        import('./components/MarketingGrowthIsland.js?v=20261227-6').then(function () {
+          if (!shouldScrollToDiscovery) return;
+          var tries = 0;
+          function tryScroll() {
+            var target = document.getElementById('smart-industry-discovery');
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (++tries < 20) {
+              requestAnimationFrame(tryScroll);
+            }
+          }
+          requestAnimationFrame(tryScroll);
+        });
       }
       var hasIntent = location.search.includes('industry=') || location.hash === '#smart-industry-discovery';
-      if (hasIntent) { loadIsland(); return; }
+      if (hasIntent) { loadIsland(location.hash === '#smart-industry-discovery'); return; }
       if ('IntersectionObserver' in window) {
         var obs = new IntersectionObserver(function (entries) {
           if (entries.some(function (e) { return e.isIntersecting; })) {
             obs.disconnect();
-            loadIsland();
+            loadIsland(false);
           }
         }, { rootMargin: '650px 0px' });
         obs.observe(root);
@@ -1957,8 +1972,8 @@
         window.removeEventListener('scroll', onInteract);
         window.removeEventListener('pointerdown', onInteract);
         window.removeEventListener('keydown', onInteract);
-        if ('requestIdleCallback' in window) requestIdleCallback(loadIsland, { timeout: 1200 });
-        else setTimeout(loadIsland, 50);
+        if ('requestIdleCallback' in window) requestIdleCallback(function () { loadIsland(false); }, { timeout: 1200 });
+        else setTimeout(function () { loadIsland(false); }, 50);
       };
       window.addEventListener('scroll', onInteract, { once: true, passive: true });
       window.addEventListener('pointerdown', onInteract, { once: true, passive: true });

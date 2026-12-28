@@ -98,7 +98,7 @@ header.sticky > div:first-child > div:last-child {
   flex-shrink: 0;
 }
 
-header.sticky a[data-component-id="button-primary"] {
+header.sticky a[data-component-id="button-primary"]:not(.bm-ihb) {
   display: none;
   align-items: center;
   justify-content: center;
@@ -115,10 +115,48 @@ header.sticky a[data-component-id="button-primary"] {
   text-decoration: none;
   white-space: nowrap;
   box-sizing: border-box;
+  transition: background-color 200ms ease, transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  header.sticky a[data-component-id="button-primary"]:not(.bm-ihb):hover {
+    background-color: #080B63;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -10px rgba(8, 11, 99, 0.48);
+  }
+}
+
+header.sticky a[data-component-id="button-primary"]:not(.bm-ihb):active {
+  transform: scale(0.98);
+}
+
+:where(header.sticky) a[data-component-id="button-primary"].bm-ihb,
+header.sticky a.bhaav-header-cta {
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 9px 22px;
+  border-radius: 9999px;
+  background-color: #F4F8FC;
+  color: #080B63;
+  border: 1.5px solid rgba(0, 71, 184, 0.28);
+  font-family: "Instrument Sans", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 @media (min-width: 640px) {
-  header.sticky a[data-component-id="button-primary"] {
+  header.sticky a[data-component-id="button-primary"]:not(.bm-ihb),
+  :where(header.sticky) a[data-component-id="button-primary"].bm-ihb,
+  header.sticky a.bhaav-header-cta {
     display: inline-flex;
   }
 }
@@ -298,6 +336,7 @@ header.sticky a[data-component-id="button-primary"] {
   transition: transform .45s cubic-bezier(.3, 1.6, .5, 1);
 }
 
+.nimbus-item:hover .nv-ico svg,
 .nimbus-item[aria-current="page"] .nv-ico svg {
   transform: translateY(-1px) scale(1.06);
 }

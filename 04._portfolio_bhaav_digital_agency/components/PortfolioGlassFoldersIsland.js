@@ -341,12 +341,25 @@ const PROJECT_FOLDERS = [
     appearDelay: 180,
     files: [
       {
-        name: "Live Website Destination",
-        meta: "piorbeverages.com ↗",
+        name: "Live Website Preview",
+        meta: "Desktop · Visit Site ↗",
+        image: "images/portfolio/pior-beverages/desktop-home.webp",
         href: "https://piorbeverages.com/",
+        alt: "PIOR Water & Beverages desktop website homepage preview",
       },
       {
-        name: "Services Delivered",
+        name: "Mobile Storefront UI",
+        meta: "390px · Responsive Web",
+        image: "images/portfolio/pior-beverages/mobile-home.webp",
+        alt: "PIOR Beverages mobile website view showing branding and water bottle lineup",
+        previewTitle: "PIOR BEVERAGES — Mobile Experience",
+        previewCategory: "Website & Social Media",
+        previewDescription:
+          "Responsive website design and brand presentation delivered for PIOR Water & Beverages (piorbeverages.com).",
+        counter: "01 / 02",
+      },
+      {
+        name: "Services & Scope",
         meta: "Web · Social Media",
         targetSelector: "#folder-card-pior-beverages",
       },
@@ -360,6 +373,31 @@ const PROJECT_FOLDERS = [
       {
         label: "Visit piorbeverages.com",
         onSelect: () => window.open("https://piorbeverages.com/", "_blank", "noopener,noreferrer"),
+      },
+      {
+        label: "Inspect Desktop Screenshot",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/pior-beverages/desktop-home.webp",
+            alt: "PIOR Water & Beverages homepage desktop capture",
+            previewTitle: "PIOR BEVERAGES",
+            previewCategory: "Website & Social Media Management",
+            previewDescription:
+              "Delivered Website Development and Social Media Management for PIOR Water & Beverages.",
+            counter: "DESKTOP",
+          }),
+      },
+      {
+        label: "Inspect Mobile Screenshot",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/pior-beverages/mobile-home.webp",
+            alt: "PIOR Water & Beverages homepage mobile capture",
+            previewTitle: "PIOR BEVERAGES — Mobile UI",
+            previewCategory: "Responsive Web Design",
+            previewDescription: "Mobile viewport preview of piorbeverages.com.",
+            counter: "MOBILE",
+          }),
       },
       {
         label: "Request Brand Presentation",
@@ -384,9 +422,22 @@ const PROJECT_FOLDERS = [
     appearDelay: 270,
     files: [
       {
-        name: "Live Website Destination",
-        meta: "evanshealthcare.in ↗",
+        name: "Live Website Preview",
+        meta: "Desktop · Visit Site ↗",
+        image: "images/portfolio/evans-healthcare/desktop-home.webp",
         href: "https://evanshealthcare.in/",
+        alt: "Evans Healthcare India Pvt Ltd desktop website homepage preview",
+      },
+      {
+        name: "Mobile Website View",
+        meta: "390px · Responsive UI",
+        image: "images/portfolio/evans-healthcare/mobile-home.webp",
+        alt: "Evans Healthcare mobile website view showing branding and pharmaceutical hero",
+        previewTitle: "EVANS HEALTHCARE — Mobile Experience",
+        previewCategory: "Website Development",
+        previewDescription:
+          "Corporate healthcare website built for Evans Healthcare India Private Limited in Delhi (evanshealthcare.in).",
+        counter: "01 / 02",
       },
       {
         name: "Services Delivered",
@@ -403,6 +454,31 @@ const PROJECT_FOLDERS = [
       {
         label: "Visit evanshealthcare.in",
         onSelect: () => window.open("https://evanshealthcare.in/", "_blank", "noopener,noreferrer"),
+      },
+      {
+        label: "Inspect Desktop Screenshot",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/evans-healthcare/desktop-home.webp",
+            alt: "Evans Healthcare homepage desktop capture",
+            previewTitle: "EVANS HEALTHCARE",
+            previewCategory: "Website Development",
+            previewDescription:
+              "Delivered corporate Website Development for Evans Healthcare India Private Limited.",
+            counter: "DESKTOP",
+          }),
+      },
+      {
+        label: "Inspect Mobile Screenshot",
+        onSelect: () =>
+          triggerPortfolioPreview({
+            image: "images/portfolio/evans-healthcare/mobile-home.webp",
+            alt: "Evans Healthcare homepage mobile capture",
+            previewTitle: "EVANS HEALTHCARE — Mobile UI",
+            previewCategory: "Responsive Web Design",
+            previewDescription: "Mobile viewport preview of evanshealthcare.in.",
+            counter: "MOBILE",
+          }),
       },
       {
         label: "Request Similar Website",
@@ -932,15 +1008,31 @@ function PortfolioGlassFoldersShowcase() {
                         href: lnk.href,
                         target: "_blank",
                         rel: "noopener noreferrer",
-                        className: lnk.primary
-                          ? "inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-primary text-on-primary font-label text-xs font-semibold shadow-sm hover:bg-primary-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                          : "inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-surface border border-outline-variant text-primary-navy font-label text-xs font-semibold hover:border-primary hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                        className:
+                          "bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-3.5 py-2 font-label text-xs font-semibold",
                       },
-                      React.createElement("span", null, lnk.label),
                       React.createElement(
                         "span",
-                        { className: "material-symbols-outlined text-[14px]", "aria-hidden": "true" },
-                        "open_in_new",
+                        { className: "bm-ihb-base relative z-10 inline-flex items-center gap-2" },
+                        React.createElement("span", {
+                          className: "bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0",
+                          "aria-hidden": "true",
+                        }),
+                        React.createElement("span", { className: "bm-ihb-text" }, lnk.label),
+                      ),
+                      React.createElement(
+                        "span",
+                        {
+                          className:
+                            "bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-1.5 opacity-0 pointer-events-none text-white",
+                          "aria-hidden": "true",
+                        },
+                        React.createElement("span", null, lnk.label),
+                        React.createElement(
+                          "span",
+                          { className: "material-symbols-outlined text-[14px]", "aria-hidden": "true" },
+                          "open_in_new",
+                        ),
                       ),
                     ),
                   ),
@@ -953,13 +1045,30 @@ function PortfolioGlassFoldersShowcase() {
                     target: "_blank",
                     rel: "noopener noreferrer",
                     className:
-                      "inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-label-sm font-semibold shadow-sm hover:bg-primary-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                      "bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-4 py-2 font-label text-label-sm font-semibold",
                   },
-                  React.createElement("span", null, folder.websiteLabel || "Visit Website"),
                   React.createElement(
                     "span",
-                    { className: "material-symbols-outlined text-[15px]", "aria-hidden": "true" },
-                    "open_in_new",
+                    { className: "bm-ihb-base relative z-10 inline-flex items-center gap-2" },
+                    React.createElement("span", {
+                      className: "bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0",
+                      "aria-hidden": "true",
+                    }),
+                    React.createElement("span", { className: "bm-ihb-text" }, folder.websiteLabel || "Visit Website"),
+                  ),
+                  React.createElement(
+                    "span",
+                    {
+                      className:
+                        "bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-1.5 opacity-0 pointer-events-none text-white",
+                      "aria-hidden": "true",
+                    },
+                    React.createElement("span", null, folder.websiteLabel || "Visit Website"),
+                    React.createElement(
+                      "span",
+                      { className: "material-symbols-outlined text-[15px]", "aria-hidden": "true" },
+                      "open_in_new",
+                    ),
                   ),
                 )
               : null,

@@ -99,11 +99,15 @@ export default function SmartIndustryDiscovery() {
           </div>
           <a
             href=${enquiryUrl}
-            className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-primary-navy shrink-0"
+            className="bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-5 py-2.5 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg shrink-0"
           >
-            <span>Discuss Your Project</span>
-            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-              arrow_forward
+            <span className="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+              <span className="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <span className="bm-ihb-text">Discuss Your Project</span>
+            </span>
+            <span className="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+              <span>Discuss Your Project</span>
+              <svg className="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </span>
           </a>
         </div>
@@ -346,18 +350,29 @@ export default function SmartIndustryDiscovery() {
                         <a
                           href=${enquiryUrl}
                           data-discuss-project-cta
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-white font-label text-label-lg font-semibold hover:bg-primary-navy transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                          className="bm-ihb relative inline-flex items-center justify-center overflow-hidden rounded-full px-7 py-3 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg font-semibold"
                         >
-                          <span>Discuss Your Project</span>
-                          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                            arrow_forward
+                          <span className="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                            <span className="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                            <span className="bm-ihb-text">Discuss Your Project</span>
+                          </span>
+                          <span className="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                            <span>Discuss Your Project</span>
+                            <svg className="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                           </span>
                         </a>
                         <a
                           href="../03._services_bhaav_digital_agency/code.html"
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md border border-outline bg-surface text-primary-navy font-label text-label-md hover:border-primary hover:bg-primary-container transition-colors"
+                          className="bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-5 py-2.5 bg-surface text-primary-navy border border-outline font-label text-label-md"
                         >
-                          <span>Explore All Services</span>
+                          <span className="bm-ihb-base relative z-10 inline-flex items-center gap-2">
+                            <span className="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                            <span className="bm-ihb-text">Explore All Services</span>
+                          </span>
+                          <span className="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                            <span>Explore All Services</span>
+                            <svg className="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                          </span>
                         </a>
                       </div>
                       <span className="font-mono text-xs text-secondary-text">

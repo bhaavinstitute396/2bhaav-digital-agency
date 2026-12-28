@@ -27,7 +27,9 @@
   <link rel="preload" as="font" type="font/woff2" href="../01._home_bhaav_digital_agency/components/fonts/wix-madefor-display-14.woff2" crossorigin>
   <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/fonts/bhaav-fonts.css?v=20261226-1">
   <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/bhaav-tailwind.css?v=20261226-1">
-  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/liquid-glass-navbar.css?v=20261226-4">
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/liquid-glass-navbar.css?v=20261228-2">
+  <link rel="preload" as="style" href="../01._home_bhaav_digital_agency/components/bhaav-motion.css?v=20261228-11" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/bhaav-motion.css?v=20261228-11"></noscript>
   <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/fuzzy-gaze-footer.css?v=20261226-2">
   <link rel="modulepreload" href="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-4">
   <script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".nimbus-item"},"eagerness":"eager"}],"prerender":[{"source":"document","where":{"selector_matches":".nimbus-item"},"eagerness":"moderate"}]}</script>
@@ -66,8 +68,15 @@
         </div>
 
         <div class="flex items-center gap-gutter-sm">
-          <a href="#enquiry-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-navy">
-            <span data-design-text-token="label-lg">Get a Quote</span>
+          <a href="#enquiry-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bm-ihb bm-ihb--compact bhaav-header-cta inline-flex items-center justify-center relative overflow-hidden rounded-full px-gutter-lg py-2.5 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg shrink-0">
+            <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+              <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <span class="bm-ihb-text" data-design-text-token="label-lg">Get a Quote</span>
+            </span>
+            <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+              <span>Get a Quote</span>
+              <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
           </a>
 
           <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-surface text-on-surface border border-outline-variant">
@@ -222,9 +231,15 @@
               </div>
 
               <div class="pt-gutter-sm border-t border-white/20">
-                <a href="https://wa.me/919266347226" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary border border-white/20 font-label text-label-lg hover:bg-bright-blue transition-colors">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
-                  <span>Chat on WhatsApp (+91 92663 47226)</span>
+                <a href="https://wa.me/919266347226" target="_blank" rel="noopener noreferrer" class="bm-ihb bm-ihb--on-dark bm-ihb--full relative flex items-center justify-center overflow-hidden rounded-full px-gutter-lg py-3 bg-surface text-primary-navy font-label text-label-lg">
+                  <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                    <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="bm-ihb-text">Chat on WhatsApp (+91 92663 47226)</span>
+                  </span>
+                  <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                    <span>Chat on WhatsApp (+91 92663 47226)</span>
+                    <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
                 </a>
               </div>
             </div>
@@ -338,9 +353,15 @@
                 </div>
 
                 <div class="sm:col-span-2 flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary border border-white/20 font-label text-label-lg hover:bg-bright-blue transition-colors">
-                    <span data-design-text-token="label-lg">Submit Enquiry</span>
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bm-ihb bm-ihb--on-dark relative inline-flex items-center justify-center overflow-hidden rounded-full px-gutter-xl py-3.5 bg-surface text-primary-navy font-label text-label-lg">
+                    <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                      <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                      <span class="bm-ihb-text" data-design-text-token="label-lg">Submit Enquiry</span>
+                    </span>
+                    <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                      <span>Submit Enquiry</span>
+                      <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
                   </button>
                   <span class="font-body text-body-sm text-white/85">Or call <a href="tel:+919266347226" class="text-sky-300 hover:text-white hover:underline">+91 92663 47226</a> / <a href="tel:+919891707226" class="text-sky-300 hover:text-white hover:underline">+91 98917 07226</a></span>
                 </div>
@@ -558,6 +579,7 @@
     })();
   </script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/LiquidNavbarMount.js?v=20261226-4"></script>
+  <script type="module" src="../01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261227-8"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/FuzzyGazeFooterBg.js?v=20261226-2"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustriesMegaMenu.js?v=20261226-3"></script>
   <script type="module" src="../01._home_bhaav_digital_agency/components/IndustryEnquiryBridge.js"></script>

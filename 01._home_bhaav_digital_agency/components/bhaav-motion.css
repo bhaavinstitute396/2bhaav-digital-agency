@@ -1,0 +1,746 @@
+/**
+ * Bhaav Digital Agency — Shared Motion, Cursor Spotlight, Hover & Scroll-Reveal Stylesheet
+ * Brand Palette: #080B63 (Navy), #0047B8 (Primary), #087FE5 (Bright Blue), #00B8E6 (Cyan), #FF5A1F (Orange), #F4F8FC (Surface)
+ * Strictly GPU-composited (transform, opacity, border-color, box-shadow). Preserves CLS = 0 & touch usability.
+ */
+
+:root {
+  --bm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bm-fast: 220ms;
+  --bm-mid: 320ms;
+  --bm-reveal-dur: 540ms;
+}
+
+/* 1. Scroll Reveal (progressive: only below-the-fold elements opt into data-bm-reveal="pending") */
+[data-bm-reveal="pending"] {
+  opacity: 0.001;
+  transform: translate3d(0, 18px, 0);
+}
+
+[data-bm-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--bm-reveal-dur) var(--bm-ease), transform var(--bm-reveal-dur) var(--bm-ease);
+  transition-delay: var(--bm-delay, 0ms);
+}
+
+/* Hero subtle entrance (keeps opacity >= 0.999 for zero LCP delay) */
+@keyframes bmHeroEnter {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bm-hero-rise {
+  animation: bmHeroEnter 520ms var(--bm-ease) both;
+}
+
+.bm-hero-rise-delay-1 {
+  animation: bmHeroEnter 560ms var(--bm-ease) 70ms both;
+}
+
+.bm-hero-rise-delay-2 {
+  animation: bmHeroEnter 600ms var(--bm-ease) 130ms both;
+}
+
+/* 2. Selective Hero & Featured Section Pointer Spotlight (Desktop fine pointers only) */
+.bm-spotlight {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bm-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--bm-spot-on, 0);
+    transition: opacity 260ms ease;
+    background: radial-gradient(
+      440px circle at var(--bm-mx, 50%) var(--bm-my, 35%),
+      rgba(8, 127, 229, 0.08),
+      rgba(0, 184, 230, 0.03) 45%,
+      transparent 74%
+    );
+  }
+
+  .bm-spotlight--dark::after {
+    background: radial-gradient(
+      460px circle at var(--bm-mx, 50%) var(--bm-my, 35%),
+      rgba(0, 184, 230, 0.14),
+      rgba(8, 127, 229, 0.06) 45%,
+      transparent 74%
+    );
+  }
+
+  .bm-spotlight > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* 3. Interactive Cards — Elevation, Border Glow, Pointer Sheen & Icon Micro-Motion */
+.bm-card {
+  position: relative;
+  transition:
+    transform var(--bm-mid) var(--bm-ease),
+    box-shadow var(--bm-mid) var(--bm-ease),
+    border-color var(--bm-fast) ease,
+    background-color var(--bm-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bm-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--bm-card-on, 0);
+    transition: opacity 240ms ease;
+    background: radial-gradient(
+      280px circle at var(--bm-cx, 50%) var(--bm-cy, 20%),
+      rgba(0, 184, 230, 0.085),
+      transparent 70%
+    );
+  }
+
+  .bm-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(0, 71, 184, 0.42);
+    box-shadow: 0 18px 36px -16px rgba(8, 11, 99, 0.16), 0 4px 12px -4px rgba(0, 71, 184, 0.08);
+  }
+
+  .bm-card:hover .bm-icon-tile {
+    transform: scale(1.07) translateY(-1px);
+    background-color: #dbe8ff;
+    border-color: rgba(0, 71, 184, 0.4);
+    box-shadow: 0 8px 18px -8px rgba(0, 71, 184, 0.35);
+  }
+
+  .bm-card:hover .bm-icon-svg {
+    transform: scale(1.06);
+  }
+}
+
+.bm-icon-tile,
+.bm-icon-svg {
+  transition: transform var(--bm-mid) var(--bm-ease), background-color var(--bm-fast) ease, border-color var(--bm-fast) ease, box-shadow var(--bm-mid) var(--bm-ease);
+}
+
+/* Specific Icon Micro-Motions (Podcast waveform & Mic, GST document, Creative tilt) */
+@media (hover: hover) and (pointer: fine) {
+  .bm-card:hover .bm-ico-mic {
+    transform: translateY(-2px) scale(1.06);
+  }
+  .bm-card:hover .bm-ico-wave {
+    transform: scaleY(1.16);
+  }
+  .bm-card:hover .bm-ico-tilt {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+/* 4. Selective Image Reveal & Hover Zoom */
+.bm-media-frame {
+  overflow: hidden;
+}
+
+.bm-media-img {
+  transition: transform 420ms var(--bm-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bm-media-frame:hover .bm-media-img,
+  .bm-card:hover .bm-media-img {
+    transform: scale(1.03);
+  }
+
+  /* Subtle 3D tilt ONLY on explicit desktop visual frames (.bm-tilt-media) */
+  .bm-tilt-media {
+    transition: transform 280ms var(--bm-ease), box-shadow 280ms var(--bm-ease);
+    transform: perspective(900px) rotateX(var(--bm-rx, 0deg)) rotateY(var(--bm-ry, 0deg));
+  }
+}
+
+/* 5. Buttons, Arrow Micro-Motions & Interactive Links */
+.bm-cta,
+a[data-component-id^="button-"]:not(.bm-ihb),
+button[type="submit"]:not(.bm-ihb),
+.filter-btn {
+  transition:
+    transform 180ms var(--bm-ease),
+    background-color var(--bm-fast) ease,
+    border-color var(--bm-fast) ease,
+    box-shadow var(--bm-fast) ease,
+    color var(--bm-fast) ease;
+}
+
+.bm-cta .material-symbols-outlined,
+.bm-cta .bm-arrow,
+.bm-card .bm-card-link .material-symbols-outlined,
+.bm-arrow-link .material-symbols-outlined,
+.bm-arrow-link .bm-arrow {
+  transition: transform 220ms var(--bm-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bm-cta:hover,
+  a[data-component-id^="button-"]:not(.bm-ihb):hover,
+  button[type="submit"]:not(.bm-ihb):hover {
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 10px 22px -10px rgba(0, 71, 184, 0.42);
+  }
+
+  .bm-cta:hover .material-symbols-outlined:last-child,
+  .bm-cta:hover .bm-arrow,
+  .bm-card:hover .bm-card-link .material-symbols-outlined:last-child,
+  .bm-arrow-link:hover .material-symbols-outlined:last-child,
+  .bm-arrow-link:hover .bm-arrow {
+    transform: translateX(4px);
+  }
+
+  #portfolio-glass-folders-root a .material-symbols-outlined,
+  #enquiry-form .fgf-panel a .material-symbols-outlined {
+    transition: transform 200ms var(--bm-ease);
+  }
+
+  #portfolio-glass-folders-root a:hover .material-symbols-outlined,
+  #enquiry-form .fgf-panel a:hover .material-symbols-outlined {
+    transform: translate(2px, -1px);
+  }
+}
+
+.bm-cta:active,
+a[data-component-id^="button-"]:active,
+button[type="submit"]:active,
+.filter-btn:active {
+  transform: scale(0.98);
+}
+
+/* Editorial underline glide for inline text links inside main */
+.bm-text-link {
+  text-decoration: none !important;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 1.5px;
+  transition: background-size 220ms var(--bm-ease), color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bm-text-link:hover {
+    background-size: 100% 2px;
+  }
+}
+
+/* 6. Form Inputs & Focus Rings (GST + Podcast + Contact Us — zero layout shift) */
+.bm-input,
+#gst-consultation input,
+#gst-consultation select,
+#gst-consultation textarea,
+#podcast-booking input,
+#podcast-booking select,
+#podcast-booking textarea,
+#enquiry-form input,
+#enquiry-form select,
+#enquiry-form textarea {
+  transition:
+    border-color 180ms ease,
+    box-shadow 200ms var(--bm-ease),
+    background-color 180ms ease;
+}
+
+#gst-consultation input:focus,
+#gst-consultation select:focus,
+#gst-consultation textarea:focus,
+#podcast-booking input:focus,
+#podcast-booking select:focus,
+#podcast-booking textarea:focus {
+  outline: none;
+  border-color: #0047B8;
+  box-shadow: 0 0 0 3px rgba(0, 71, 184, 0.16);
+}
+
+#enquiry-form input:focus,
+#enquiry-form select:focus,
+#enquiry-form textarea:focus {
+  outline: none;
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+/* Contact & Footer Frosted Panel subtle hover */
+@media (hover: hover) and (pointer: fine) {
+  #enquiry-form .fgf-panel {
+    transition: transform var(--bm-mid) var(--bm-ease), box-shadow var(--bm-mid) var(--bm-ease), border-color var(--bm-fast) ease;
+  }
+  #enquiry-form .fgf-panel:hover {
+    border-color: rgba(125, 211, 252, 0.35);
+    box-shadow: 0 24px 48px -18px rgba(8, 11, 99, 0.55);
+  }
+}
+
+/* 7. FAQ Accordions (<details>) Smooth Content Entry & Chevron Rotation */
+@keyframes bmFaqOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details[open] > div {
+  animation: bmFaqOpen 220ms var(--bm-ease);
+}
+
+details summary {
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+/* 8. Portfolio Category Filter Reveal */
+@keyframes bmFilterPop {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.project-card.bm-filtered-in {
+  animation: bmFilterPop 280ms var(--bm-ease);
+}
+
+/* 9. Interactive Hover Button (21st.dev @dillionverma lightweight static equivalent) */
+.bm-ihb {
+  --bm-dot-x: 32px;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: #F4F8FC;
+  color: #080B63;
+  border: 1.5px solid rgba(0, 71, 184, 0.28);
+  box-shadow: 0 6px 18px -8px rgba(8, 11, 99, 0.18);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 300ms var(--bm-ease),
+    box-shadow 300ms var(--bm-ease),
+    transform 180ms var(--bm-ease);
+}
+
+.bm-ihb:not(.hidden):not([hidden]):not(.bhaav-header-cta) {
+  display: inline-flex;
+}
+
+.bm-ihb[hidden] {
+  display: none !important;
+}
+
+.bm-ihb--compact {
+  --bm-dot-x: 18px;
+  padding: 0.45rem 1.05rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  min-height: 36px;
+}
+
+:where(header.sticky) a[data-component-id="button-primary"].bm-ihb--compact,
+header.sticky a.bhaav-header-cta.bm-ihb--compact {
+  --bm-dot-x: 24px;
+  padding: 9px 22px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+@media (max-width: 639px) {
+  header.sticky a.bhaav-header-cta {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  header.sticky a.bhaav-header-cta {
+    display: inline-flex;
+  }
+}
+
+#mobile-menu > nav > a.bm-ihb {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 1.35rem;
+  justify-content: center;
+}
+
+.bm-ihb--full {
+  --bm-dot-x: 22px;
+  width: 100%;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bm-ihb--full:not(.hidden):not([hidden]) {
+  display: flex;
+}
+
+.bm-ihb--filter {
+  --bm-dot-x: 16px;
+  padding: 0.48rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.bm-ihb--filter[aria-pressed="true"] {
+  background-color: #0047B8;
+  color: #FFFFFF;
+  border-color: #0047B8;
+  box-shadow: 0 8px 18px -8px rgba(0, 71, 184, 0.55);
+}
+
+.bm-ihb--filter[aria-pressed="true"] .bm-ihb-dot {
+  background-color: #00B8E6;
+}
+
+.bm-ihb--filter[aria-pressed="true"]::before {
+  background: linear-gradient(135deg, #080B63 0%, #0047B8 100%);
+}
+
+.bm-ihb--footer {
+  --bm-dot-x: 16px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 12px -6px rgba(8, 11, 99, 0.4);
+}
+
+.bm-ihb--footer .bm-ihb-dot {
+  background-color: #00B8E6;
+}
+
+.bm-ihb--footer::before {
+  background: linear-gradient(135deg, #087FE5 0%, #0047B8 100%);
+}
+
+.bm-ihb--solid {
+  background-color: #0047B8;
+  color: #FFFFFF;
+  border-color: #0047B8;
+  box-shadow: 0 8px 20px -8px rgba(0, 71, 184, 0.45);
+}
+
+.bm-ihb--solid .bm-ihb-dot {
+  background-color: #00B8E6;
+}
+
+.bm-ihb--solid::before {
+  background: linear-gradient(135deg, #080B63 0%, #0047B8 100%);
+}
+
+.bm-ihb--on-dark {
+  background-color: #FFFFFF;
+  color: #080B63;
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 28px -10px rgba(8, 11, 99, 0.45);
+}
+
+.bm-ihb::before {
+  content: "";
+  position: absolute;
+  left: var(--bm-dot-x, 32px);
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0047B8 0%, #080B63 100%);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center;
+  transition: transform 320ms var(--bm-ease), opacity 180ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bm-ihb--on-dark::before {
+  background: linear-gradient(135deg, #087FE5 0%, #0047B8 100%);
+}
+
+.bm-ihb-base {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 2px;
+}
+
+.bm-ihb-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #0047B8;
+  flex-shrink: 0;
+  transition: transform 260ms var(--bm-ease), opacity 200ms ease;
+}
+
+.bm-ihb-text {
+  display: inline-block;
+  transition: transform 300ms var(--bm-ease), opacity 240ms ease;
+}
+
+.bm-ihb-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: translate3d(26px, 0, 0);
+  pointer-events: none;
+  transition: transform 300ms var(--bm-ease), opacity 260ms ease;
+}
+
+.bm-ihb-arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 300ms var(--bm-ease);
+}
+
+.bm-ihb:focus-visible,
+.bm-ihb-icon:focus-visible {
+  outline: 2px solid #087FE5;
+  outline-offset: 3px;
+}
+
+.bm-ihb--on-dark:focus-visible,
+.bm-ihb--footer:focus-visible,
+.bm-ihb-icon--dark:focus-visible {
+  outline-color: #7DD3FC;
+}
+
+.bm-ihb:active,
+.bm-ihb-icon:active {
+  transform: scale(0.97);
+}
+
+.bm-ihb:disabled,
+.bm-ihb-icon:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Compact Icon-Only & Utility Expanding-Circle Variant (carousel arrows, modals, play badges, FAQ chevron, menu toggle) */
+:where(.bm-ihb-icon):not(.absolute):not(.fixed) {
+  position: relative;
+}
+
+.bm-ihb-icon {
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 9999px;
+  transition: border-color 280ms var(--bm-ease), color 220ms ease, box-shadow 280ms var(--bm-ease), transform 180ms var(--bm-ease);
+}
+
+.bm-ihb-icon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0047B8 0%, #080B63 100%);
+  opacity: 0;
+  transform: scale(1);
+  transition: transform 300ms var(--bm-ease), opacity 180ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bm-ihb-icon--dark::before {
+  background: linear-gradient(135deg, #087FE5 0%, #0047B8 100%);
+}
+
+.bm-ihb-icon > * {
+  position: relative;
+  z-index: 1;
+  transition: transform 240ms var(--bm-ease), color 200ms ease;
+}
+
+.bm-faq-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: #EEF0FF;
+  border: 1px solid rgba(0, 71, 184, 0.22);
+  color: #0047B8;
+  flex-shrink: 0;
+}
+
+.bm-faq-badge .material-symbols-outlined {
+  transition: transform 220ms var(--bm-ease), color 200ms ease;
+}
+
+details[open] .bm-faq-badge .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+
+/* Desktop fine pointer hover + keyboard focus-visible trigger */
+@media (hover: hover) and (pointer: fine) {
+  .bm-ihb:hover {
+    border-color: #0047B8;
+    box-shadow: 0 12px 26px -10px rgba(0, 71, 184, 0.44);
+  }
+  .bm-ihb--on-dark:hover,
+  .bm-ihb--footer:hover {
+    border-color: rgba(125, 211, 252, 0.85);
+    box-shadow: 0 14px 30px -10px rgba(8, 127, 229, 0.52);
+  }
+  .bm-ihb:hover::before {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(76);
+  }
+  .bm-ihb--full:hover::before {
+    transform: translate3d(0, 0, 0) scale(135);
+  }
+  .bm-ihb:hover .bm-ihb-dot {
+    transform: scale(0);
+    opacity: 0;
+  }
+  .bm-ihb:hover .bm-ihb-text {
+    transform: translate3d(28px, 0, 0);
+    opacity: 0;
+  }
+  .bm-ihb:hover .bm-ihb-hover {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .bm-ihb:hover .bm-ihb-arrow {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  .bm-ihb-icon:hover:not(:disabled),
+  summary:hover .bm-faq-badge,
+  #podcast-video-trigger:hover .bm-ihb-play,
+  [data-reel-card] button:hover .bm-ihb-play,
+  .gf-key:hover {
+    border-color: #0047B8;
+    color: #FFFFFF !important;
+    box-shadow: 0 10px 22px -10px rgba(0, 71, 184, 0.48);
+  }
+  .bm-ihb-icon:hover:not(:disabled)::before,
+  summary:hover .bm-faq-badge::before,
+  #podcast-video-trigger:hover .bm-ihb-play::before,
+  [data-reel-card] button:hover .bm-ihb-play::before,
+  .gf-key:hover::before {
+    opacity: 1;
+    transform: scale(18);
+  }
+  .bm-ihb-icon:hover:not(:disabled) > *,
+  summary:hover .bm-faq-badge > *,
+  #podcast-video-trigger:hover .bm-ihb-play > *,
+  [data-reel-card] button:hover .bm-ihb-play > * {
+    color: #FFFFFF !important;
+  }
+}
+
+.bm-ihb:focus-visible::before {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(76);
+}
+.bm-ihb--full:focus-visible::before {
+  transform: translate3d(0, 0, 0) scale(135);
+}
+.bm-ihb:focus-visible .bm-ihb-dot {
+  transform: scale(0);
+  opacity: 0;
+}
+.bm-ihb:focus-visible .bm-ihb-text {
+  transform: translate3d(28px, 0, 0);
+  opacity: 0;
+}
+.bm-ihb:focus-visible .bm-ihb-hover {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.bm-ihb-icon:focus-visible::before,
+summary:focus-visible .bm-faq-badge::before {
+  opacity: 1;
+  transform: scale(18);
+}
+.bm-ihb-icon:focus-visible,
+summary:focus-visible .bm-faq-badge,
+.bm-ihb-icon:focus-visible > *,
+summary:focus-visible .bm-faq-badge > * {
+  color: #FFFFFF !important;
+}
+
+/* 10. Strict Reduced Motion & Touch Guard */
+@media (prefers-reduced-motion: reduce) {
+  [data-bm-reveal="pending"],
+  [data-bm-reveal="visible"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .bm-hero-rise,
+  .bm-hero-rise-delay-1,
+  .bm-hero-rise-delay-2,
+  details[open] > div,
+  .project-card.bm-filtered-in {
+    animation: none !important;
+  }
+  .bm-card,
+  .bm-media-img,
+  .bm-tilt-media,
+  .bm-icon-tile,
+  .bm-cta,
+  .bm-ihb,
+  .bm-ihb::before,
+  .bm-ihb-dot,
+  .bm-ihb-text,
+  .bm-ihb-hover,
+  .bm-ihb-arrow,
+  .bm-ihb-icon,
+  .bm-ihb-icon::before,
+  .bm-ihb-icon > * {
+    transition: none !important;
+  }
+  .bm-card,
+  .bm-media-img,
+  .bm-tilt-media,
+  .bm-icon-tile,
+  .bm-cta {
+    transform: none !important;
+  }
+}

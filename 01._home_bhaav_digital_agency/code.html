@@ -27,7 +27,11 @@
   <link rel="preload" as="font" type="font/woff2" href="./components/fonts/wix-madefor-display-14.woff2" crossorigin>
   <link rel="stylesheet" href="./components/fonts/bhaav-fonts.css?v=20261226-1">
   <link rel="stylesheet" href="./components/bhaav-tailwind.css?v=20261226-1">
-  <link rel="stylesheet" href="./components/liquid-glass-navbar.css?v=20261226-4">
+  <link rel="stylesheet" href="./components/liquid-glass-navbar.css?v=20261228-2">
+  <link rel="preload" as="style" href="./components/bhaav-motion.css?v=20261228-11" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="./components/bhaav-motion.css?v=20261228-11"></noscript>
+  <link rel="preload" as="style" href="../shared/stretchy-footer.css?v=20261227-1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../shared/stretchy-footer.css?v=20261227-1"></noscript>
   <link rel="preload" as="style" href="./components/fuzzy-gaze-footer.css?v=20261226-2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./components/fuzzy-gaze-footer.css?v=20261226-2"></noscript>
   <link rel="preload" as="style" href="./components/google-reviews.css?v=20261226-3" onload="this.onload=null;this.rel='stylesheet'">
@@ -207,8 +211,15 @@
         </div>
 
         <div class="flex items-center gap-gutter-sm">
-          <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-            <span data-design-text-token="label-lg">Get a Quote</span>
+          <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bm-ihb bm-ihb--compact bhaav-header-cta inline-flex items-center justify-center relative overflow-hidden rounded-full px-gutter-lg py-2.5 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg shrink-0">
+            <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+              <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+              <span class="bm-ihb-text" data-design-text-token="label-lg">Get a Quote</span>
+            </span>
+            <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+              <span>Get a Quote</span>
+              <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
           </a>
 
           <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-subtle">
@@ -304,14 +315,26 @@
               </p>
 
               <div id="hero-cta-group" class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-                <a href="../03._services_bhaav_digital_agency/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-                  <span data-design-text-token="label-lg">Explore Our Services</span>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                <a href="../03._services_bhaav_digital_agency/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="bm-ihb relative inline-flex items-center justify-center overflow-hidden rounded-full px-gutter-xl py-3.5 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg">
+                  <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                    <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="bm-ihb-text" data-design-text-token="label-lg">Explore Our Services</span>
+                  </span>
+                  <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                    <span>Explore Our Services</span>
+                    <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
                 </a>
 
-                <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface text-primary border border-outline font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
-                  <span data-design-text-token="label-lg">Book a Free Consultation</span>
+                <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="bm-ihb relative inline-flex items-center justify-center overflow-hidden rounded-full px-gutter-xl py-3.5 bg-surface text-primary-navy border border-outline font-label text-label-lg">
+                  <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                    <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                    <span class="bm-ihb-text" data-design-text-token="label-lg">Book a Free Consultation</span>
+                  </span>
+                  <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                    <span>Book a Free Consultation</span>
+                    <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
                 </a>
               </div>
             </div>
@@ -396,9 +419,15 @@
                 Eight Integrated Capabilities Under One Roof
               </h2>
             </div>
-            <a href="../03._services_bhaav_digital_agency/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-primary-navy">
-              <span>View All Service Details</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            <a href="../03._services_bhaav_digital_agency/code.html" class="bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-gutter-lg py-2.5 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg shrink-0">
+              <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span class="bm-ihb-text">View All Service Details</span>
+              </span>
+              <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                <span>View All Service Details</span>
+                <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
             </a>
           </div>
 
@@ -406,8 +435,15 @@
             <!-- 1. Digital Marketing -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l7.5 3.5V5.5L7 9H4.5A1.5 1.5 0 0 0 3 10.5Z" fill="currentColor" fill-opacity="0.12"></path>
+                    <path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H7l7.5 3.5V5.5L7 9H4.5A1.5 1.5 0 0 0 3 10.5Z"></path>
+                    <path d="M7.5 15l1.2 4.2a1 1 0 0 0 1 .8h1.1"></path>
+                    <path d="M17.5 9.5v4"></path>
+                    <path d="M20.5 7v6.5"></path>
+                    <path d="M17 5.5 21 3"></path>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Digital Marketing</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">SEO, GEO, Social Media Management, Google, Meta &amp; YouTube Ads, and lead generation.</p>
@@ -423,8 +459,16 @@
             <!-- 2. Website & App Development -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 16H4.5A2 2 0 0 1 2.5 14V6A2 2 0 0 1 4.5 4h11A2 2 0 0 1 17.5 6v2.5" fill="currentColor" fill-opacity="0.1"></path>
+                    <path d="M14 16H4.5A2 2 0 0 1 2.5 14V6A2 2 0 0 1 4.5 4h11A2 2 0 0 1 17.5 6v2.5"></path>
+                    <path d="M8.5 16v3.5M6 19.5h7"></path>
+                    <path d="M8.2 8.2 6.4 10l1.8 1.8M11.6 8.2l1.8 1.8-1.8 1.8"></path>
+                    <rect x="15.5" y="10.5" width="6" height="10" rx="1.4" fill="currentColor" fill-opacity="0.16"></rect>
+                    <rect x="15.5" y="10.5" width="6" height="10" rx="1.4"></rect>
+                    <path d="M18 18h1"></path>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Website &amp; App Development</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Business websites, e-commerce platforms, landing pages, web apps, and Android apps.</p>
@@ -440,8 +484,18 @@
             <!-- 3. Creative Design & Branding -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 9.5A7.5 7.5 0 0 1 19.5 9.5"></path>
+                    <path d="M6.5 3.5h11"></path>
+                    <circle cx="12" cy="3.5" r="1.2" fill="currentColor"></circle>
+                    <rect x="3.5" y="9.5" width="2.2" height="2.2" rx="0.5"></rect>
+                    <rect x="18.3" y="9.5" width="2.2" height="2.2" rx="0.5"></rect>
+                    <path d="m12 8-4.5 7.5L10 21h4l2.5-5.5L12 8Z" fill="currentColor" fill-opacity="0.14"></path>
+                    <path d="m12 8-4.5 7.5L10 21h4l2.5-5.5L12 8Z"></path>
+                    <path d="M12 8v5.2"></path>
+                    <circle cx="12" cy="14.6" r="1.2"></circle>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Creative Design &amp; Branding</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Logo design, brand identity systems, graphic design, social creatives, and brochures.</p>
@@ -457,8 +511,14 @@
             <!-- 4. Video Production -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">videocam</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 10h16v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10Z" fill="currentColor" fill-opacity="0.12"></path>
+                    <path d="M20.2 6.8 19.3 3.4a1.5 1.5 0 0 0-1.9-1L3.7 6.2a1.5 1.5 0 0 0-1 1.9L3.5 10H20l.2-3.2Z"></path>
+                    <path d="M4 10h16v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10Z"></path>
+                    <path d="m7.2 5.3 2.5 3.9M12.6 3.8l2.5 3.9"></path>
+                    <path d="m10.5 13 4.2 2.4-4.2 2.4V13Z" fill="currentColor" fill-opacity="0.22"></path>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Video Production</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Promotional films, social media reels, corporate videos, AI video creation, and product shoots.</p>
@@ -474,8 +534,19 @@
             <!-- 5. AI & Business Automation -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-cyan-container text-on-cyan-container flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6.5" y="6.5" width="11" height="9.5" rx="2.5" fill="currentColor" fill-opacity="0.14"></rect>
+                    <rect x="6.5" y="6.5" width="11" height="9.5" rx="2.5"></rect>
+                    <path d="M12 4v2.5"></path>
+                    <circle cx="12" cy="3" r="1"></circle>
+                    <path d="M9.8 10.7h.01M14.2 10.7h.01M9.8 13.3h4.4"></path>
+                    <path d="M6.5 11.2H4.2M19.8 11.2h-2.3M9 16v2.5L6.5 20M15 16v2.5l2.5 1.5"></path>
+                    <circle cx="3" cy="11.2" r="1.1"></circle>
+                    <circle cx="21" cy="11.2" r="1.1"></circle>
+                    <circle cx="5.5" cy="20.5" r="1.1"></circle>
+                    <circle cx="18.5" cy="20.5" r="1.1"></circle>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">AI &amp; Business Automation</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">WhatsApp Business API, AI calling agents, lead automation, and workflow systems.</p>
@@ -491,8 +562,16 @@
             <!-- 6. GST & Business Solutions -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 20H6a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2h6.8L17.5 7v5" fill="currentColor" fill-opacity="0.11"></path>
+                    <path d="M13 20H6a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2h6.8L17.5 7v5"></path>
+                    <path d="M12.5 2.5V7h5"></path>
+                    <path d="M7.5 10h6M7.5 13.5h4.2M7.5 16.5h3"></path>
+                    <circle cx="17.5" cy="17.5" r="3.8" fill="currentColor" fill-opacity="0.16"></circle>
+                    <circle cx="17.5" cy="17.5" r="3.8"></circle>
+                    <path d="m16 17.5 1 1 2.2-2.2"></path>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">GST &amp; Business Solutions</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">GST registration &amp; filing, ITR filing, accounting, company &amp; MSME registration.</p>
@@ -508,8 +587,13 @@
             <!-- 7. Podcast Studio -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9.2" y="3.5" width="5.6" height="9.2" rx="2.8" fill="currentColor" fill-opacity="0.16"></rect>
+                    <rect x="9.2" y="3.5" width="5.6" height="9.2" rx="2.8"></rect>
+                    <path d="M6.8 11a5.2 5.2 0 0 0 10.4 0M12 16.2v4.3M9 20.5h6"></path>
+                    <path d="M3 8.5v3M5.2 7v6M18.8 7v6M21 8.5v3"></path>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Podcast Studio</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Dedicated New Delhi recording studio with multi-camera video, audio, and editing.</p>
@@ -525,8 +609,13 @@
             <!-- 8. Photography & Videography -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:border-primary">
               <div class="flex flex-col gap-gutter-sm">
-                <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+                <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/25 text-primary flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 24 24" width="26" height="26" class="shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity="0.1"></circle>
+                    <circle cx="12" cy="12" r="9.2"></circle>
+                    <circle cx="12" cy="12" r="2.8"></circle>
+                    <path d="M14.3 9.7 19 6.5M14.8 12l5.8 1.5M13.2 14.4l2.3 5.7M9.7 14.3 5 17.5M9.2 12 3.4 10.5M10.8 9.6 8.5 3.9"></path>
+                  </svg>
                 </div>
                 <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Photography &amp; Videography</h3>
                 <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Commercial product shoots, brand portraits, corporate coverage, and visual assets.</p>
@@ -1028,7 +1117,7 @@
         </div>
       </section>
 
-      <!-- 3B. Interactive Industries Accordion & Smart Industry Discovery (React 18 + Framer Motion Island) -->
+      <!-- 3B. Smart Industry Discovery (React 18 + Framer Motion Island) -->
       <div id="digital-marketing-react-root"></div>
 
       <!-- 4. Why Choose Bhaav -->
@@ -1435,9 +1524,15 @@
               </p>
             </div>
             <div class="shrink-0">
-              <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-surface text-primary-navy font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
-                <span>Start Your Project</span>
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" class="bm-ihb bm-ihb--on-dark relative inline-flex items-center justify-center overflow-hidden rounded-full px-gutter-xl py-4 bg-surface text-primary-navy font-label text-label-lg">
+                <span class="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
+                  <span class="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                  <span class="bm-ihb-text">Start Your Project</span>
+                </span>
+                <span class="bm-ihb-hover absolute inset-0 z-10 flex items-center justify-center gap-2 opacity-0 pointer-events-none text-white" aria-hidden="true">
+                  <span>Start Your Project</span>
+                  <svg class="bm-ihb-arrow shrink-0" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
               </a>
             </div>
           </div>
@@ -1833,6 +1928,8 @@
     });
   </script>
   <script type="module" src="./components/LiquidNavbarMount.js?v=20261226-4"></script>
+  <script type="module" src="./components/bhaav-motion.js?v=20261227-8"></script>
+  <script type="module" src="../shared/stretchy-footer.js?v=20261227-2"></script>
   <script type="module" src="./components/FuzzyGazeFooterBg.js?v=20261226-2"></script>
   <script type="module" src="./components/IndustriesMegaMenu.js?v=20261226-3"></script>
   <script type="module">
@@ -1843,7 +1940,7 @@
       function loadIsland() {
         if (loaded) return;
         loaded = true;
-        import('./components/MarketingGrowthIsland.js?v=20261226-5');
+        import('./components/MarketingGrowthIsland.js?v=20261227-6');
       }
       var hasIntent = location.search.includes('industry=') || location.hash === '#smart-industry-discovery';
       if (hasIntent) { loadIsland(); return; }

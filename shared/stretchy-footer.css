@@ -1,0 +1,58 @@
+/* Bhaav Digital Agency — StretchyFooter Bottom-Overscroll Aurora Layer
+ * - Hidden at rest (height: 0, opacity: 0, pointer-events: none) so FuzzyGaze footer & page layout stay untouched
+ * - GPU-composited container lift + subtle blurred brand aurora canvas rendered only during active overscroll
+ * - Excluded strictly from Contact Us (07._contact_us_bhaav_digital_agency)
+ */
+
+.bsf-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 35;
+  contain: layout style paint;
+  background: linear-gradient(
+    to top,
+    rgba(8, 11, 99, 0.96) 0%,
+    rgba(28, 37, 102, 0.72) 45%,
+    rgba(0, 71, 184, 0.24) 80%,
+    transparent 100%
+  );
+}
+
+.bsf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: blur(18px);
+  transform: scale(1.06, 1);
+  transform-origin: bottom center;
+}
+
+.bsf-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    65% 90% at 50% 100%,
+    rgba(0, 184, 230, 0.22) 0%,
+    rgba(47, 116, 220, 0.14) 48%,
+    transparent 88%
+  );
+}
+
+/* Smooth GPU lift target class toggled only while actively stretching */
+.bsf-lift-target {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bsf-layer {
+    display: none !important;
+  }
+}

@@ -6,6 +6,28 @@
 
 const WHATSAPP_NUMBER = '919266347226';
 const PHONE_DISPLAY = '+91 92663 47226';
+const SUBMIT_COOLDOWN_MS = 3000;
+const FIELD_MAX_LENGTHS = {
+  text: 120,
+  tel: 24,
+  email: 150,
+  textarea: 1500,
+  default: 200
+};
+
+function sanitizeControlChars(value) {
+  return String(value == null ? '' : value)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim();
+}
+
+function getFieldMaxLen(cfg, el) {
+  if (typeof cfg.maxLength === 'number') return cfg.maxLength;
+  const domAttr = el ? parseInt(el.getAttribute('maxlength') || '', 10) : NaN;
+  if (!Number.isNaN(domAttr) && domAttr > 0) return domAttr;
+  if (el && el.tagName === 'TEXTAREA') return FIELD_MAX_LENGTHS.textarea;
+  return FIELD_MAX_LENGTHS[cfg.type] || FIELD_MAX_LENGTHS.default;
+}
 
 function validateEmailValue(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
@@ -50,6 +72,7 @@ export function initLeadForm({
   const submitBtn = form.querySelector('button[type="submit"]');
   const submitLabel = submitBtn ? submitBtn.querySelector('[data-submit-label]') : null;
   const originalBtnText = submitLabel ? submitLabel.textContent : '';
+  let lastSubmitAt = 0;
 
   const getFieldEl = (cfg) => document.getElementById(cfg.id);
   const getErrorEl = (cfg) => document.getElementById(`${cfg.id}-error`);
@@ -59,10 +82,17 @@ export function initLeadForm({
     const errEl = getErrorEl(cfg);
     if (!el) return null;
 
-    const raw = (el.value || '').trim();
+    const raw = sanitizeControlChars(el.value);
+    const maxLen = getFieldMaxLen(cfg, el);
 
     if (cfg.required && !raw) {
       const msg = cfg.requiredMessage || `Please enter ${cfg.label.toLowerCase()}.`;
+      setFieldError(el, errEl, msg);
+      return msg;
+    }
+
+    if (raw && raw.length > maxLen) {
+      const msg = `${cfg.label} must be ${maxLen} characters or fewer.`;
       setFieldError(el, errEl, msg);
       return msg;
     }
@@ -225,6 +255,22 @@ export function initLeadForm({
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
+    const honeypot = form.querySelector('input[data-hp-trap]');
+    if (honeypot && sanitizeControlChars(honeypot.value) !== '') {
+      form.reset();
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+      if (banner) {
+        banner.textContent = 'Please wait a moment before preparing another enquiry summary.';
+        banner.removeAttribute('hidden');
+        banner.classList.remove('hidden');
+      }
+      return;
+    }
+
     let firstInvalidEl = null;
     const errors = [];
 
@@ -254,6 +300,8 @@ export function initLeadForm({
       return;
     }
 
+    lastSubmitAt = now;
+
     if (banner) {
       banner.textContent = '';
       banner.setAttribute('hidden', '');
@@ -270,7 +318,8 @@ export function initLeadForm({
     fields.forEach((cfg) => {
       const el = getFieldEl(cfg);
       if (!el) return;
-      const val = (el.value || '').trim();
+      const maxLen = getFieldMaxLen(cfg, el);
+      const val = sanitizeControlChars(el.value).slice(0, maxLen);
       if (val) {
         collectedRows.push({ label: cfg.label, value: val });
       }

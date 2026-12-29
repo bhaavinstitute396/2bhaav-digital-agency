@@ -362,27 +362,31 @@
             <div id="gst-form-error" role="alert" hidden class="hidden rounded border border-error bg-error-container text-on-error-container px-gutter-md py-3 font-body text-body-sm font-medium"></div>
 
             <form id="gst-consultation-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                <label for="gst-company-website">Leave blank</label>
+                <input id="gst-company-website" name="company_website" type="text" data-hp-trap tabindex="-1" autocomplete="off">
+              </div>
               <label for="gst-name" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Full Name <span class="text-error" aria-hidden="true">*</span></span>
-                <input id="gst-name" name="fullName" type="text" required autocomplete="name" aria-describedby="gst-name-error" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="gst-name" name="fullName" type="text" required maxlength="100" autocomplete="name" aria-describedby="gst-name-error" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="gst-name-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
               <label for="gst-business-name" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Business Name</span>
-                <input id="gst-business-name" name="businessName" type="text" autocomplete="organization" aria-describedby="gst-business-name-error" placeholder="Your company or firm name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="gst-business-name" name="businessName" type="text" maxlength="120" autocomplete="organization" aria-describedby="gst-business-name-error" placeholder="Your company or firm name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="gst-business-name-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
               <label for="gst-phone" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Phone Number <span class="text-error" aria-hidden="true">*</span></span>
-                <input id="gst-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" aria-describedby="gst-phone-error" placeholder="+91 98XXX XXXXX" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="gst-phone" name="phone" type="tel" required maxlength="24" inputmode="tel" autocomplete="tel" aria-describedby="gst-phone-error" placeholder="+91 98XXX XXXXX" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="gst-phone-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
               <label for="gst-email" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Email Address <span class="text-secondary-text font-normal">(Optional)</span></span>
-                <input id="gst-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="gst-email-error" placeholder="you@company.com" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="gst-email" name="email" type="email" maxlength="150" inputmode="email" autocomplete="email" aria-describedby="gst-email-error" placeholder="you@company.com" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="gst-email-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
@@ -403,7 +407,7 @@
 
               <label for="gst-details" class="sm:col-span-2 flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Brief Details</span>
-                <textarea id="gst-details" name="briefDetails" rows="4" aria-describedby="gst-details-error" placeholder="Share your business type or specific compliance question..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
+                <textarea id="gst-details" name="briefDetails" rows="4" maxlength="1500" aria-describedby="gst-details-error" placeholder="Share your business type or specific compliance question..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
                 <span id="gst-details-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 

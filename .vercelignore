@@ -1,0 +1,11 @@
+# Exclude internal docs, audit reports, config metadata, and helper scripts from public static hosting
+docs/
+scripts/
+domain-config.json
+*.md
+*.xlsx
+scratch/
+backup_*/
+.gitignore
+01._home_bhaav_digital_agency/videos/originals/
+05._bhaav_podcast_studio/videos/originals/

@@ -23,6 +23,12 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
     return div.innerHTML;
   }
 
+  function sanitizeControlChars(str) {
+    return String(str == null ? '' : str)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .trim();
+  }
+
   function validateEmailValue(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
@@ -176,9 +182,24 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
 
   // Honest client-side validation + brief compilation + WhatsApp/Call direct dispatch on submit
   let isSubmitting = false;
+  let lastSubmitAt = 0;
+  const SUBMIT_COOLDOWN_MS = 3000;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
+
+    const honeypot = form.querySelector('input[data-hp-trap]');
+    if (honeypot && sanitizeControlChars(honeypot.value) !== '') {
+      form.reset();
+      return;
+    }
+
+    const now = Date.now();
+    if (isSubmitting || now - lastSubmitAt < SUBMIT_COOLDOWN_MS) {
+      errorBanner.textContent = 'Please wait a moment before preparing another enquiry brief.';
+      errorBanner.removeAttribute('hidden');
+      errorBanner.classList.remove('hidden');
+      return;
+    }
 
     const fullNameEl = form.querySelector('#enquiry-full-name');
     const businessNameEl = form.querySelector('#enquiry-business-name');
@@ -186,19 +207,22 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
     const emailEl = form.querySelector('#enquiry-email');
     const detailsEl = form.querySelector('#enquiry-details');
 
-    const fullName = fullNameEl?.value?.trim() || '';
-    const businessName = businessNameEl?.value?.trim() || '';
-    const phone = phoneEl?.value?.trim() || '';
-    const email = emailEl?.value?.trim() || '';
-    const details = detailsEl?.value?.trim() || '';
+    const fullName = sanitizeControlChars(fullNameEl?.value);
+    const businessName = sanitizeControlChars(businessNameEl?.value);
+    const phone = sanitizeControlChars(phoneEl?.value);
+    const email = sanitizeControlChars(emailEl?.value);
+    const details = sanitizeControlChars(detailsEl?.value);
 
     const errors = [];
     if (!fullName) errors.push({ el: fullNameEl, msg: 'Please enter your full name.' });
+    else if (fullName.length > 100) errors.push({ el: fullNameEl, msg: 'Full name must be 100 characters or fewer.' });
+    if (businessName.length > 120) errors.push({ el: businessNameEl, msg: 'Business name must be 120 characters or fewer.' });
     if (!phone) errors.push({ el: phoneEl, msg: 'Please enter your phone number.' });
-    else if (!validatePhoneValue(phone)) errors.push({ el: phoneEl, msg: 'Please enter a valid phone number with at least 10 digits.' });
-    if (email && !validateEmailValue(email)) errors.push({ el: emailEl, msg: 'Please enter a valid email address (for example, name@company.com).' });
+    else if (phone.length > 24 || !validatePhoneValue(phone)) errors.push({ el: phoneEl, msg: 'Please enter a valid phone number with at least 10 digits.' });
+    if (email && (email.length > 150 || !validateEmailValue(email))) errors.push({ el: emailEl, msg: 'Please enter a valid email address (for example, name@company.com).' });
+    if (details.length > 1500) errors.push({ el: detailsEl, msg: 'Project details must be 1,500 characters or fewer.' });
 
-    [fullNameEl, phoneEl, emailEl].forEach((el) => {
+    [fullNameEl, businessNameEl, phoneEl, emailEl, detailsEl].forEach((el) => {
       if (!el) return;
       el.removeAttribute('aria-invalid');
       el.classList.remove('border-error', 'ring-1', 'ring-error');
@@ -218,6 +242,7 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
       return;
     }
 
+    lastSubmitAt = now;
     errorBanner.textContent = '';
     errorBanner.setAttribute('hidden', '');
     errorBanner.classList.add('hidden');
@@ -235,16 +260,16 @@ import { SMART_INDUSTRIES_CONFIG } from './industriesDiscoveryData.js';
 
     const messageLines = [
       `Project Enquiry — Bhaav Digital Agency`,
-      `Name: ${fullName}`,
-      businessName ? `Business: ${businessName}` : null,
-      `Phone: ${phone}`,
-      email ? `Email: ${email}` : null,
+      `Name: ${fullName.slice(0, 100)}`,
+      businessName ? `Business: ${businessName.slice(0, 120)}` : null,
+      `Phone: ${phone.slice(0, 24)}`,
+      email ? `Email: ${email.slice(0, 150)}` : null,
       `Industry: ${industryLabel}`,
       `Primary Category: ${selectedCategory}`,
       checkedServices.length
         ? `Selected Services: ${checkedServices.join(', ')}`
         : null,
-      details ? `Requirements: ${details}` : null
+      details ? `Requirements: ${details.slice(0, 1500)}` : null
     ].filter(Boolean);
 
     const whatsappUrl = `https://wa.me/919266347226?text=${encodeURIComponent(

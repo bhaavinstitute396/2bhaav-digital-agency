@@ -859,7 +859,7 @@
       <video id="lightbox-video" hidden controls playsinline preload="metadata" class="hidden max-h-[72vh] max-w-[86vw] sm:max-w-[82vw] w-auto h-auto rounded-lg shadow-2xl border border-white/15 bg-black"></video>
 
       <div id="lightbox-embed-wrap" hidden class="hidden flex-col items-center justify-center gap-3 w-full max-w-[400px] h-[72vh] max-h-[640px]">
-        <iframe id="lightbox-embed" title="Authorized client Reel preview" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen class="w-full flex-1 rounded-xl border border-white/20 bg-white"></iframe>
+        <iframe id="lightbox-embed" title="Authorized client Reel preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen class="w-full flex-1 rounded-xl border border-white/20 bg-white"></iframe>
         <a id="lightbox-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-label-sm font-semibold hover:bg-bright-blue transition-colors">
           <span>Open Original Reel on Instagram</span>
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
@@ -1216,6 +1216,35 @@
         if (lbClose) lbClose.focus();
       }
 
+      function isSafeHttpsEmbedUrl(urlStr) {
+        try {
+          var parsed = new URL(urlStr, window.location.origin);
+          return parsed.protocol === 'https:' && (
+            parsed.hostname === 'www.instagram.com' ||
+            parsed.hostname === 'www.youtube-nocookie.com'
+          );
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function isSafeExternalHttpsUrl(urlStr) {
+        try {
+          var parsed = new URL(urlStr, window.location.origin);
+          return parsed.protocol === 'https:';
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function isSafeMediaAssetUrl(urlStr) {
+        if (!urlStr || typeof urlStr !== 'string') return false;
+        if (urlStr.indexOf('./') === 0 || urlStr.indexOf('../') === 0 || urlStr.indexOf('/') === 0) {
+          return urlStr.indexOf('//') !== 0;
+        }
+        return isSafeExternalHttpsUrl(urlStr);
+      }
+
       window.openPortfolioMediaLightbox = function (media) {
         if (!media || !lightbox) return;
         lastTrigger = document.activeElement;
@@ -1224,6 +1253,7 @@
         if (lbNext) lbNext.classList.add('hidden');
         if (media.type === 'embed' && lbEmbedWrap && lbEmbed) {
           stopLightboxVideo();
+          if (!isSafeHttpsEmbedUrl(media.embedUrl)) return;
           if (lbImg) {
             lbImg.setAttribute('hidden', '');
             lbImg.classList.add('hidden');
@@ -1233,24 +1263,26 @@
           lbEmbedWrap.classList.add('flex');
           lbEmbed.src = media.embedUrl;
           if (lbExternalLink) {
-            lbExternalLink.href = media.externalUrl || media.embedUrl;
-            lbExternalLink.hidden = !media.externalUrl;
+            var safeExt = isSafeExternalHttpsUrl(media.externalUrl) ? media.externalUrl : '';
+            lbExternalLink.href = safeExt || '#';
+            lbExternalLink.hidden = !safeExt;
           }
         } else if (media.type === 'video' && lbVideo) {
           stopLightboxVideo();
+          if (!isSafeMediaAssetUrl(media.src)) return;
           if (lbImg) {
             lbImg.setAttribute('hidden', '');
             lbImg.classList.add('hidden');
           }
           lbVideo.removeAttribute('hidden');
           lbVideo.classList.remove('hidden');
-          if (media.poster) lbVideo.setAttribute('poster', media.poster);
+          if (media.poster && isSafeMediaAssetUrl(media.poster)) lbVideo.setAttribute('poster', media.poster);
           else lbVideo.removeAttribute('poster');
           lbVideo.src = media.src;
           lbVideo.play().catch(function () {});
         } else {
           stopLightboxVideo();
-          if (lbImg) {
+          if (lbImg && isSafeMediaAssetUrl(media.src)) {
             lbImg.removeAttribute('hidden');
             lbImg.classList.remove('hidden');
             lbImg.src = media.src;
@@ -1269,6 +1301,10 @@
 
       function closeLightbox() {
         stopLightboxVideo();
+        if (lbExternalLink) {
+          lbExternalLink.href = '#';
+          lbExternalLink.hidden = true;
+        }
         if (lbImg) {
           lbImg.removeAttribute('hidden');
           lbImg.classList.remove('hidden');

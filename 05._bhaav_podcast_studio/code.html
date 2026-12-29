@@ -689,21 +689,25 @@
             <div id="podcast-form-error" role="alert" hidden class="hidden rounded border border-error bg-error-container text-on-error-container px-gutter-md py-3 font-body text-body-sm font-medium"></div>
 
             <form id="podcast-booking-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                <label for="podcast-company-website">Leave blank</label>
+                <input id="podcast-company-website" name="company_website" type="text" data-hp-trap tabindex="-1" autocomplete="off">
+              </div>
               <label for="podcast-name" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Your Name <span class="text-error" aria-hidden="true">*</span></span>
-                <input id="podcast-name" name="fullName" type="text" required autocomplete="name" aria-describedby="podcast-name-error" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="podcast-name" name="fullName" type="text" required maxlength="100" autocomplete="name" aria-describedby="podcast-name-error" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="podcast-name-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
               <label for="podcast-phone" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Phone Number <span class="text-error" aria-hidden="true">*</span></span>
-                <input id="podcast-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" aria-describedby="podcast-phone-error" placeholder="+91 98XXX XXXXX" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="podcast-phone" name="phone" type="tel" required maxlength="24" inputmode="tel" autocomplete="tel" aria-describedby="podcast-phone-error" placeholder="+91 98XXX XXXXX" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="podcast-phone-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
               <label for="podcast-email" class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Email Address <span class="text-error" aria-hidden="true">*</span></span>
-                <input id="podcast-email" name="email" type="email" required inputmode="email" autocomplete="email" aria-describedby="podcast-email-error" placeholder="you@company.com" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <input id="podcast-email" name="email" type="email" required maxlength="150" inputmode="email" autocomplete="email" aria-describedby="podcast-email-error" placeholder="you@company.com" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 <span id="podcast-email-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
@@ -720,7 +724,7 @@
 
               <label for="podcast-notes" class="sm:col-span-2 flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-on-surface">Session Notes &amp; Preferred Dates</span>
-                <textarea id="podcast-notes" name="sessionNotes" rows="4" aria-describedby="podcast-notes-error" placeholder="Share number of speakers, preferred dates, and any editing requirements..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
+                <textarea id="podcast-notes" name="sessionNotes" rows="4" maxlength="1500" aria-describedby="podcast-notes-error" placeholder="Share number of speakers, preferred dates, and any editing requirements..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
                 <span id="podcast-notes-error" role="alert" hidden class="hidden font-body text-body-sm text-error"></span>
               </label>
 
@@ -918,7 +922,7 @@
         try {
           activeYouTubeIframe.contentWindow.postMessage(
             JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
-            '*'
+            'https://www.youtube-nocookie.com'
           );
         } catch (err) {
           // Ignore cross-origin postMessage errors in restricted environments

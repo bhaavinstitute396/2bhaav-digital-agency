@@ -273,24 +273,28 @@
               </div>
 
               <form novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                  <label for="enquiry-company-website">Leave blank</label>
+                  <input id="enquiry-company-website" name="company_website" type="text" data-hp-trap tabindex="-1" autocomplete="off">
+                </div>
                 <label for="enquiry-full-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name <span class="text-error" aria-hidden="true">*</span></span>
-                  <input id="enquiry-full-name" name="fullName" type="text" required autocomplete="name" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                  <input id="enquiry-full-name" name="fullName" type="text" required maxlength="100" autocomplete="name" placeholder="Enter your full name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 </label>
 
                 <label for="enquiry-business-name" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Business Name</span>
-                  <input id="enquiry-business-name" name="businessName" type="text" autocomplete="organization" placeholder="Your company or brand name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                  <input id="enquiry-business-name" name="businessName" type="text" maxlength="120" autocomplete="organization" placeholder="Your company or brand name" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 </label>
 
                 <label for="enquiry-phone" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone Number <span class="text-error" aria-hidden="true">*</span></span>
-                  <input id="enquiry-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98XXX XXXXX" inputmode="tel" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                  <input id="enquiry-phone" name="phone" type="tel" required maxlength="24" autocomplete="tel" placeholder="+91 98XXX XXXXX" inputmode="tel" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 </label>
 
                 <label for="enquiry-email" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
-                  <input id="enquiry-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" inputmode="email" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+                  <input id="enquiry-email" name="email" type="email" maxlength="150" autocomplete="email" placeholder="you@company.com" inputmode="email" class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
                 </label>
 
                 <label for="enquiry-industry" class="flex flex-col gap-gutter-xs">
@@ -322,7 +326,7 @@
 
                 <label for="enquiry-details" class="sm:col-span-2 flex flex-col gap-gutter-xs">
                   <span class="font-label text-label-md text-on-surface">Project Details</span>
-                  <textarea id="enquiry-details" name="projectDetails" rows="5" placeholder="Describe your business goals, timeline, and what you would like to build..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
+                  <textarea id="enquiry-details" name="projectDetails" rows="5" maxlength="1500" placeholder="Describe your business goals, timeline, and what you would like to build..." class="w-full rounded border border-outline bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container"></textarea>
                 </label>
 
                 <div class="sm:col-span-2 rounded-md border border-outline-variant bg-surface-subtle p-gutter-md">

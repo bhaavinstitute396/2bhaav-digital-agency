@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
 
+# Search & AI Search crawlers (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot)
+# inherit default Allow: / access in staging. Update explicit training rules if desired before launch.
 # Production sitemap configuration:
 # Run "node scripts/apply-domain.mjs --domain https://YOURDOMAIN.com" once your custom domain is live
-# to replace the placeholder below with your verified production Sitemap URL:
+# to activate your verified production Sitemap URL below:
 # Sitemap: https://REPLACE-WITH-PRODUCTION-DOMAIN/sitemap.xml

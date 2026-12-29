@@ -74,14 +74,12 @@ for (const page of cfg.canonicalPages) {
   console.log(`Updated production metadata: ${page.path}`);
 }
 
-// Generate production sitemap.xml (7 canonical indexable pages only)
+// Generate production sitemap.xml (7 canonical indexable pages only; omits deprecated changefreq/priority)
 const urlEntries = cfg.canonicalPages
   .map(
     (p) => `  <url>
     <loc>${rawDomain}/${p.path}</loc>
     <lastmod>${p.lastmod}</lastmod>
-    <changefreq>${p.changefreq}</changefreq>
-    <priority>${p.priority}</priority>
   </url>`,
   )
   .join('\n');

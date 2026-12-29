@@ -82,9 +82,9 @@ export default function SmartIndustryDiscovery() {
     >
       <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
         <!-- Section Header -->
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10 lg:mb-12">
-          <div className="flex flex-col gap-gutter-xs max-w-3xl">
-            <span className="font-label text-label-md text-primary uppercase tracking-wider">
+        <div className="bhaav-section-header-stack mb-8 lg:mb-10">
+          <div className="flex flex-col gap-gutter-xs max-w-2xl">
+            <span className="font-label text-label-md text-primary">
               Industry-Based Service Discovery
             </span>
             <h2
@@ -99,7 +99,7 @@ export default function SmartIndustryDiscovery() {
           </div>
           <a
             href=${enquiryUrl}
-            className="bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-5 py-2.5 bg-surface-subtle text-primary-navy border border-outline font-label text-label-lg shrink-0"
+            className="bm-ihb bm-ihb--compact relative inline-flex items-center justify-center overflow-hidden rounded-full px-5 py-2.5 bg-surface text-primary-navy border border-outline font-label text-label-lg shrink-0"
           >
             <span className="bm-ihb-base relative z-10 inline-flex items-center gap-2.5">
               <span className="bm-ihb-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
@@ -112,11 +112,11 @@ export default function SmartIndustryDiscovery() {
           </a>
         </div>
 
-        <!-- OrangeMantra-Inspired Split Discovery Shell -->
+        <!-- Split Discovery Shell -->
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <!-- Left Column: 10 Selectable Industry Cards -->
+          <!-- Left Column: Selectable Industry Cards -->
           <div
-            className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"
+            className="lg:col-span-5 bhaav-industry-tabs"
             role="tablist"
             aria-label="Select your industry"
           >
@@ -130,10 +130,10 @@ export default function SmartIndustryDiscovery() {
                   data-industry-tab=${industry.id}
                   aria-selected=${isSelected}
                   onClick=${() => handleSelectIndustry(industry.id)}
-                  className=${`group w-full text-left rounded-xl border p-3 sm:p-3.5 flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className=${`bhaav-industry-tab group w-full text-left rounded-xl border flex items-center justify-between transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isSelected
-                      ? 'bg-primary text-white border-primary shadow-[0_14px_32px_-14px_rgba(0,71,184,0.55)] -translate-y-0.5'
-                      : 'bg-surface text-on-surface border-outline-variant hover:border-primary/60 hover:-translate-y-0.5 hover:shadow-sm'
+                      ? 'bg-primary text-white border-primary'
+                      : 'bg-surface text-on-surface border-outline-variant hover:border-primary/60'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -155,8 +155,8 @@ export default function SmartIndustryDiscovery() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span
-                          className=${`font-mono text-[10px] font-semibold ${
-                            isSelected ? 'text-[#8BE8FF]' : 'text-primary'
+                          className=${`font-mono text-xs font-semibold ${
+                            isSelected ? 'text-[#9BE8FF]' : 'text-primary'
                           }`}
                         >
                           ${industry.number}
@@ -227,8 +227,8 @@ export default function SmartIndustryDiscovery() {
                     />
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex flex-wrap items-end justify-between gap-3 text-white">
                       <div>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md font-mono text-[11px] uppercase tracking-wider text-[#8BE8FF]">
-                          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-navy/80 border border-white/25 backdrop-blur-md font-mono text-xs font-medium text-[#9BE8FF]">
+                          <span className="material-symbols-outlined bhaav-ico-sm" aria-hidden="true">
                             ${selectedIndustry.icon}
                           </span>
                           ${selectedIndustry.number} · ${selectedIndustry.shortTag}
@@ -244,7 +244,7 @@ export default function SmartIndustryDiscovery() {
                   </div>
 
                   <!-- Dynamic Details + Matched Services + Genuine Projects + CTA -->
-                  <div className="p-5 sm:p-7 lg:p-8 flex flex-col gap-6">
+                  <div className="bhaav-industry-panel-body flex flex-col">
                     <p
                       data-discovery-description
                       className="font-body text-body-md sm:text-body-lg text-secondary-text leading-relaxed"
@@ -255,14 +255,14 @@ export default function SmartIndustryDiscovery() {
                     <!-- Matched Digital & Tech Services (Optional quick-select before Enquiry) -->
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="font-label text-label-md text-primary-navy uppercase tracking-wide">
+                        <span className="font-label text-label-md text-primary-navy">
                           Recommended Solutions for ${selectedIndustry.name}
                         </span>
                         <span className="font-body text-xs text-secondary-text">
                           Click services to include them in your project enquiry
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="bhaav-industry-services-grid">
                         ${selectedIndustry.services.map((service) => {
                           const isChecked = checkedServices.includes(service);
                           return html`
@@ -303,7 +303,7 @@ export default function SmartIndustryDiscovery() {
                         data-verified-projects
                         className="pt-4 border-t border-outline-variant flex flex-col gap-3"
                       >
-                        <span className="font-label text-label-md text-primary-navy uppercase tracking-wide">
+                        <span className="font-label text-label-md text-primary-navy">
                           Verified Bhaav Portfolio in This Sector
                         </span>
                         <div
@@ -327,7 +327,7 @@ export default function SmartIndustryDiscovery() {
                                   className="w-20 h-16 rounded-lg object-cover border border-outline-variant shrink-0"
                                 />
                                 <div className="min-w-0 flex-1">
-                                  <span className="font-mono text-[10px] uppercase text-primary font-semibold">
+                                  <span className="font-mono text-xs text-primary font-semibold">
                                     ${project.category}
                                   </span>
                                   <h4 className="font-headline text-sm font-bold text-primary-navy group-hover:text-primary truncate">

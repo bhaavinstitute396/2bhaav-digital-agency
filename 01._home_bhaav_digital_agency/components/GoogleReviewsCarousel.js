@@ -144,7 +144,7 @@ function initGoogleReviewsCarousel() {
               <p id="${textId}" class="gr-text ${needsExpand ? "is-clamped" : ""}">${escapeHtml(rev.text)}</p>
               ${
                 needsExpand
-                  ? `<button type="button" class="gr-read-btn" data-gr-toggle="${textId}" aria-expanded="false" aria-controls="${textId}">Read More</button>`
+                  ? `<button type="button" class="gr-read-btn" data-gr-toggle="${textId}" aria-expanded="false" aria-controls="${textId}"><span class="gr-read-label">Read More</span><svg class="gr-read-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`
                   : ""
               }
             </div>
@@ -250,14 +250,17 @@ function initGoogleReviewsCarousel() {
     const p = document.getElementById(targetId);
     if (!p) return;
     const expanded = btn.getAttribute("aria-expanded") === "true";
+    const labelEl = btn.querySelector(".gr-read-label");
     if (expanded) {
       p.classList.add("is-clamped");
       btn.setAttribute("aria-expanded", "false");
-      btn.textContent = "Read More";
+      if (labelEl) labelEl.textContent = "Read More";
+      else btn.textContent = "Read More";
     } else {
       p.classList.remove("is-clamped");
       btn.setAttribute("aria-expanded", "true");
-      btn.textContent = "Read Less";
+      if (labelEl) labelEl.textContent = "Read Less";
+      else btn.textContent = "Read Less";
     }
   });
 

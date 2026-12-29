@@ -1,54 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  STAGING XML SITEMAP TEMPLATE — BHAAV DIGITAL AGENCY
+  STAGING XML SITEMAP TEMPLATE - BHAAV DIGITAL AGENCY
   Final custom domain is not yet confirmed. Do not submit template URLs.
-  Once your production domain is finalized, run:
-    node scripts/apply-domain.mjs --domain https://YOURDOMAIN.com
+  Once your production domain is finalized, configure domain-config.json
+  (or pass the production URL flag to scripts/apply-domain.mjs)
   to generate live canonical URLs here and activate Sitemap in robots.txt.
-  Excludes redirects (index.html), preview URLs, localhost, and duplicates.
+  Excludes redirects (index.html), 404.html, preview URLs, localhost, and duplicates.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/01._home_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/02._about_us_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/03._services_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/04._portfolio_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/05._bhaav_podcast_studio/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/06._gst_business_services/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/07._contact_us_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
-

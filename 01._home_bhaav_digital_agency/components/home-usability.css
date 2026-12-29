@@ -486,3 +486,10 @@ body.bhaav-home footer[data-fgf-footer] a.bhaav-footer-secondary-link:hover {
     transition: none !important;
   }
 }
+
+/* Prevent shared CSS keyframe entrance inside GSAP-pinned Hero from restarting on ScrollTrigger refresh */
+body.bhaav-home #cinematic-hero-section .bm-hero-rise,
+body.bhaav-home #cinematic-hero-section .bm-hero-rise-delay-1,
+body.bhaav-home #cinematic-hero-section .bm-hero-rise-delay-2 {
+  animation: none !important;
+}

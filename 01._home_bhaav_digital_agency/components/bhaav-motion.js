@@ -36,9 +36,9 @@
       });
     });
 
-    // 2. Hero subtle staggered entrance on first load (keeps opacity 1 so LCP is never delayed)
+    // 2. Hero subtle staggered entrance on non-pinned subpages (Home #cinematic-hero-section uses its own GSAP entrance)
     const firstHero = document.querySelector("#cinematic-hero-section, main > section:first-of-type");
-    if (firstHero && !reduceMotion) {
+    if (firstHero && firstHero.id !== "cinematic-hero-section" && !reduceMotion) {
       const h1 = firstHero.querySelector("h1");
       const lead = firstHero.querySelector("h1 + p");
       const ctas = firstHero.querySelector("h1 ~ div a[href]");

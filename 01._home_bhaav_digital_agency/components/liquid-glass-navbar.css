@@ -47,7 +47,7 @@ header.sticky > div:first-child {
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
-  height: 5rem;
+  height: 4.5rem;
   padding-left: 16px;
   padding-right: 16px;
   display: flex;
@@ -72,8 +72,8 @@ header.sticky > div:first-child > a:first-child {
 }
 
 header.sticky > div:first-child > a:first-child img {
-  height: 3.5rem;
-  width: 3.5rem;
+  height: 3.625rem;
+  width: 3.625rem;
   object-fit: contain;
   display: block;
 }

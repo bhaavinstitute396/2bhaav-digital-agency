@@ -16,6 +16,7 @@
 *.temp
 *.log
 backup_*/
+_backup_*/
 scratch/
 
 # Raw unoptimized source video backups (optimized MP4s & WebP thumbnails remain tracked)

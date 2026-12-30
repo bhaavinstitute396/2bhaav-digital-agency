@@ -1,45 +1,48 @@
 # Bhaav Digital Agency
 
-> Bhaav Institute of Digital Azadi / Bhaav Digital Agency is a full-service digital marketing agency, website & application development partner, in-house video podcast studio, AI business automation provider, and GST business compliance desk located in Paschim Vihar, New Delhi, India.
+> Bhaav Digital Agency is a full-service digital marketing agency, website & application development partner, in-house video podcast studio, AI business automation provider, and GST business compliance desk at 396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India (Landmark: Pillar No. 54, Near Radisson Blu Hotel). Note: Bhaav Institute of Digital Azadi operates training programs at the same center; agency services and reviews are kept distinct from learner training.
 
-## Verified Business Identity & Contact
-- Brand Identity: Bhaav Digital Agency (Bhaav Institute of Digital Azadi)
-- Official Brand Tagline: Innovation That Moves Your Business Forward.
-- Location: 396, 1st Floor, Bhera Enclave, Paschim Vihar, New Delhi, Delhi 110087, India (Landmark: Pillar No. 54, Near Radisson Blu Hotel)
-- Service Area: Paschim Vihar, West Delhi, New Delhi, Delhi NCR, and Pan-India
-- Phone Numbers: +91 92663 47226, +91 98917 07226
-- WhatsApp: +91 92663 47226
-- Opening Hours: Monday to Sunday, 8:00 AM – 7:00 PM
-- Google Maps: https://maps.app.goo.gl/iawi2pcXh889oA7TA
-- Instagram: https://www.instagram.com/bhaavinstitutedigital_agency/
+**Official Brand Tagline:** Innovation That Moves Your Business Forward.
+**Service Area:** Paschim Vihar, West Delhi, New Delhi, Delhi NCR, and Pan-India.
+**Contact:** +91 92663 47226 (Primary Call & WhatsApp), +91 98917 07226 (Secondary Call) | Open Monday to Sunday, 8:00 AM – 7:00 PM.
 
-## Core Services
-- Digital Marketing: SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), Social Media Management, Google Ads, Meta Ads, YouTube Ads, and lead generation campaigns.
-- Website & Application Development: Business websites, responsive e-commerce storefronts, conversion landing pages, custom web applications, and Android mobile applications.
-- Creative Design & Branding: Logo design, visual brand identity systems, social media creatives, pitch decks, and brochures.
-- Video Production & Bhaav Podcast Studio: Multi-camera 4K podcast recording, clean studio audio engineering, full-episode editing, vertical 9:16 Reels/YouTube Shorts, promotional brand films, and product photography.
-- AI & Business Automation: WhatsApp Business API workflows, AI calling agents, lead-capture routing, and CRM workflow automation.
-- Website Migration Services: Domain, platform, and responsive UX/UI upgrades preserving site structure and SEO metadata.
-- GST & Business Solutions: GST registration, monthly/quarterly GST return filing, GST notices, GST cancellation, ITR filing, accounting/bookkeeping, Company/LLP registration, and MSME (Udyam) registration.
-
-## Portfolio Overview (Verified Client & Agency Work)
-- Navjyoti Steel (`https://navjyotisteel.com/`): Website Development, E-commerce Development, Social Media Management.
-- The Plum Cottage (`https://www.theplum.co.in/`): Website Development, Social Media Management.
-- PIOR Beverages (`https://piorbeverages.com/`): Website Development, Social Media Management.
-- Evans Healthcare (`https://evanshealthcare.in/`): Website Development.
-- Banjara Market Dwarka Sector 7 (`https://sites.google.com/view/banjara-market-dwarka`, Instagram `@anil_banjara_dwarka_sec_7`, GBP `https://share.google/lDez3nt3yv2XLinuI`): Meta Ads Management, Google Ads Management, Social Media Management, Website Development, Website Management.
-- Additional Agency Case Slots: NWI Homes, B.S. Tailor Advocate, Shivi Business Solutions, and Bhaav Institute & Podcast Studio.
-
-## Navigation & Pages
-- [Home](01._home_bhaav_digital_agency/code.html): Agency overview, 8 service capabilities, interactive industry discovery, workflow stages, studio/GST highlights, and agency FAQs.
-- [About Us](02._about_us_bhaav_digital_agency/code.html): Agency background, mission, vision, working philosophy, and expertise.
-- [Services](03._services_bhaav_digital_agency/code.html): Searchable directory covering Digital Marketing, Website & App Development, Branding, Video Production, AI Automation, Website Migration, and FAQs.
-- [Portfolio](04._portfolio_bhaav_digital_agency/code.html): Interactive Glass Folder project showcase, 3D coverflow gallery, category filters, and client work previews.
-- [Bhaav Podcast Studio](05._bhaav_podcast_studio/code.html): Featured YouTube episode, optimized 9:16 Reels showcase, recording studio specs, 4-step booking process, FAQs, and studio booking form.
-- [GST & Business Services](06._gst_business_services/code.html): Business compliance overview, FAQs, and consultation request form.
+## Core Agency Pages
+- [Home](01._home_bhaav_digital_agency/code.html): Agency overview, 8 service capabilities, interactive industry discovery, workflow stages, studio & GST highlights, and FAQs.
+- [About Us](02._about_us_bhaav_digital_agency/code.html): Agency background, mission, vision, working philosophy, editorial standards, and Agency vs. Institute separation.
+- [Services Hub](03._services_bhaav_digital_agency/code.html): Complete directory of 50 approved capabilities across 8 categories.
+- [Portfolio](04._portfolio_bhaav_digital_agency/code.html): Interactive Glass Folder project showcase, 3D coverflow gallery, structured case briefs, and client project previews.
+- [Bhaav Podcast Studio](05._bhaav_podcast_studio/code.html): Featured YouTube episode, optimized 9:16 Reels showcase, multi-camera 4K studio specs, 4-step booking process, FAQs, and studio booking form.
+- [GST & Business Services](06._gst_business_services/code.html): GST registration, monthly/quarterly return filing, notice handling, cancellation, ITR filing, accounting, Company/LLP & MSME Udyam registration, FAQs, and consultation form.
 - [Contact Us](07._contact_us_bhaav_digital_agency/code.html): Paschim Vihar office details, interactive map, WhatsApp/call handoff, project enquiry form, and FAQs.
-- [Privacy Policy](legal/privacy-policy.html): Browser-side static form handling and third-party embed disclosure.
-- [Terms of Service](legal/terms.html): Informational website terms and consultation scope.
 
-## Technical Note
-- This staging codebase maintains relative internal paths until the finalized production domain is applied via `domain-config.json` and `scripts/apply-domain.mjs`. Presence of this file assists AI readability of public site structure and does not guarantee rankings or AI citations.
+## Dedicated Service Pillar Pages
+- [SEO & GEO Services Delhi](seo-services-delhi/): Technical SEO, Local SEO, Google Business Profile optimization, Generative Engine Optimization (GEO), and search strategy.
+- [Website Development Delhi](website-development/): Custom business websites, landing pages, redesigns, and web applications.
+- [E-commerce Development Delhi](ecommerce-development/): Shopify, WooCommerce, WordPress & Strapi online stores, e-commerce migrations, and AWS/Azure/GCP cloud setups.
+- [Google & Meta Ads Agency Delhi](google-meta-ads-agency-delhi/): Google Search Ads, Meta (Facebook & Instagram) Ads, YouTube Ads, and lead generation.
+- [AI & WhatsApp Business Automation](ai-automation/): WhatsApp Business API integration, AI calling agents, chatbots, and CRM lead workflows.
+- [Social Media Marketing Delhi](social-media-marketing-delhi/): Instagram Reels production, social calendars, and brand content management.
+
+## Growth Blog & Practical Guides
+- [Blog & Guides Hub](blog/): Categorized English articles on SEO, GEO, paid media, web engineering, and AI automation.
+- [SEO vs GEO in 2027](blog/seo-vs-geo-2027/): How generative AI search builds on technical and helpful-content SEO.
+- [How to Choose a Digital Marketing Agency in Delhi](blog/how-to-choose-digital-marketing-agency-delhi/): Buyer evaluation framework covering account ownership and realistic scopes.
+- [Google Ads vs Meta Ads for Lead Generation](blog/google-ads-vs-meta-ads-lead-generation/): Comparing high-intent search capture with visual social demand.
+- [Website Development Cost in Delhi](blog/website-development-cost-delhi/): Observed market pricing tiers for landing pages, business sites, and e-commerce.
+- [Shopify vs WooCommerce in India](blog/shopify-vs-woocommerce-ecommerce/): Platform comparison for D2C and B2B stores.
+- [WhatsApp Business Automation for Small Businesses](blog/whatsapp-business-automation-small-business/): Official Meta API workflows and INR billing clarity.
+- [Local SEO for Businesses in Delhi NCR](blog/local-seo-delhi-ncr-guide/): Practical Google Business Profile and NAP consistency guide.
+- [Why Your Website Isn't Generating Enquiries](blog/why-business-website-not-generating-enquiries/): Eight conversion and UX bottlenecks to inspect first.
+
+## Direct Profiles & Verified Client Builds
+- [Bhaav Google Maps Listing](https://maps.app.goo.gl/iawi2pcXh889oA7TA): Verified office location pin in Paschim Vihar, New Delhi.
+- [Bhaav Instagram Profile](https://www.instagram.com/bhaavinstitutedigital_agency/): Official agency Instagram channel.
+- [Navjyoti Steel](https://navjyotisteel.com/): Website Development, E-commerce Development, and Social Media Management.
+- [The Plum Cottage](https://www.theplum.co.in/): Website Development and Social Media Management.
+- [PIOR Beverages](https://piorbeverages.com/): Website Development and Social Media Management.
+- [Evans Healthcare](https://evanshealthcare.in/): Website Development.
+- [Banjara Market Dwarka Sector 7](https://sites.google.com/view/banjara-market-dwarka): Meta Ads Management, Google Ads Management, Social Media Management, Website Development, and Website Management.
+
+## Legal & Utility Pages
+- [Privacy Policy](legal/privacy-policy.html): Browser-side static form handling and third-party embed disclosure.
+- [Terms of Service](legal/terms.html): Informational website scope, advisory disclaimers, and consultation terms.

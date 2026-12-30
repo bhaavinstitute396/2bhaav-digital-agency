@@ -5,6 +5,7 @@ domain-config.json
 *.md
 *.xlsx
 scratch/
+_backup_*/
 backup_*/
 .gitignore
 01._home_bhaav_digital_agency/videos/originals/

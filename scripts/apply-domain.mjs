@@ -2,7 +2,8 @@
 /**
  * Applies the confirmed production domain and optional Google Search Console /
  * Bing Webmaster verification tokens from domain-config.json (or CLI flags)
- * across all 7 pages, sitemap.xml, robots.txt, and llms.txt.
+ * across all core pages, dedicated service pillars, blog routes, sitemap.xml,
+ * robots.txt, and llms.txt.
  *
  * Usage:
  *   node scripts/apply-domain.mjs --domain https://example.com
@@ -30,9 +31,17 @@ if (/localhost|127\.0\.0\.1|\.vercel\.app|example\.com/i.test(rawDomain)) {
   process.exit(1);
 }
 
+function toCanonicalRel(filePath) {
+  if (filePath.endsWith('/index.html')) {
+    return filePath.slice(0, -'index.html'.length);
+  }
+  return filePath;
+}
+
 for (const page of cfg.canonicalPages) {
   let html = fs.readFileSync(page.path, 'utf8');
-  const absPage = `${rawDomain}/${page.path}`;
+  const relUrl = toCanonicalRel(page.path);
+  const absPage = `${rawDomain}/${relUrl}`;
   const absOgImg = `${rawDomain}/${page.ogImage}`;
 
   // Canonical link
@@ -71,14 +80,14 @@ for (const page of cfg.canonicalPages) {
   }
 
   fs.writeFileSync(page.path, html, 'utf8');
-  console.log(`Updated production metadata: ${page.path}`);
+  console.log(`Updated production metadata: ${page.path} -> ${absPage}`);
 }
 
-// Generate production sitemap.xml (7 canonical indexable pages only; omits deprecated changefreq/priority)
+// Generate production sitemap.xml (indexable routes only; omits deprecated changefreq/priority)
 const urlEntries = cfg.canonicalPages
   .map(
     (p) => `  <url>
-    <loc>${rawDomain}/${p.path}</loc>
+    <loc>${rawDomain}/${toCanonicalRel(p.path)}</loc>
     <lastmod>${p.lastmod}</lastmod>
   </url>`,
   )
@@ -92,8 +101,36 @@ ${urlEntries}
 fs.writeFileSync('sitemap.xml', sitemapXml, 'utf8');
 console.log('Generated production sitemap.xml');
 
-// Update robots.txt
+// Ensure legal utility pages also get canonical URLs when production domain is finalized
+for (const legalRel of ['legal/privacy-policy.html', 'legal/terms.html']) {
+  let lHtml = fs.readFileSync(legalRel, 'utf8');
+  const absLegal = `${rawDomain}/${legalRel}`;
+  const absHomeOg = `${rawDomain}/01._home_bhaav_digital_agency/images/og/og-home.jpg`;
+  if (/<link[^>]*rel=["']canonical["'][^>]*>/i.test(lHtml)) {
+    lHtml = lHtml.replace(/<link[^>]*rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${absLegal}">`);
+  } else {
+    lHtml = lHtml.replace(/(<meta name="robots"[^>]*>)/i, `$1\n  <link rel="canonical" href="${absLegal}">`);
+  }
+  lHtml = lHtml
+    .replace(/<meta property="og:image" content="[^"]*">/i, `<meta property="og:image" content="${absHomeOg}">`)
+    .replace(/<meta name="twitter:image" content="[^"]*">/i, `<meta name="twitter:image" content="${absHomeOg}">`);
+  fs.writeFileSync(legalRel, lHtml, 'utf8');
+  console.log(`Updated production metadata: ${legalRel}`);
+}
+
+// Update robots.txt preserving explicit AI search groups & Content-Signal
 const robotsTxt = `User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+User-agent: Googlebot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 
 Sitemap: ${rawDomain}/sitemap.xml
@@ -104,7 +141,8 @@ console.log('Updated production robots.txt');
 // Update llms.txt relative links to production URLs
 let llms = fs.readFileSync('llms.txt', 'utf8');
 for (const page of cfg.canonicalPages) {
-  llms = llms.replaceAll(`(${page.path})`, `(${rawDomain}/${page.path})`);
+  const rel = toCanonicalRel(page.path);
+  llms = llms.replaceAll(`(${rel})`, `(${rawDomain}/${rel})`);
 }
 llms = llms
   .replace('(legal/privacy-policy.html)', `(${rawDomain}/legal/privacy-policy.html)`)

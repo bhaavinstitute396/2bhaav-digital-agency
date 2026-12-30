@@ -1,0 +1,162 @@
+{
+  "home-mob": {
+    "runs": [
+      {
+        "perf": 98,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1245,
+        "lcpMs": 2212,
+        "tbtMs": 89,
+        "cls": 0,
+        "totalKB": 236,
+        "reqCount": 25
+      },
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1236,
+        "lcpMs": 2141,
+        "tbtMs": 12,
+        "cls": 0,
+        "totalKB": 236,
+        "reqCount": 25
+      },
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1242,
+        "lcpMs": 2144,
+        "tbtMs": 40,
+        "cls": 0,
+        "totalKB": 236,
+        "reqCount": 25
+      }
+    ],
+    "median": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 1242,
+      "lcpMs": 2144,
+      "tbtMs": 40,
+      "cls": 0,
+      "totalKB": 236,
+      "reqCount": 25
+    }
+  },
+  "home-desk": {
+    "runs": [
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 355,
+        "lcpMs": 472,
+        "tbtMs": 0,
+        "cls": 0,
+        "totalKB": 4181,
+        "reqCount": 29
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 351,
+        "lcpMs": 542,
+        "tbtMs": 0,
+        "cls": 0,
+        "totalKB": 4309,
+        "reqCount": 29
+      },
+      {
+        "perf": 95,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 358,
+        "lcpMs": 619,
+        "tbtMs": 168,
+        "cls": 0,
+        "totalKB": 4245,
+        "reqCount": 29
+      }
+    ],
+    "median": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 355,
+      "lcpMs": 542,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKB": 4245,
+      "reqCount": 29
+    }
+  },
+  "ecom-mob": {
+    "runs": [
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1079,
+        "lcpMs": 1993,
+        "tbtMs": 0,
+        "cls": 0,
+        "totalKB": 140,
+        "reqCount": 22
+      }
+    ],
+    "median": {
+      "perf": 99,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 1079,
+      "lcpMs": 1993,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKB": 140,
+      "reqCount": 22
+    }
+  },
+  "ecom-desk": {
+    "runs": [
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 336,
+        "lcpMs": 633,
+        "tbtMs": 0,
+        "cls": 0,
+        "totalKB": 140,
+        "reqCount": 22
+      }
+    ],
+    "median": {
+      "perf": 100,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100,
+      "fcpMs": 336,
+      "lcpMs": 633,
+      "tbtMs": 0,
+      "cls": 0,
+      "totalKB": 140,
+      "reqCount": 22
+    }
+  }
+}

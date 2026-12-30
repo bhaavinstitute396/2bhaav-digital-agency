@@ -389,10 +389,39 @@ export function createStretchyFooter(options = {}) {
   return api;
 }
 
+function scheduleStretchyFooter() {
+  if (isExcludedRoute() || isReducedMotion()) return;
+  let armed = false;
+  const arm = () => {
+    if (armed) return;
+    armed = true;
+    window.removeEventListener('scroll', arm);
+    window.removeEventListener('wheel', arm);
+    window.removeEventListener('touchstart', arm);
+    createStretchyFooter();
+  };
+  window.addEventListener('scroll', arm, { once: true, passive: true });
+  window.addEventListener('wheel', arm, { once: true, passive: true });
+  window.addEventListener('touchstart', arm, { once: true, passive: true });
+  const deferredInit = () => {
+    if (armed) return;
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(arm, { timeout: 2200 });
+    } else {
+      window.setTimeout(arm, 1500);
+    }
+  };
+  if (document.readyState === 'complete') {
+    deferredInit();
+  } else {
+    window.addEventListener('load', deferredInit, { once: true });
+  }
+}
+
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => createStretchyFooter(), { once: true });
+    document.addEventListener('DOMContentLoaded', scheduleStretchyFooter, { once: true });
   } else {
-    createStretchyFooter();
+    scheduleStretchyFooter();
   }
 }

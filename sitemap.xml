@@ -3,37 +3,97 @@
   STAGING XML SITEMAP TEMPLATE - BHAAV DIGITAL AGENCY
   Final custom domain is not yet confirmed. Do not submit template URLs.
   Once your production domain is finalized, configure domain-config.json
-  (or pass the production URL flag to scripts/apply-domain.mjs)
+  (or pass your live domain flag to scripts/apply-domain.mjs)
   to generate live canonical URLs here and activate Sitemap in robots.txt.
   Excludes redirects (index.html), 404.html, preview URLs, localhost, and duplicates.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/01._home_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/02._about_us_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/03._services_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/04._portfolio_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/05._bhaav_podcast_studio/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/06._gst_business_services/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/07._contact_us_bhaav_digital_agency/code.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/seo-services-delhi/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/website-development/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/ecommerce-development/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/google-meta-ads-agency-delhi/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/ai-automation/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/social-media-marketing-delhi/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/seo-vs-geo-2027/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/how-to-choose-digital-marketing-agency-delhi/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/google-ads-vs-meta-ads-lead-generation/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/website-development-cost-delhi/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/shopify-vs-woocommerce-ecommerce/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/whatsapp-business-automation-small-business/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/local-seo-delhi-ncr-guide/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://REPLACE-WITH-PRODUCTION-DOMAIN/blog/why-business-website-not-generating-enquiries/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

@@ -10,7 +10,7 @@
 
   const isHomePage = window.location.pathname.includes('/home/') || window.location.pathname.includes('01._home');
   const getIndustryTargetUrl = (industryId) =>
-    `${isHomePage ? '' : '../01._home_bhaav_digital_agency/code.html'}?industry=${encodeURIComponent(industryId)}#smart-industry-discovery`;
+    `${isHomePage ? '' : '/01._home_bhaav_digital_agency/code.html'}?industry=${encodeURIComponent(industryId)}#smart-industry-discovery`;
 
   function handleIndustryNavigation(e, industryId) {
     if (isHomePage && industryId) {

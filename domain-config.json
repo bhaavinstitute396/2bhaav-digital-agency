@@ -7,57 +7,133 @@
       "path": "01._home_bhaav_digital_agency/code.html",
       "name": "Home",
       "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "weekly",
-      "priority": "1.0"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "02._about_us_bhaav_digital_agency/code.html",
       "name": "About Us",
       "ogImage": "02._about_us_bhaav_digital_agency/images/og/og-about.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "monthly",
-      "priority": "0.8"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "03._services_bhaav_digital_agency/code.html",
       "name": "Services",
       "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "weekly",
-      "priority": "0.9"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "04._portfolio_bhaav_digital_agency/code.html",
       "name": "Portfolio",
       "ogImage": "04._portfolio_bhaav_digital_agency/images/og/og-portfolio.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "weekly",
-      "priority": "0.9"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "05._bhaav_podcast_studio/code.html",
       "name": "Bhaav Podcast Studio",
       "ogImage": "05._bhaav_podcast_studio/images/og/og-podcast.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "weekly",
-      "priority": "0.9"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "06._gst_business_services/code.html",
       "name": "GST & Business Services",
       "ogImage": "06._gst_business_services/images/og/og-gst.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "monthly",
-      "priority": "0.8"
+      "lastmod": "2026-12-30"
     },
     {
       "path": "07._contact_us_bhaav_digital_agency/code.html",
       "name": "Contact Us",
       "ogImage": "07._contact_us_bhaav_digital_agency/images/og/og-contact.jpg",
-      "lastmod": "2026-12-29",
-      "changefreq": "monthly",
-      "priority": "0.8"
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "seo-services-delhi/index.html",
+      "name": "SEO & GEO Services Delhi",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "website-development/index.html",
+      "name": "Website Development Delhi",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "ecommerce-development/index.html",
+      "name": "E-commerce Development Delhi",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "google-meta-ads-agency-delhi/index.html",
+      "name": "Google & Meta Ads Agency Delhi",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "ai-automation/index.html",
+      "name": "AI & WhatsApp Automation",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "social-media-marketing-delhi/index.html",
+      "name": "Social Media Marketing Delhi",
+      "ogImage": "03._services_bhaav_digital_agency/images/og/og-services.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/index.html",
+      "name": "Growth Blog",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/seo-vs-geo-2027/index.html",
+      "name": "SEO vs GEO in 2027",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/how-to-choose-digital-marketing-agency-delhi/index.html",
+      "name": "How to Choose a Digital Marketing Agency in Delhi",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/google-ads-vs-meta-ads-lead-generation/index.html",
+      "name": "Google Ads vs Meta Ads for Lead Generation",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/website-development-cost-delhi/index.html",
+      "name": "Website Development Cost in Delhi",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/shopify-vs-woocommerce-ecommerce/index.html",
+      "name": "Shopify vs WooCommerce in India",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/whatsapp-business-automation-small-business/index.html",
+      "name": "WhatsApp Business Automation for Small Businesses",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/local-seo-delhi-ncr-guide/index.html",
+      "name": "Local SEO Guide for Delhi NCR",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
+    },
+    {
+      "path": "blog/why-business-website-not-generating-enquiries/index.html",
+      "name": "Why Business Website Isn't Generating Enquiries",
+      "ogImage": "01._home_bhaav_digital_agency/images/og/og-home.jpg",
+      "lastmod": "2026-12-30"
     }
   ]
 }

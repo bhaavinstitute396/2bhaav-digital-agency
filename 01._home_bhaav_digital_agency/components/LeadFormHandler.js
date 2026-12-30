@@ -7,6 +7,16 @@
 const WHATSAPP_NUMBER = '919266347226';
 const PHONE_DISPLAY = '+91 92663 47226';
 const SUBMIT_COOLDOWN_MS = 3000;
+
+function pushLeadEvent(eventName, payload) {
+  if (typeof window === 'undefined') return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: eventName,
+    page_path: window.location.pathname,
+    ...payload
+  });
+}
 const FIELD_MAX_LENGTHS = {
   text: 120,
   tel: 24,
@@ -135,7 +145,7 @@ export function initLeadForm({
     return div.innerHTML;
   }
 
-  function renderSummary(collectedRows, marketingOptIn) {
+  function renderSummary(collectedRows, marketingOptIn, captureResult) {
     const plainLines = [
       `${inquiryTitle} — Bhaav Digital Agency`,
       ...collectedRows.map((row) => `${row.label}: ${row.value}`),
@@ -143,6 +153,11 @@ export function initLeadForm({
     ];
     const messageBody = plainLines.join('\n');
     const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageBody)}`;
+    const endpointOk = Boolean(captureResult && captureResult.endpointDelivered);
+    const leadRef = captureResult?.lead?.id ? ` (${buildEscapeSafeText(captureResult.lead.id)})` : '';
+    const modeExplanation = endpointOk
+      ? `Recorded${leadRef} and sent to our active enquiry intake endpoint. You can also send directly via WhatsApp (${PHONE_DISPLAY}).`
+      : `Static website mode${leadRef}: prepared and stored locally in your browser Lead Workspace so you can confirm via WhatsApp (${PHONE_DISPLAY}) or phone. No automatic external database storage is active.`;
 
     const rowsHtml = collectedRows
       .map(
@@ -163,7 +178,7 @@ export function initLeadForm({
             <div>
               <h3 class="font-headline text-headline-sm text-primary-navy">Enquiry Summary Ready — Confirm WhatsApp Handoff</h3>
               <p class="font-body text-body-sm text-secondary-text mt-0.5">
-                Please review your details below. Clicking confirm opens WhatsApp to send this enquiry directly to our New Delhi team (${PHONE_DISPLAY}). No enquiry data is stored in a remote database on this static site.
+                ${modeExplanation} See our <a href="../legal/privacy-policy.html" class="text-primary underline hover:text-primary-navy">Privacy Policy</a>.
               </p>
             </div>
           </div>
@@ -222,6 +237,15 @@ export function initLeadForm({
     summaryBox.classList.remove('hidden');
 
     const copyBtn = summaryBox.querySelector('[data-copy-summary]');
+    const waConfirmLink = summaryBox.querySelector('[data-whatsapp-confirm]');
+    if (waConfirmLink) {
+      waConfirmLink.addEventListener('click', () => {
+        pushLeadEvent('bhaav_whatsapp_handoff_click', {
+          inquiry_title: inquiryTitle,
+          marketing_opt_in: marketingOptIn
+        });
+      });
+    }
     const copyStatus = summaryBox.querySelector('[data-copy-status]');
     if (copyBtn && copyStatus) {
       copyBtn.addEventListener('click', async () => {
@@ -328,13 +352,40 @@ export function initLeadForm({
     const marketingCheckbox = form.querySelector('[data-marketing-consent]');
     const marketingOptIn = Boolean(marketingCheckbox && marketingCheckbox.checked);
 
-    window.setTimeout(() => {
+    window.setTimeout(async () => {
+      const findRow = (matcher) =>
+        collectedRows.find((r) => matcher.test(r.label.toLowerCase()))?.value || '';
+
+      let captureResult = null;
+      if (window.BhaavLeadCapture && typeof window.BhaavLeadCapture.recordLead === 'function') {
+        captureResult = await window.BhaavLeadCapture.recordLead({
+          name: findRow(/name/) || 'Enquiry Lead',
+          business: findRow(/business|company|brand/),
+          phone: findRow(/phone|whatsapp|mobile|contact/),
+          email: findRow(/email/),
+          service: findRow(/package|service|subject|requirement/) || inquiryTitle,
+          category: inquiryTitle,
+          preferredContact: findRow(/method|preferred/) || 'WhatsApp Chat',
+          message: collectedRows.map((r) => `${r.label}: ${r.value}`).join(' | '),
+          marketingOptIn,
+          sourcePage: window.location.pathname,
+          sourceForm: formId
+        });
+      } else {
+        pushLeadEvent('service_enquiry_prepared', {
+          form_id: formId,
+          service_name: inquiryTitle,
+          field_count: collectedRows.length,
+          marketing_opt_in: marketingOptIn
+        });
+      }
+
       if (submitBtn) {
         submitBtn.removeAttribute('disabled');
         submitBtn.removeAttribute('aria-busy');
         if (submitLabel) submitLabel.textContent = originalBtnText;
       }
-      renderSummary(collectedRows, marketingOptIn);
-    }, 220);
+      renderSummary(collectedRows, marketingOptIn, captureResult);
+    }, 180);
   });
 }

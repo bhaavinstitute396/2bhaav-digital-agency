@@ -363,8 +363,44 @@ function initGoogleReviewsCarousel() {
   startAuto();
 }
 
+function scheduleGoogleReviewsCarousel() {
+  const root = document.getElementById("google-reviews-carousel");
+  if (!root || root.getAttribute("data-gr-ready") === "1") return;
+
+  const boot = () => initGoogleReviewsCarousel();
+
+  if (typeof IntersectionObserver !== "undefined") {
+    const preObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          preObs.disconnect();
+          boot();
+        }
+      },
+      { rootMargin: "650px 0px" },
+    );
+    preObs.observe(root);
+    root.addEventListener("pointerdown", () => { preObs.disconnect(); boot(); }, { once: true, passive: true });
+    root.addEventListener("focusin", () => { preObs.disconnect(); boot(); }, { once: true });
+    window.addEventListener(
+      "load",
+      () => {
+        window.setTimeout(() => {
+          if (root.getAttribute("data-gr-ready") !== "1") {
+            preObs.disconnect();
+            boot();
+          }
+        }, 3200);
+      },
+      { once: true },
+    );
+  } else {
+    boot();
+  }
+}
+
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initGoogleReviewsCarousel, { once: true });
+  document.addEventListener("DOMContentLoaded", scheduleGoogleReviewsCarousel, { once: true });
 } else {
-  initGoogleReviewsCarousel();
+  scheduleGoogleReviewsCarousel();
 }

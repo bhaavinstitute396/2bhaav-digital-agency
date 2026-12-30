@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Management Workspace | Bhaav Digital Agency</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../01._home_bhaav_digital_agency/images/bhaav-logo.png">
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/bhaav-fonts.css?v=20261229-1">
+  <link rel="stylesheet" href="../01._home_bhaav_digital_agency/components/bhaav-tailwind.css?v=20261229-1">
+  <style>
+    .ld-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .ld-badge--new { background: #e0f2fe; color: #0369a1; }
+    .ld-badge--contacted { background: #ede9fe; color: #5b21b6; }
+    .ld-badge--qualified { background: #dbeafe; color: #1d4ed8; }
+    .ld-badge--proposal { background: #fef3c7; color: #b45309; }
+    .ld-badge--won { background: #dcfce7; color: #15803d; }
+    .ld-badge--lost { background: #f1f5f9; color: #475569; }
+    .ld-badge--spam { background: #fee2e2; color: #b91c1c; }
+    .ld-table-scroll { overflow-x: auto; }
+    #ld-table-body > tr + tr { border-top: 1px solid #cbd5e1; }
+    @media (min-width: 1024px) {
+      .ld-table-wrap { display: block; }
+      .ld-cards-wrap { display: none; }
+    }
+    @media (max-width: 1023px) {
+      .ld-table-wrap { display: none; }
+      .ld-cards-wrap { display: flex; }
+    }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface antialiased min-h-screen flex flex-col">
+  <!-- Top Workspace Header -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../01._home_bhaav_digital_agency/code.html" class="shrink-0 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" aria-label="Bhaav Digital Agency Home">
+          <img src="../01._home_bhaav_digital_agency/images/optimized/bhaav-logo.webp" alt="Bhaav Digital Agency logo" width="150" height="150" class="h-10 w-auto object-contain">
+        </a>
+        <div class="hidden sm:block h-6 bg-outline-variant" style="width:1px" aria-hidden="true"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-headline text-sm sm:text-lg font-bold text-primary-navy truncate">Lead Management Workspace</h1>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant text-secondary-text">noindex</span>
+          </div>
+          <p class="hidden sm:block font-body text-xs text-secondary-text truncate">Central intake &amp; follow-up workspace for website enquiries</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0 ml-auto">
+        <button id="ld-due-pill" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant bg-surface text-xs font-semibold text-primary-navy hover:border-primary transition-colors" title="Filter leads with follow-ups due today or earlier">
+          <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Due: <strong id="ld-due-count">0</strong></span>
+        </button>
+        <a href="../07._contact_us_bhaav_digital_agency/code.html#enquiry-form" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-outline bg-surface text-xs font-semibold text-primary-navy hover:border-primary transition-colors">
+          <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Contact Form</span>
+        </a>
+        <button id="ld-open-add-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-primary text-white text-xs font-semibold hover:bg-primary-navy transition-colors">
+          <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add Lead</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-6">
+    <!-- Honest Mode & Security Notice -->
+    <section id="ld-mode-banner" aria-label="Workspace Storage Mode" class="rounded-xl border border-primary/25 bg-surface p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-sm">
+      <div class="flex items-start gap-3">
+        <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        <div class="flex flex-col gap-0.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="ld-mode-badge" class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-primary-container text-primary-navy">Local Browser Workspace Mode</span>
+            <span class="font-body text-xs text-secondary-text">Private client-side workspace · Zero secrets stored in frontend code</span>
+          </div>
+          <p id="ld-mode-description" class="font-body text-xs sm:text-sm text-secondary-text">
+            Enquiries prepared on any page of this site are saved directly to this browser&#39;s storage (<code class="font-mono text-xs">bhaav_agency_leads_v1</code>). To sync leads across devices and team members, configure a secure HTTPS webhook or CRM backend URL via <code class="font-mono text-xs">shared/tracking-config.js</code>.
+          </p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="ld-export-csv-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface text-xs font-semibold text-primary-navy hover:border-primary transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export CSV</span>
+        </button>
+        <button id="ld-export-json-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-outline bg-surface text-xs font-semibold text-primary-navy hover:border-primary transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Export JSON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Summary KPI Grid -->
+    <section aria-label="Pipeline Summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-xl border border-outline-variant bg-surface p-4 flex flex-col gap-1">
+        <span class="font-label text-xs text-secondary-text uppercase tracking-wider">Total Leads</span>
+        <span id="ld-kpi-total" class="font-headline text-2xl font-bold text-primary-navy">0</span>
+        <span class="font-body text-xs text-secondary-text">Captured across all forms</span>
+      </div>
+      <div class="rounded-xl border border-outline-variant bg-surface p-4 flex flex-col gap-1">
+        <span class="font-label text-xs text-secondary-text uppercase tracking-wider">New Enquiries</span>
+        <span id="ld-kpi-new" class="font-headline text-2xl font-bold text-primary">0</span>
+        <span class="font-body text-xs text-secondary-text">Awaiting first response</span>
+      </div>
+      <div class="rounded-xl border border-outline-variant bg-surface p-4 flex flex-col gap-1">
+        <span class="font-label text-xs text-secondary-text uppercase tracking-wider">Active Pipeline</span>
+        <span id="ld-kpi-active" class="font-headline text-2xl font-bold text-primary-navy">0</span>
+        <span class="font-body text-xs text-secondary-text">Contacted, Qualified &amp; Proposal</span>
+      </div>
+      <div class="rounded-xl border border-outline-variant bg-surface p-4 flex flex-col gap-1">
+        <span class="font-label text-xs text-secondary-text uppercase tracking-wider">Won / Due Follow-up</span>
+        <div class="flex items-baseline gap-2">
+          <span id="ld-kpi-won" class="font-headline text-2xl font-bold text-primary-navy">0</span>
+          <span class="font-mono text-xs text-secondary-text">/ <span id="ld-kpi-due">0</span> due</span>
+        </div>
+        <span class="font-body text-xs text-secondary-text">Closed won &amp; scheduled reminders</span>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section aria-label="Search and Filter Leads" class="rounded-xl border border-outline-variant bg-surface p-4 flex flex-col gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <label class="lg:col-span-2 flex flex-col gap-1">
+          <span class="font-label text-xs text-secondary-text">Search Leads</span>
+          <input id="ld-search" type="search" placeholder="Search name, business, phone, service, campaign, ID..." class="w-full rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-secondary-text">Status</span>
+          <select id="ld-filter-status" class="w-full rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+            <option value="">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Won">Won</option>
+            <option value="Not Converted">Not Converted</option>
+            <option value="Spam">Spam</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-secondary-text">Service / Category</span>
+          <select id="ld-filter-service" class="w-full rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+            <option value="">All Services</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-secondary-text">Date Range</span>
+          <select id="ld-filter-date" class="w-full rounded border border-outline bg-surface px-3 py-2 text-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+            <option value="">All Dates</option>
+            <option value="today">Today</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+          </select>
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-outline-variant/60">
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-on-surface cursor-pointer">
+            <input id="ld-filter-due-only" type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+            <span>Only due follow-ups</span>
+          </label>
+          <span id="ld-result-count" class="font-mono text-xs text-secondary-text">Showing 0 leads</span>
+        </div>
+        <button id="ld-reset-filters-btn" type="button" class="text-xs font-semibold text-primary hover:text-primary-navy underline">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Add Manual Lead Collapsible Panel -->
+    <section id="ld-add-panel" hidden class="hidden rounded-xl border border-primary/40 bg-surface p-5 shadow-sm">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-variant">
+        <div>
+          <h2 class="font-headline text-lg font-bold text-primary-navy">Log Manual / Phone / Walk-In Lead</h2>
+          <p class="font-body text-xs text-secondary-text">Creates a lead entry directly inside your workspace.</p>
+        </div>
+        <button id="ld-close-add-btn" type="button" class="px-2.5 py-1 rounded border border-outline text-xs font-semibold text-secondary-text hover:text-primary-navy">Close</button>
+      </div>
+      <form id="ld-add-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Full Name *</span>
+          <input id="ld-add-name" type="text" required maxlength="100" placeholder="Client full name" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Phone / WhatsApp *</span>
+          <input id="ld-add-phone" type="tel" required maxlength="24" placeholder="+91 98XXX XXXXX" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Business Name</span>
+          <input id="ld-add-business" type="text" maxlength="120" placeholder="Company or brand" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Email</span>
+          <input id="ld-add-email" type="email" maxlength="150" placeholder="name@company.com" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Service Interested In</span>
+          <select id="ld-add-service" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+            <option>SEO &amp; Local Search</option>
+            <option>Website Development</option>
+            <option>E-commerce Development</option>
+            <option>Google &amp; Meta Ads</option>
+            <option>Social Media Marketing</option>
+            <option>Creative Design &amp; Branding</option>
+            <option>Video Production &amp; Podcast</option>
+            <option>AI &amp; WhatsApp Automation</option>
+            <option>GST &amp; Business Compliance</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Follow-up Date</span>
+          <input id="ld-add-followup" type="date" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+        </label>
+        <label class="sm:col-span-2 lg:col-span-3 flex flex-col gap-1">
+          <span class="font-label text-xs text-on-surface">Requirement Summary / Notes</span>
+          <textarea id="ld-add-message" rows="2" maxlength="1500" placeholder="Scope discussed on call or WhatsApp..." class="rounded border border-outline bg-surface px-3 py-2 text-sm"></textarea>
+        </label>
+        <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-end gap-3">
+          <button type="submit" class="px-5 py-2.5 rounded-full bg-primary text-white text-xs font-semibold hover:bg-primary-navy transition-colors">Save Lead to Workspace</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Main Split: Lead List + Lead Detail Inspector -->
+    <section aria-label="Captured Leads and Inspector" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 flex flex-col gap-3">
+        <!-- Empty State -->
+        <div id="ld-empty-state" hidden class="hidden rounded-xl border border-dashed border-outline bg-surface p-8 text-center flex flex-col items-center gap-3">
+          <svg class="w-9 h-9 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <h2 class="font-headline text-lg font-bold text-primary-navy">No Leads Found for Current Filter</h2>
+          <p class="font-body text-sm text-secondary-text max-w-md">
+            Submit any website enquiry form (Contact Us, SEO, Website, E-commerce, Podcast, or GST) or click <strong>Add Lead</strong> above to capture and manage enquiries here.
+          </p>
+        </div>
+
+        <!-- Desktop Table -->
+        <div id="ld-table-wrap" class="ld-table-wrap ld-table-scroll rounded-xl border border-outline-variant bg-surface shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-subtle text-[11px] font-label uppercase tracking-wider text-secondary-text">
+                <th class="py-3 px-4">Lead / Business</th>
+                <th class="py-3 px-3">Service</th>
+                <th class="py-3 px-3">Source / UTM</th>
+                <th class="py-3 px-3">Follow-up</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="ld-table-body" class="text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile / Tablet Cards -->
+        <div id="ld-cards-wrap" class="ld-cards-wrap flex-col gap-3"></div>
+      </div>
+
+      <!-- Lead Detail / Status / Notes Inspector -->
+      <aside id="ld-detail-panel" aria-label="Selected Lead Details" class="lg:col-span-5 rounded-xl border border-outline-variant bg-surface p-5 shadow-sm sticky top-20 flex flex-col gap-4">
+        <div id="ld-detail-placeholder" class="text-center py-6 flex flex-col items-center gap-2">
+          <svg class="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <h2 class="font-headline text-base font-bold text-primary-navy">Select a Lead to Manage</h2>
+          <p class="font-body text-xs text-secondary-text">View attribution, update pipeline status, assign an owner, schedule follow-ups, or add notes.</p>
+        </div>
+
+        <form id="ld-detail-form" hidden class="hidden flex-col gap-3.5">
+          <div class="flex items-start justify-between gap-2 pb-3 border-b border-outline-variant">
+            <div class="min-w-0">
+              <span id="ld-det-id" class="font-mono text-[11px] text-primary"></span>
+              <h2 id="ld-det-name" class="font-headline text-lg font-bold text-primary-navy truncate"></h2>
+              <p id="ld-det-business" class="font-body text-xs text-secondary-text truncate"></p>
+            </div>
+            <span id="ld-det-status-badge" class="ld-badge ld-badge--new shrink-0">New</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <a id="ld-det-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-white text-xs font-semibold hover:bg-primary-navy transition-colors">
+              <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a id="ld-det-tel" href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline bg-surface text-primary-navy text-xs font-semibold hover:border-primary transition-colors">
+              <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call</span>
+            </a>
+            <a id="ld-det-mail" href="#" hidden class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline bg-surface text-primary-navy text-xs font-semibold hover:border-primary transition-colors">
+              <svg width="14" height="14" style="width:14px;height:14px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Email</span>
+            </a>
+          </div>
+
+          <div class="rounded bg-surface-subtle border border-outline-variant p-3 text-xs space-y-1.5">
+            <div><strong>Phone:</strong> <span id="ld-det-phone" class="font-mono"></span></div>
+            <div><strong>Email:</strong> <span id="ld-det-email"></span></div>
+            <div><strong>Service:</strong> <span id="ld-det-service"></span></div>
+            <div><strong>Preferred:</strong> <span id="ld-det-preferred"></span></div>
+            <div><strong>Source Page:</strong> <span id="ld-det-source" class="font-mono break-all"></span></div>
+            <div><strong>UTM / Ref:</strong> <span id="ld-det-utm" class="font-mono break-all"></span></div>
+            <div><strong>Mode:</strong> <span id="ld-det-mode" class="font-mono"></span></div>
+            <div><strong>Created:</strong> <span id="ld-det-created"></span></div>
+          </div>
+
+          <div class="rounded bg-surface-subtle border border-outline-variant p-3 text-xs">
+            <strong class="block mb-1 text-primary-navy">Client Requirements / Message</strong>
+            <p id="ld-det-message" class="font-body text-secondary-text whitespace-pre-wrap break-words"></p>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-xs text-on-surface">Pipeline Status</span>
+            <select id="ld-det-status" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Qualified">Qualified</option>
+              <option value="Proposal Sent">Proposal Sent</option>
+              <option value="Won">Won</option>
+              <option value="Not Converted">Not Converted</option>
+              <option value="Spam">Spam</option>
+            </select>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-xs text-on-surface">Assigned Owner</span>
+              <input id="ld-det-assigned" type="text" maxlength="80" placeholder="e.g. Growth Desk" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-xs text-on-surface">Follow-up Date</span>
+              <input id="ld-det-followup" type="date" class="rounded border border-outline bg-surface px-3 py-2 text-sm">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-xs text-on-surface">Internal Follow-up Notes</span>
+            <textarea id="ld-det-notes" rows="3" maxlength="2000" placeholder="Call summary, budget scope, next action..." class="rounded border border-outline bg-surface px-3 py-2 text-sm"></textarea>
+          </label>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+            <button id="ld-det-delete" type="button" class="text-xs font-semibold text-error hover:underline">Delete Lead</button>
+            <button type="submit" class="px-4 py-2 rounded-full bg-primary text-white text-xs font-semibold hover:bg-primary-navy transition-colors">Save Changes</button>
+          </div>
+          <p id="ld-det-feedback" role="status" aria-live="polite" hidden class="hidden text-xs font-semibold text-primary"></p>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <script defer src="../shared/tracking-config.js?v=20261230-2"></script>
+  <script defer src="../shared/lead-capture.js?v=20261230-2"></script>
+  <script defer src="./dashboard.js?v=20261230-2"></script>
+</body>
+</html>

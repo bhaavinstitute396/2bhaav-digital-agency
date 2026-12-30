@@ -1,0 +1,1036 @@
+{
+  "mob-390x844": {
+    "runs": [
+      {
+        "perf": 72,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1395,
+        "lcpMs": 1395,
+        "tbtMs": 1694,
+        "cls": 0,
+        "speedIndexMs": 3219,
+        "totalBytes": 3296276,
+        "totalKB": 3219,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 2884144,
+        "videoKB": 2817,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 2976,
+            "scriptingMs": 53
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1038,
+            "scriptingMs": 250
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 911,
+            "scriptingMs": 11
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 226,
+            "scriptingMs": 16
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 212,
+            "scriptingMs": 66
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 167,
+            "scriptingMs": 63
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Style & Layout",
+            "ms": 2429
+          },
+          {
+            "group": "Other",
+            "ms": 1601
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 648
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 469
+          },
+          {
+            "group": "Rendering",
+            "ms": 417
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 19
+          }
+        ]
+      },
+      {
+        "perf": 96,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1237,
+        "lcpMs": 1996,
+        "tbtMs": 191,
+        "cls": 0,
+        "speedIndexMs": 2588,
+        "totalBytes": 5620568,
+        "totalKB": 5489,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 28,
+        "videoReqCount": 1,
+        "videoBytes": 5246976,
+        "videoKB": 5124,
+        "imgReqCount": 4,
+        "imgKB": 166,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1473,
+            "scriptingMs": 292
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1200,
+            "scriptingMs": 43
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 662,
+            "scriptingMs": 12
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 242,
+            "scriptingMs": 57
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 170,
+            "scriptingMs": 19
+          },
+          {
+            "url": "shared/stretchy-footer.js?v=20261227-2",
+            "totalMs": 113,
+            "scriptingMs": 9
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 103,
+            "scriptingMs": 78
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1656
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 1282
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 510
+          },
+          {
+            "group": "Rendering",
+            "ms": 446
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 80
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 17
+          }
+        ]
+      },
+      {
+        "perf": 77,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1235,
+        "lcpMs": 2378,
+        "tbtMs": 878,
+        "cls": 0,
+        "speedIndexMs": 2165,
+        "totalBytes": 3785560,
+        "totalKB": 3697,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 28,
+        "videoReqCount": 1,
+        "videoBytes": 3411968,
+        "videoKB": 3332,
+        "imgReqCount": 4,
+        "imgKB": 166,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "Unattributable",
+            "totalMs": 1376,
+            "scriptingMs": 13
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1182,
+            "scriptingMs": 296
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 974,
+            "scriptingMs": 79
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 233,
+            "scriptingMs": 69
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 151,
+            "scriptingMs": 19
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 109,
+            "scriptingMs": 80
+          },
+          {
+            "url": "shared/stretchy-footer.js?v=20261227-2",
+            "totalMs": 84,
+            "scriptingMs": 9
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1427
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 1098
+          },
+          {
+            "group": "Garbage Collection",
+            "ms": 693
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 565
+          },
+          {
+            "group": "Rendering",
+            "ms": 251
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 74
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 23
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 77,
+      "fcpMs": 1237,
+      "lcpMs": 1996,
+      "tbtMs": 878,
+      "cls": 0,
+      "speedIndexMs": 2588,
+      "totalKB": 3697,
+      "jsKB": 75,
+      "reqCount": 28,
+      "videoKB": 3332,
+      "videoReqCount": 1,
+      "imgReqCount": 4,
+      "imgKB": 166
+    }
+  },
+  "mob-360x800": {
+    "runs": [
+      {
+        "perf": 95,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1239,
+        "lcpMs": 2394,
+        "tbtMs": 196,
+        "cls": 0,
+        "speedIndexMs": 1546,
+        "totalBytes": 3457880,
+        "totalKB": 3377,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 28,
+        "videoReqCount": 1,
+        "videoBytes": 3084288,
+        "videoKB": 3012,
+        "imgReqCount": 4,
+        "imgKB": 166,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1160,
+            "scriptingMs": 60
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1007,
+            "scriptingMs": 206
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 525,
+            "scriptingMs": 10
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 195,
+            "scriptingMs": 56
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 183,
+            "scriptingMs": 71
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 154,
+            "scriptingMs": 13
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1216
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 1204
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 429
+          },
+          {
+            "group": "Rendering",
+            "ms": 310
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 82
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 21
+          }
+        ]
+      },
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1247,
+        "lcpMs": 1247,
+        "tbtMs": 104,
+        "cls": 0,
+        "speedIndexMs": 1784,
+        "totalBytes": 3165204,
+        "totalKB": 3091,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 2753072,
+        "videoKB": 2689,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1125,
+            "scriptingMs": 49
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1043,
+            "scriptingMs": 210
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 535,
+            "scriptingMs": 10
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 218,
+            "scriptingMs": 54
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 184,
+            "scriptingMs": 50
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 97,
+            "scriptingMs": 9
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1253
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 1168
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 394
+          },
+          {
+            "group": "Rendering",
+            "ms": 359
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 75
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 23
+          }
+        ]
+      },
+      {
+        "perf": 96,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1244,
+        "lcpMs": 2338,
+        "tbtMs": 113,
+        "cls": 0,
+        "speedIndexMs": 3001,
+        "totalBytes": 4502920,
+        "totalKB": 4397,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 28,
+        "videoReqCount": 1,
+        "videoBytes": 4129328,
+        "videoKB": 4033,
+        "imgReqCount": 4,
+        "imgKB": 166,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1627,
+            "scriptingMs": 345
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1220,
+            "scriptingMs": 58
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 487,
+            "scriptingMs": 14
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 178,
+            "scriptingMs": 67
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 115,
+            "scriptingMs": 86
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 101,
+            "scriptingMs": 7
+          },
+          {
+            "url": "shared/stretchy-footer.js?v=20261227-2",
+            "totalMs": 78,
+            "scriptingMs": 11
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1571
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 1088
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 588
+          },
+          {
+            "group": "Rendering",
+            "ms": 464
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 102
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 20
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 96,
+      "fcpMs": 1244,
+      "lcpMs": 2338,
+      "tbtMs": 113,
+      "cls": 0,
+      "speedIndexMs": 1784,
+      "totalKB": 3377,
+      "jsKB": 75,
+      "reqCount": 28,
+      "videoKB": 3012,
+      "videoReqCount": 1,
+      "imgReqCount": 4,
+      "imgKB": 166
+    }
+  },
+  "desk-1440x900": {
+    "runs": [
+      {
+        "perf": 89,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 359,
+        "lcpMs": 653,
+        "tbtMs": 266,
+        "cls": 0,
+        "speedIndexMs": 1058,
+        "totalBytes": 5655572,
+        "totalKB": 5523,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 5243440,
+        "videoKB": 5121,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 334,
+            "scriptingMs": 68
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 226,
+            "scriptingMs": 49
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 125,
+            "scriptingMs": 53
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 123,
+            "scriptingMs": 10
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Script Evaluation",
+            "ms": 513
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 357
+          },
+          {
+            "group": "Other",
+            "ms": 272
+          },
+          {
+            "group": "Rendering",
+            "ms": 61
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 18
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 6
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 358,
+        "lcpMs": 606,
+        "tbtMs": 61,
+        "cls": 0,
+        "speedIndexMs": 696,
+        "totalBytes": 5655572,
+        "totalKB": 5523,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 5243440,
+        "videoKB": 5121,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 317,
+            "scriptingMs": 17
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 294,
+            "scriptingMs": 7
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 275,
+            "scriptingMs": 65
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 70,
+            "scriptingMs": 23
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 56,
+            "scriptingMs": 33
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Style & Layout",
+            "ms": 365
+          },
+          {
+            "group": "Other",
+            "ms": 347
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 198
+          },
+          {
+            "group": "Garbage Collection",
+            "ms": 112
+          },
+          {
+            "group": "Rendering",
+            "ms": 61
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 24
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 6
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 487,
+        "lcpMs": 636,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 802,
+        "totalBytes": 4896136,
+        "totalKB": 4781,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 28,
+        "videoReqCount": 1,
+        "videoBytes": 4522544,
+        "videoKB": 4417,
+        "imgReqCount": 4,
+        "imgKB": 166,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 253,
+            "scriptingMs": 19
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 223,
+            "scriptingMs": 64
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 121,
+            "scriptingMs": 7
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 83,
+            "scriptingMs": 29
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Style & Layout",
+            "ms": 337
+          },
+          {
+            "group": "Other",
+            "ms": 239
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 180
+          },
+          {
+            "group": "Rendering",
+            "ms": 32
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 21
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 5
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 100,
+      "fcpMs": 359,
+      "lcpMs": 636,
+      "tbtMs": 61,
+      "cls": 0,
+      "speedIndexMs": 802,
+      "totalKB": 5523,
+      "jsKB": 75,
+      "reqCount": 29,
+      "videoKB": 5121,
+      "videoReqCount": 1,
+      "imgReqCount": 5,
+      "imgKB": 204
+    }
+  },
+  "desk-1920x1080": {
+    "runs": [
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 378,
+        "lcpMs": 677,
+        "tbtMs": 3,
+        "cls": 0,
+        "speedIndexMs": 721,
+        "totalBytes": 5655572,
+        "totalKB": 5523,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 5243440,
+        "videoKB": 5121,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 332,
+            "scriptingMs": 20
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 307,
+            "scriptingMs": 62
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 138,
+            "scriptingMs": 8
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 111,
+            "scriptingMs": 25
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 75,
+            "scriptingMs": 37
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 51,
+            "scriptingMs": 3
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Style & Layout",
+            "ms": 437
+          },
+          {
+            "group": "Other",
+            "ms": 331
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 204
+          },
+          {
+            "group": "Rendering",
+            "ms": 65
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 22
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 11
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 371,
+        "lcpMs": 646,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 889,
+        "totalBytes": 3627492,
+        "totalKB": 3542,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3215360,
+        "videoKB": 3140,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 412,
+            "scriptingMs": 104
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 315,
+            "scriptingMs": 23
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 159,
+            "scriptingMs": 7
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 82,
+            "scriptingMs": 16
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 60,
+            "scriptingMs": 5
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 54,
+            "scriptingMs": 34
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 414
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 392
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 213
+          },
+          {
+            "group": "Rendering",
+            "ms": 66
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 22
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 5
+          }
+        ]
+      },
+      {
+        "perf": 69,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 354,
+        "lcpMs": 599,
+        "tbtMs": 1090,
+        "cls": 0,
+        "speedIndexMs": 1571,
+        "totalBytes": 3627492,
+        "totalKB": 3542,
+        "jsBytes": 77025,
+        "jsKB": 75,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3215360,
+        "videoKB": 3140,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 333,
+            "scriptingMs": 89
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 294,
+            "scriptingMs": 22
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 172,
+            "scriptingMs": 10
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 87,
+            "scriptingMs": 24
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 77,
+            "scriptingMs": 43
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/GoogleReviewsCarousel.js?v=20261229-1",
+            "totalMs": 50,
+            "scriptingMs": 3
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Script Evaluation",
+            "ms": 1335
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 378
+          },
+          {
+            "group": "Other",
+            "ms": 361
+          },
+          {
+            "group": "Rendering",
+            "ms": 64
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 22
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 5
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 100,
+      "fcpMs": 371,
+      "lcpMs": 646,
+      "tbtMs": 3,
+      "cls": 0,
+      "speedIndexMs": 889,
+      "totalKB": 3542,
+      "jsKB": 75,
+      "reqCount": 29,
+      "videoKB": 3140,
+      "videoReqCount": 1,
+      "imgReqCount": 5,
+      "imgKB": 204
+    }
+  }
+}

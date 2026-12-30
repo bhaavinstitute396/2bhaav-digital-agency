@@ -85,7 +85,7 @@ header.sticky > div:first-child > a:first-child img {
   min-width: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   #liquid-navbar-mount {
     display: flex;
   }
@@ -466,18 +466,6 @@ header.sticky a.bhaav-header-cta {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-@media (max-width: 1023px) {
-  .nimbus-nav:not([data-compact="false"]) .nimbus-item { padding: 0 12px; height: 40px; }
-  .nimbus-nav:not([data-compact="false"]) .nimbus-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

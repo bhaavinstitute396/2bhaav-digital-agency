@@ -154,6 +154,21 @@ function initGL(canvas) {
   return { gl, u };
 }
 
+function closeMobileMenu(restoreFocus = false) {
+  const toggle = document.getElementById("mobile-menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const wasOpen = menu && !menu.hasAttribute("hidden");
+  if (wasOpen) {
+    menu.setAttribute("hidden", "");
+  }
+  if (toggle) {
+    toggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus && wasOpen) {
+      toggle.focus();
+    }
+  }
+}
+
 function wireMobileMenu() {
   const toggle = document.getElementById("mobile-menu-toggle");
   const menu = document.getElementById("mobile-menu");
@@ -163,41 +178,40 @@ function wireMobileMenu() {
     menu.setAttribute("data-links-bound", "1");
     menu.querySelectorAll("a[href]").forEach((a) => {
       a.addEventListener("click", () => {
-        menu.setAttribute("hidden", "");
-        toggle.setAttribute("aria-expanded", "false");
+        closeMobileMenu(false);
       });
     });
   }
-}
 
-function closeMobileMenu() {
-  const toggle = document.getElementById("mobile-menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  if (menu && !menu.hasAttribute("hidden")) {
-    menu.setAttribute("hidden", "");
-  }
-  if (toggle) {
-    toggle.setAttribute("aria-expanded", "false");
+  if (menu.getAttribute("data-escape-bound") !== "1") {
+    menu.setAttribute("data-escape-bound", "1");
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && !menu.hasAttribute("hidden")) {
+        ev.preventDefault();
+        closeMobileMenu(true);
+      }
+    });
   }
 }
 
 function initLiquidNavbar() {
   wireMobileMenu();
 
-  const desktopMq = window.matchMedia("(min-width: 768px)");
-  if (!desktopMq.matches) {
-    const onDesktopEnter = (ev) => {
-      if (ev.matches) {
-        if (desktopMq.removeEventListener) desktopMq.removeEventListener("change", onDesktopEnter);
-        else if (desktopMq.removeListener) desktopMq.removeListener(onDesktopEnter);
-        enhanceDesktopNimbus();
-      }
-    };
-    if (desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktopEnter);
-    else if (desktopMq.addListener) desktopMq.addListener(onDesktopEnter);
-    return;
+  const desktopMq = window.matchMedia("(min-width: 1024px)");
+  const onViewportChange = (ev) => {
+    if (ev.matches) {
+      closeMobileMenu(false);
+      enhanceDesktopNimbus();
+    }
+  };
+
+  if (desktopMq.addEventListener) desktopMq.addEventListener("change", onViewportChange);
+  else if (desktopMq.addListener) desktopMq.addListener(onViewportChange);
+
+  if (desktopMq.matches) {
+    closeMobileMenu(false);
+    enhanceDesktopNimbus();
   }
-  enhanceDesktopNimbus();
 }
 
 function enhanceDesktopNimbus() {
@@ -500,11 +514,11 @@ function enhanceDesktopNimbus() {
     ico.setAttribute("data-fx", fxKind);
   }
 
-  function handoffToWebGL() {
+  function handoffToWebGL(compileGL = false) {
     window.clearTimeout(s.handoffTimer);
     nav.removeAttribute("data-drop-glide");
     if (measure(true)) {
-      ensureGL();
+      if (compileGL) ensureGL();
       if (s.glc) {
         nav.setAttribute("data-gl", "on");
         draw();
@@ -513,6 +527,14 @@ function enhanceDesktopNimbus() {
         draw();
       }
       if (isActive()) loop();
+    }
+  }
+
+  function activateWebGLOnDemand() {
+    if (s.reduce || s.glc) return;
+    if (ensureGL()) {
+      nav.setAttribute("data-gl", "on");
+      draw();
     }
   }
 
@@ -534,7 +556,7 @@ function enhanceDesktopNimbus() {
   if (isGlidingNow) {
     triggerIconFx(current);
     const finishGlide = () => {
-      if (nav.getAttribute("data-drop-glide") === "1") handoffToWebGL();
+      if (nav.getAttribute("data-drop-glide") === "1") handoffToWebGL(false);
     };
     const onEnd = (ev) => {
       if (ev.target === drop && ev.propertyName === "transform") {
@@ -549,14 +571,24 @@ function enhanceDesktopNimbus() {
       if (drop) drop.removeEventListener("transitionend", onEnd);
       finishGlide();
     }, 390);
-  } else {
-    if (nav.offsetWidth > 0) {
+  } else if (nav.offsetWidth > 0) {
+    handoffToWebGL(false);
+  }
+
+  const scheduleDeferredGL = () => {
+    window.setTimeout(() => {
+      if (!nav.isConnected || s.glc || s.reduce) return;
       if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(() => handoffToWebGL(), { timeout: 1500 });
+        window.requestIdleCallback(() => activateWebGLOnDemand(), { timeout: 1200 });
       } else {
-        requestAnimationFrame(() => handoffToWebGL());
+        activateWebGLOnDemand();
       }
-    }
+    }, 2600);
+  };
+  if (document.readyState === "complete") {
+    scheduleDeferredGL();
+  } else {
+    window.addEventListener("load", scheduleDeferredGL, { once: true });
   }
 
   const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -624,6 +656,7 @@ function enhanceDesktopNimbus() {
     "pointermove",
     (ev) => {
       if (ev.pointerType !== "mouse" || s.reduce) return;
+      activateWebGLOnDemand();
       const p = localPoint(ev.clientX, ev.clientY);
       s.mouse.x = p.x;
       s.mouse.y = p.y;
@@ -645,6 +678,7 @@ function enhanceDesktopNimbus() {
   nav.addEventListener(
     "pointerdown",
     (ev) => {
+      activateWebGLOnDemand();
       const p = localPoint(ev.clientX, ev.clientY);
       addRipple(p.x, p.y, 0.7);
     },

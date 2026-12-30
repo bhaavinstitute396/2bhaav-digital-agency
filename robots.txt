@@ -1,8 +1,18 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 
-# Search & AI Search crawlers (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot)
-# inherit default Allow: / access in staging. Update explicit training rules if desired before launch.
+# Search & AI Search crawlers (explicit RFC 9309 groups inheriting Content-Signal)
+User-agent: Googlebot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
 # Production sitemap configuration:
 # Run "node scripts/apply-domain.mjs --domain https://YOURDOMAIN.com" once your custom domain is live
 # to activate your verified production Sitemap URL below:

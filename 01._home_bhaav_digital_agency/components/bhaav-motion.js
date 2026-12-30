@@ -138,18 +138,26 @@
         "#gst-faq details, #portfolio-faq details, #contact-faq details, #podcast-faq details"
     );
 
+    // Phase 1: Batch all layout reads before mutating styles/attributes to avoid forced synchronous reflow
+    const pendingItems = [];
     let batchStagger = 0;
     let lastTop = -1;
     candidates.forEach((el) => {
       if (el.closest("[data-category-section]") && !el.closest("#ecommerce-platform-development")) return;
-      if (el.hasAttribute("hidden") || el.offsetParent === null) return;
+      if (el.hasAttribute("hidden") || el.closest("[hidden], .hidden")) return;
       const rect = el.getBoundingClientRect();
+      if (!rect.width && !rect.height) return;
       // NEVER hide anything already in or above the current viewport!
       if (rect.top <= vh * 0.94) return;
       if (Math.abs(rect.top - lastTop) < 40) batchStagger = (batchStagger + 1) % 4;
       else batchStagger = 0;
       lastTop = rect.top;
-      el.style.setProperty("--bm-delay", `${batchStagger * 55}ms`);
+      pendingItems.push({ el, delay: batchStagger * 55 });
+    });
+
+    // Phase 2: Batch all DOM writes together
+    pendingItems.forEach(({ el, delay }) => {
+      el.style.setProperty("--bm-delay", `${delay}ms`);
       el.setAttribute("data-bm-reveal", "pending");
       targets.add(el);
     });
@@ -565,17 +573,30 @@
     }
   }
 
+  let started = false;
   function start() {
+    if (started) return;
+    started = true;
     enhanceAllSiteButtons();
     enhanceSemanticTargets();
     setupScrollReveals();
     setupDesktopPointerEffects();
   }
 
+  function scheduleStart() {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(start, { timeout: 250 });
+    } else if ("requestAnimationFrame" in window) {
+      requestAnimationFrame(() => setTimeout(start, 0));
+    } else {
+      start();
+    }
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
+    document.addEventListener("DOMContentLoaded", scheduleStart, { once: true });
   } else {
-    start();
+    scheduleStart();
   }
 
   window.addEventListener(

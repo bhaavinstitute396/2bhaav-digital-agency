@@ -1,0 +1,923 @@
+{
+  "mob-390x844": {
+    "runs": [
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1236,
+        "lcpMs": 2173,
+        "tbtMs": 31,
+        "cls": 0,
+        "speedIndexMs": 1729,
+        "totalBytes": 241532,
+        "totalKB": 236,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 25,
+        "videoReqCount": 0,
+        "videoBytes": 0,
+        "videoKB": 0,
+        "imgReqCount": 2,
+        "imgKB": 36,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1212,
+            "scriptingMs": 54
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1045,
+            "scriptingMs": 197
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 436,
+            "scriptingMs": 9
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 114,
+            "scriptingMs": 2
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 67,
+            "scriptingMs": 50
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1186
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 891
+          },
+          {
+            "group": "Rendering",
+            "ms": 407
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 385
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 91
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 22
+          }
+        ]
+      },
+      {
+        "perf": 97,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1230,
+        "lcpMs": 2153,
+        "tbtMs": 58,
+        "cls": 0,
+        "speedIndexMs": 3490,
+        "totalBytes": 241532,
+        "totalKB": 236,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 25,
+        "videoReqCount": 0,
+        "videoBytes": 0,
+        "videoKB": 0,
+        "imgReqCount": 2,
+        "imgKB": 36,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1282,
+            "scriptingMs": 311
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1072,
+            "scriptingMs": 54
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 297,
+            "scriptingMs": 8
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 114,
+            "scriptingMs": 1
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 111,
+            "scriptingMs": 60
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1153
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 832
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 567
+          },
+          {
+            "group": "Rendering",
+            "ms": 381
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 91
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 21
+          }
+        ]
+      },
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1242,
+        "lcpMs": 2119,
+        "tbtMs": 40,
+        "cls": 0,
+        "speedIndexMs": 1785,
+        "totalBytes": 241532,
+        "totalKB": 236,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 25,
+        "videoReqCount": 0,
+        "videoBytes": 0,
+        "videoKB": 0,
+        "imgReqCount": 2,
+        "imgKB": 36,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1378,
+            "scriptingMs": 262
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1215,
+            "scriptingMs": 67
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 437,
+            "scriptingMs": 16
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 94,
+            "scriptingMs": 73
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 72,
+            "scriptingMs": 1
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1378
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 850
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 496
+          },
+          {
+            "group": "Rendering",
+            "ms": 472
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 84
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 24
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 99,
+      "fcpMs": 1236,
+      "lcpMs": 2153,
+      "tbtMs": 40,
+      "cls": 0,
+      "speedIndexMs": 1785,
+      "totalKB": 236,
+      "jsKB": 76,
+      "reqCount": 25,
+      "videoKB": 0,
+      "videoReqCount": 0,
+      "imgReqCount": 2,
+      "imgKB": 36
+    }
+  },
+  "mob-360x800": {
+    "runs": [
+      {
+        "perf": 98,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1238,
+        "lcpMs": 2163,
+        "tbtMs": 83,
+        "cls": 0,
+        "speedIndexMs": 1377,
+        "totalBytes": 241532,
+        "totalKB": 236,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 25,
+        "videoReqCount": 0,
+        "videoBytes": 0,
+        "videoKB": 0,
+        "imgReqCount": 2,
+        "imgKB": 36,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1350,
+            "scriptingMs": 308
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1150,
+            "scriptingMs": 46
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 418,
+            "scriptingMs": 8
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 129,
+            "scriptingMs": 63
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 108,
+            "scriptingMs": 2
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1348
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 869
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 512
+          },
+          {
+            "group": "Rendering",
+            "ms": 441
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 81
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 22
+          }
+        ]
+      },
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1235,
+        "lcpMs": 2134,
+        "tbtMs": 63,
+        "cls": 0,
+        "speedIndexMs": 1891,
+        "totalBytes": 241532,
+        "totalKB": 236,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 25,
+        "videoReqCount": 0,
+        "videoBytes": 0,
+        "videoKB": 0,
+        "imgReqCount": 2,
+        "imgKB": 36,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1412,
+            "scriptingMs": 326
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1227,
+            "scriptingMs": 69
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 443,
+            "scriptingMs": 13
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 111,
+            "scriptingMs": 87
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 91,
+            "scriptingMs": 2
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1359
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 891
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 582
+          },
+          {
+            "group": "Rendering",
+            "ms": 473
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 74
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 22
+          }
+        ]
+      },
+      {
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 1239,
+        "lcpMs": 1934,
+        "tbtMs": 58,
+        "cls": 0,
+        "speedIndexMs": 1543,
+        "totalBytes": 241532,
+        "totalKB": 236,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 25,
+        "videoReqCount": 0,
+        "videoBytes": 0,
+        "videoKB": 0,
+        "imgReqCount": 2,
+        "imgKB": 36,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 1373,
+            "scriptingMs": 294
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 1154,
+            "scriptingMs": 57
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 495,
+            "scriptingMs": 19
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 166,
+            "scriptingMs": 73
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/bhaav-motion.js?v=20261229-9",
+            "totalMs": 77,
+            "scriptingMs": 4
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 1397
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 878
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 512
+          },
+          {
+            "group": "Rendering",
+            "ms": 478
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 71
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 22
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 99,
+      "fcpMs": 1238,
+      "lcpMs": 2134,
+      "tbtMs": 63,
+      "cls": 0,
+      "speedIndexMs": 1543,
+      "totalKB": 236,
+      "jsKB": 76,
+      "reqCount": 25,
+      "videoKB": 0,
+      "videoReqCount": 0,
+      "imgReqCount": 2,
+      "imgKB": 36
+    }
+  },
+  "desk-1440x900": {
+    "runs": [
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 358,
+        "lcpMs": 569,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 766,
+        "totalBytes": 4411788,
+        "totalKB": 4308,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3998256,
+        "videoKB": 3905,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 309,
+            "scriptingMs": 14
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 273,
+            "scriptingMs": 63
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 141,
+            "scriptingMs": 3
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 315
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 263
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 142
+          },
+          {
+            "group": "Rendering",
+            "ms": 90
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 18
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 6
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 344,
+        "lcpMs": 499,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 673,
+        "totalBytes": 4280716,
+        "totalKB": 4180,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3867184,
+        "videoKB": 3777,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 366,
+            "scriptingMs": 92
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 343,
+            "scriptingMs": 19
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 135,
+            "scriptingMs": 7
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 353
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 293
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 182
+          },
+          {
+            "group": "Rendering",
+            "ms": 97
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 18
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 6
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 351,
+        "lcpMs": 478,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 608,
+        "totalBytes": 4280716,
+        "totalKB": 4180,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3867184,
+        "videoKB": 3777,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 322,
+            "scriptingMs": 18
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 321,
+            "scriptingMs": 73
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 124,
+            "scriptingMs": 4
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 314
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 297
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 174
+          },
+          {
+            "group": "Rendering",
+            "ms": 110
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 19
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 5
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 100,
+      "fcpMs": 351,
+      "lcpMs": 499,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 673,
+      "totalKB": 4180,
+      "jsKB": 76,
+      "reqCount": 29,
+      "videoKB": 3777,
+      "videoReqCount": 1,
+      "imgReqCount": 5,
+      "imgKB": 204
+    }
+  },
+  "desk-1920x1080": {
+    "runs": [
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 364,
+        "lcpMs": 495,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 627,
+        "totalBytes": 4280716,
+        "totalKB": 4180,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3867184,
+        "videoKB": 3777,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 338,
+            "scriptingMs": 70
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 324,
+            "scriptingMs": 24
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 124,
+            "scriptingMs": 5
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/ScrollTrigger.min.js",
+            "totalMs": 62,
+            "scriptingMs": 23
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 354
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 309
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 173
+          },
+          {
+            "group": "Rendering",
+            "ms": 98
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 18
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 6
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 349,
+        "lcpMs": 522,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 816,
+        "totalBytes": 4280716,
+        "totalKB": 4180,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3867184,
+        "videoKB": 3777,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 308,
+            "scriptingMs": 19
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 272,
+            "scriptingMs": 72
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 130,
+            "scriptingMs": 3
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 293
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 272
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 163
+          },
+          {
+            "group": "Rendering",
+            "ms": 82
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 20
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 7
+          }
+        ]
+      },
+      {
+        "perf": 100,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "fcpMs": 352,
+        "lcpMs": 480,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 604,
+        "totalBytes": 4411788,
+        "totalKB": 4308,
+        "jsBytes": 77710,
+        "jsKB": 76,
+        "reqCount": 29,
+        "videoReqCount": 1,
+        "videoBytes": 3998256,
+        "videoKB": 3905,
+        "imgReqCount": 5,
+        "imgKB": 204,
+        "lcpElement": "",
+        "bootup": [
+          {
+            "url": "01._home_bhaav_digital_agency/components/vendor/gsap.min.js",
+            "totalMs": 342,
+            "scriptingMs": 74
+          },
+          {
+            "url": "01._home_bhaav_digital_agency/code.html",
+            "totalMs": 309,
+            "scriptingMs": 18
+          },
+          {
+            "url": "Unattributable",
+            "totalMs": 143,
+            "scriptingMs": 6
+          }
+        ],
+        "mainThread": [
+          {
+            "group": "Other",
+            "ms": 351
+          },
+          {
+            "group": "Style & Layout",
+            "ms": 307
+          },
+          {
+            "group": "Script Evaluation",
+            "ms": 157
+          },
+          {
+            "group": "Rendering",
+            "ms": 94
+          },
+          {
+            "group": "Parse HTML & CSS",
+            "ms": 17
+          },
+          {
+            "group": "Script Parsing & Compilation",
+            "ms": 7
+          }
+        ]
+      }
+    ],
+    "median": {
+      "perf": 100,
+      "fcpMs": 352,
+      "lcpMs": 495,
+      "tbtMs": 0,
+      "cls": 0,
+      "speedIndexMs": 627,
+      "totalKB": 4180,
+      "jsKB": 76,
+      "reqCount": 29,
+      "videoKB": 3777,
+      "videoReqCount": 1,
+      "imgReqCount": 5,
+      "imgKB": 204
+    }
+  }
+}
